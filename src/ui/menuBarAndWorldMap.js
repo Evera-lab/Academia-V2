@@ -41,8 +41,8 @@ import { panel } from './characterPanels.js';
   const here = () => shared.S.area || 'hall';
   function thumb(c, a, dot) {
     const g = c.getContext('2d'),
-      W = a == 'tunnel' ? 806 : 1672,
-      H = a == 'tunnel' ? 768 : 941,
+      W = a == 'tunnel' ? 806 : a == 'cottage' ? 1120 : 1672,
+      H = a == 'tunnel' ? 768 : a == 'cottage' ? 896 : 941,
       k = Math.min(c.width / W, c.height / H),
       img = pics[a == 'hall' ? 'map' : a];
     g.setTransform(1, 0, 0, 1, 0, 0);

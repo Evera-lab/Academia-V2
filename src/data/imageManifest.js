@@ -10,6 +10,7 @@ export const IMG = {
   side2: 'assets/images/side2.webp',
   side3: 'assets/images/side3.webp',
   portrait: 'assets/images/portrait.webp',
+  cottage: 'assets/images/cottage.webp',
   arthur_down0: 'assets/images/arthur_down0.webp',
   arthur_down1: 'assets/images/arthur_down1.webp',
   arthur_down2: 'assets/images/arthur_down2.webp',

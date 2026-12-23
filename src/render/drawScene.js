@@ -15,7 +15,7 @@ export function draw() {
     cv.height = H * r;
   }
   // Follow camera: zoom in on small screens, glide after the hero, stay inside the map
-  const base = Math.max(W / 1672, H / 941),
+  const base = Math.max(W / shared.MW, H / shared.MH),
     sm = Math.min(W, H),
     z = sm <= 600 ? Math.max(base, sm / 480) : base,
     vw = W / z,
@@ -55,6 +55,8 @@ export function draw() {
     g.drawImage(pics.tunnel, -176, 0, 1152, 768);
   } else if (shared.S.area == 'lower') {
     g.drawImage(pics.lower, 0, 0, 1672, 941);
+  } else if (shared.S.area == 'cottage') {
+    g.drawImage(pics.cottage, 0, 0, 1120, 896);
   } else if (shared.S.area == 'forest') {
     g.fillStyle = '#000';
     g.fillRect(cx - 100, cy - 100, vw + 200, vh + 200);

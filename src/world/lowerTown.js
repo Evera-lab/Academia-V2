@@ -59,6 +59,15 @@ THINGS.push(
     verb: 'Go up to ',
   },
 );
+THINGS.push({
+  n: 'The Cottage',
+  x: 1226,
+  y: 340,
+  r: 70,
+  area: 'town',
+  action: 'enterCottage',
+  verb: 'Enter ',
+});
 function goLower() {
   travel('lower', 540, 90);
 }
