@@ -1,0 +1,31 @@
+/* Layar judul bergambar */
+#title { display: block; background: #151428; overflow-y: auto; }
+#title > img, #title .bg { display: none; }
+#title .back { position: fixed; inset: -20px; background: url(../assets/images/menu-title.webp) center/cover; filter: blur(14px) brightness(0.55); }
+#title .wrap { position: relative; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+/* area gambar selalu utuh, tombol mengikuti posisi ikon di gambar */
+#title .stage { position: relative; width: min(100vw, 100vh * 1672 / 941); aspect-ratio: 1672 / 941; flex: none; }
+#title .stage > img { width: 100%; height: 100%; display: block; }
+#title .hot { position: absolute; padding: 0; margin: 0; min-width: 0; min-height: 0; background: none; border: 0; border-radius: 12px; box-shadow: none; }
+#title .stage .hot:hover, #title .hot:focus-visible { background: #fff2; outline: 2px solid #fff0bd; }
+#title .start { left: 37%; top: 75%; width: 27%; height: 9%; }
+#title .side { left: 92.5%; width: 7%; height: 10%; }
+#title .stage > nav { position: absolute; left: 50%; top: 90%; transform: translate(-50%, -50%); display: flex; flex-direction: row; gap: 1vw; width: max-content; }
+#title nav[hidden], #title .menu-row[hidden] { display: none; }
+#title nav button { min-width: clamp(84px, 13vw, 180px); }
+#title.open .start { display: none; }
+#title .tools { display: none; }
+/* HP posisi tegak: tombol teks di bawah gambar */
+@media (orientation: portrait) {
+  #title .hot.side, #title .hot.start { display: none; }
+  #title .stage > nav { position: static; transform: none; }
+  #title .stage { aspect-ratio: auto; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  #title .stage > img { height: auto; }
+  #title .stage > nav:not([hidden]) { flex-direction: column; width: min(260px, 80%); }
+  #title .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(360px, 94%); }
+  #title .tools button { font-size: 13px; padding: 8px 4px; }
+  #title .tap { width: min(260px, 80%); }
+  #title.open .tap { display: none; }
+}
+@media (orientation: landscape) { #title .tap { display: none; } }
+.qr { display: block; width: min(220px, 70%); margin: 0 auto 8px; image-rendering: pixelated; }
