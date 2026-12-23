@@ -115,20 +115,23 @@ hot.setAttribute('aria-label', 'Touch to Start');
 const tap = el('button', 'tap', 'Touch to Start');
 hot.onclick = tap.onclick = art.onclick = open;
 stage.append(art, hot);
-[['Account', account, 4.5], ['Terms', terms, 16.6], ['Notice', notice, 28.7],
- ['Repair', repair, 40.9], ['Language', language, 53.2], ['QR Login', qr, 65.6]].forEach(([name, fn, top]) => {
+const rail = el('div', 'rail');
+[['Account', account, 'account'], ['Terms', terms, 'terms'], ['Notice', notice, 'notice'],
+ ['Repair', repair, 'repair'], ['Language', language, 'language'], ['QR Login', qr, 'qr']].forEach(([name, fn, file]) => {
   const h = el('button', 'hot side');
-  h.style.top = top + '%';
-  h.setAttribute('aria-label', name);
+  const icon = new Image();
+  icon.src = `assets/images/menu-${file}.png`;
+  icon.alt = name;
+  h.append(icon);
   h.onclick = fn;
   const t = el('button', '', name);
   t.onclick = fn;
-  stage.append(h);
+  rail.append(h);
   tools.append(t);
 });
 stage.append(tap, nav, tools);
 wrap.append(stage);
-title.append(back, wrap);
+title.append(back, wrap, rail);
 
 function labels() {
   shared.$('t-how').textContent = tr('Cara Main', 'How to Play');
