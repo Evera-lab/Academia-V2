@@ -36,7 +36,6 @@ import { AREAS } from '../world/townAndTravel.js';
     ['town', 'Town', () => shared.goTown()],
     ['lower', 'Lower Town', () => shared.goLower()],
     ['library', 'Library', () => shared.goLibrary()],
-    ['cottage', 'Cottage', () => shared.goCottage()],
     ['tunnel', 'Tunnel', () => shared.goTunnel()],
     ['forest', 'Ancient Forest', () => shared.goForest()],
   ];

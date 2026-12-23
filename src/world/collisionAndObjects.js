@@ -3,8 +3,18 @@ import { WALK, SOLID } from './mapLayout.js';
 import { folk } from './townAndTravel.js';
 import { NOTES } from '../data/story.js';
 
-export const inside = (r, x, y, m = 0) =>
-  x >= r[0] - m && x < r[0] + r[2] + m && y >= r[1] - m && y < r[1] + r[3] + m;
+export const inside = (r, x, y, m = 0) => {
+  if (r.polygon) {
+    let hit = false;
+    for (let i = 0, j = r.polygon.length - 1; i < r.polygon.length; j = i++) {
+      const [xi, yi] = r.polygon[i],
+        [xj, yj] = r.polygon[j];
+      if (yi > y != yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+    }
+    return hit;
+  }
+  return x >= r[0] - m && x < r[0] + r[2] + m && y >= r[1] - m && y < r[1] + r[3] + m;
+};
 const TOWNPATHS = [
   [
     [139, 542],

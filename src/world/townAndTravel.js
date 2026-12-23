@@ -78,6 +78,7 @@ export function travel(a, x, y, dir) {
         lower: 'Lower Town',
         town: 'Academy Town',
         library: 'The Library',
+        cottage: 'The Cottage',
         tunnel: 'The Forest Tunnel',
         forest: 'The Ancient Forest',
       }[a] || 'The Academy';
