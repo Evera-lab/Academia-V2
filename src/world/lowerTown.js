@@ -68,17 +68,6 @@ THINGS.push(
     verb: 'Go up to ',
   },
 );
-// Cottage entrance is positioned closer to the visible front path and has a generous
-// interaction radius so the prompt appears while standing outside the house.
-THINGS.push({
-  n: 'The Cottage',
-  x: 1226,
-  y: 285,
-  r: 145,
-  area: 'town',
-  action: 'enterCottage',
-  verb: 'Enter ',
-});
 function goLower() {
   travel('lower', 540, 90);
 }
