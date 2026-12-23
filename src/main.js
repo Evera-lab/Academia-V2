@@ -52,3 +52,4 @@ import './learning/examGenerators.js';
 import './ui/menuBarAndWorldMap.js';
 import './world/market.js';
 import './characters/unlocksAndAchievements.js';
+import './core/autosave.js';
