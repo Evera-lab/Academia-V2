@@ -47,6 +47,15 @@ const LOWLAMPS = [
   [568, 795],
 ];
 shared.LOWLAMPS = LOWLAMPS;
+THINGS.push({
+  n: 'The Cottage',
+  x: 280,
+  y: 280,
+  r: 72,
+  area: 'lower',
+  action: 'enterCottage',
+  verb: 'Enter ',
+});
 THINGS.push(
   { n: 'Lower Town', x: 848, y: 915, r: 70, area: 'town', action: 'goLower', verb: 'Go down to ' },
   {

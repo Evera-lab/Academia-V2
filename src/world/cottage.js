@@ -17,7 +17,8 @@ AREAS.cottage = {
     [530, 585, 340, 125], // kitchen
     [865, 545, 100, 180], // bathroom
     [435, 690, 245, 170], // front hall and entrance
-    [145, 310, 155, 500], // staircase between floors
+    [185, 360, 115, 215], // staircase between floors
+    [215, 560, 65, 45], // lower stair landing
   ],
   solid: [
     [325, 115, 185, 115], // bed
@@ -46,5 +47,5 @@ function enterCottage() {
   travel('cottage', 560, 760);
 }
 function leaveCottage() {
-  travel('town', 1226, 340);
+  travel('lower', 280, 280);
 }
