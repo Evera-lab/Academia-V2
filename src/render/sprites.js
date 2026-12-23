@@ -2,6 +2,11 @@ import { shared } from '../core/shared.js';
 import { pics, g } from '../core/state.js';
 
 export function tinted(img, color) {
+  if (!img || typeof img.width !== 'number' || typeof img.height !== 'number') {
+    throw new TypeError(
+      'tinted() received a missing image. Check that the sprite key is registered in imageManifest.js and loaded before building the character.',
+    );
+  }
   const c = document.createElement('canvas');
   c.width = img.width;
   c.height = img.height;

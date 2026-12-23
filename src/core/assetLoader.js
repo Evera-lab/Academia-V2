@@ -16,12 +16,33 @@ Promise.all(
       new Promise((ok) => {
         const i = new Image();
         i.onload = () => ok([k, i]);
-        i.onerror = () => console.error('Missing image: ' + src);
+        // Always settle the load promise. A failed image should produce a useful
+        // startup error instead of leaving the game on its loading screen forever.
+        i.onerror = () => {
+          console.error('Missing image: ' + src);
+          ok([k, null]);
+        };
         i.src = src;
       }),
   ),
 ).then((a) => {
   const raw = Object.fromEntries(a);
+  const missing = a.filter(([, image]) => !image).map(([key]) => `${key}: ${IMG[key]}`);
+  if (missing.length) {
+    console.error('The Academia could not start because image assets failed to load:', missing);
+    const modal = document.getElementById('modal');
+    const box = document.getElementById('box');
+    if (modal && box) {
+      box.replaceChildren();
+      const heading = document.createElement('h2');
+      heading.textContent = 'The Academia could not load';
+      const message = document.createElement('p');
+      message.textContent = 'Some image files could not be loaded. Check that the file names and letter casing in assets/images match the project.\n\n' + missing.join('\n');
+      box.append(heading, message);
+      modal.hidden = false;
+    }
+    return;
+  }
   pics.map = buildMap(raw.map);
   pics.town = buildMap(seasonArt(raw.town, 1));
   pics.library = buildMap(raw.library);
@@ -46,7 +67,9 @@ Promise.all(
     x.fillRect(0, 0, c.width, c.height);
     pics.lower = seasonArt(c, 0.9);
   }
-  for (const id of ['me', 'aressaga', ...Object.keys(NPC)]) {
+  // Yuwanda uses the dedicated yuwanda_new_* sprite set and is built below.
+  // Do not run her through the legacy <id>_down0 sprite loader.
+  for (const id of ['me', 'aressaga', ...Object.keys(NPC).filter((id) => id !== 'yuwanda')]) {
     pics[id] = {};
     for (const k of [
       'down0',
@@ -68,6 +91,7 @@ Promise.all(
     A.idle = [0, 1, 2, 3].map((i) => tinted(raw['aressaga_idle_' + i]));
   }
   buildSora(raw);
+  pics.yuwanda = {};
   buildYuwanda(raw);
   buildVermonte(raw);
   vermonteFrames(raw);
