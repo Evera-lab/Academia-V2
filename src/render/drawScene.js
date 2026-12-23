@@ -134,6 +134,34 @@ export function draw() {
         g.fillText('✦', t.x, y);
       },
     ]);
+  // Clearly mark the existing right-side town house used as the cottage entrance.
+  if (shared.inTown()) {
+    list.push([
+      285,
+      () => {
+        const x = 1226, y = 285, pulse = 1 + Math.sin(shared.last / 220) * 0.06;
+        g.save();
+        g.translate(x, y);
+        g.scale(pulse, pulse);
+        g.fillStyle = 'rgba(24, 20, 34, .94)';
+        g.strokeStyle = '#f4d58a';
+        g.lineWidth = 3;
+        g.beginPath();
+        g.roundRect(-72, -82, 144, 34, 8);
+        g.fill();
+        g.stroke();
+        g.fillStyle = '#ffe8ad';
+        g.font = 'bold 17px Georgia';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText('COTTAGE', 0, -65);
+        g.fillStyle = '#ffe08a';
+        g.font = 'bold 26px Georgia';
+        g.fillText('↓', 0, -26);
+        g.restore();
+      },
+    ]);
+  }
   const hero = shared.S.hero || 'me';
   list.push([
     shared.S.y,
