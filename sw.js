@@ -1,5 +1,5 @@
 // Online: selalu ambil versi terbaru. Offline: pakai salinan tersimpan.
-const CACHE = 'academia-v2-yuwanda-loading-fix';
+const CACHE = 'academia-v2-yuwanda-bubble-music';
 const FILES = [
   "./",
   "index.html",

@@ -1782,3 +1782,149 @@ button {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+
+/* Yuwanda's in-world speech bubble and local music player */
+#yuwanda-bubble {
+  position: absolute;
+  z-index: 25;
+  width: min(380px, calc(100% - 24px));
+  max-height: min(72vh, 620px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 14px;
+  color: #f4ead5;
+  background: linear-gradient(145deg, #29294d, #1e203d 78%);
+  border: 2px solid #d4b36d;
+  border-radius: 15px;
+  box-shadow: 0 12px 32px #080817aa, inset 0 0 0 1px #ffffff12;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#yuwanda-bubble .yuwanda-bubble-tail {
+  position: absolute;
+  top: 54%;
+  width: 18px;
+  height: 18px;
+  background: #20213f;
+  border-right: 2px solid #d4b36d;
+  border-bottom: 2px solid #d4b36d;
+}
+#yuwanda-bubble.yb-tail-left .yuwanda-bubble-tail {
+  left: -11px;
+  transform: rotate(135deg);
+}
+#yuwanda-bubble.yb-tail-right .yuwanda-bubble-tail {
+  right: -11px;
+  transform: rotate(-45deg);
+}
+#yuwanda-bubble .yb-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+#yuwanda-bubble-face {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  object-fit: contain;
+  border: 1px solid #d4b36d;
+  border-radius: 10px;
+  background: #151428;
+}
+#yuwanda-bubble .yb-heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+#yuwanda-bubble .yb-heading strong {
+  color: #f0d28d;
+  font-size: 18px;
+}
+#yuwanda-bubble .yb-heading small {
+  color: #c9c5d9;
+  font-size: 12px;
+}
+#yuwanda-bubble #yuwanda-bubble-close {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex: none;
+  font: 24px/1 Georgia, serif;
+}
+#yuwanda-bubble p {
+  white-space: pre-line;
+  line-height: 1.5;
+  margin: 8px 0 12px;
+  font-size: 14px;
+}
+#yuwanda-bubble-options {
+  display: grid;
+  gap: 7px;
+}
+#yuwanda-bubble-options button {
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  text-align: left;
+  background: #393a66;
+  border-color: #b99b5d;
+  font-size: 13px;
+}
+#yuwanda-bubble-options button:hover,
+#yuwanda-bubble .yb-song-row button:hover {
+  background: #4a4b7b;
+  border-color: #f0d28d;
+}
+#yuwanda-bubble .yb-music {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #d4b36d55;
+}
+#yuwanda-bubble .yb-music-heading {
+  color: #f0d28d;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+#yuwanda-bubble .yb-song-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+#yuwanda-bubble #yuwanda-song-name {
+  flex: 1 1 120px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #d8d5e2;
+  font-size: 12px;
+}
+#yuwanda-bubble .yb-song-row button {
+  width: auto;
+  padding: 5px 9px;
+  font-size: 12px;
+  margin: 0;
+}
+#yuwanda-bubble audio {
+  width: 100%;
+  height: 38px;
+  margin: 3px 0 1px;
+  filter: sepia(0.2) saturate(0.8);
+}
+#yuwanda-bubble #yuwanda-audio-status {
+  display: block;
+  color: #c9c5d9;
+  font-size: 11px;
+  line-height: 1.35;
+}
+@media (max-width: 560px) {
+  #yuwanda-bubble {
+    width: min(340px, calc(100% - 20px));
+    padding: 11px;
+  }
+  #yuwanda-bubble p { font-size: 13px; }
+}

@@ -12,8 +12,10 @@ export function frame(now) {
   shared.last = now;
   if (shared.run) update(dt);
   draw();
-  const n = shared.run && near(),
-    o = shared.run && !n && thing();
+  if (shared.positionYuwandaBubble) shared.positionYuwandaBubble();
+  const bubbleOpen = !!shared.yuwandaBubbleOpen;
+  const n = shared.run && !bubbleOpen && near(),
+    o = shared.run && !bubbleOpen && !n && thing();
   shared.$('act').hidden = !n && !o;
   if (n || o) {
     const s =
@@ -51,6 +53,13 @@ const act = () => {
 onkeydown = (e) => {
   if (!shared.$('learn').hidden || /INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) return;
   const k = e.key.toLowerCase();
+  if (shared.yuwandaBubbleOpen) {
+    if (k == 'escape') {
+      e.preventDefault();
+      if (shared.closeYuwandaBubble) shared.closeYuwandaBubble();
+    }
+    return;
+  }
   if (k.startsWith('arrow')) e.preventDefault();
   shared.keys[k] = true;
   if (e.repeat || !shared.started) return;

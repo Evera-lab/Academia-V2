@@ -1,15 +1,14 @@
 import { shared } from '../core/shared.js';
-import { pics, place, spots } from '../core/state.js';
-import { NPC } from '../data/characters.js';
+import { place, spots } from '../core/state.js';
 import { THINGS } from '../data/readableObjects.js';
 import { mood } from './affectionAndTalk.js';
 
-// Daily afternoon vignette: Yuwanda leaves the Academy and walks to the
-// Ancient Tree in the existing Ancient Forest map to play her violin.
+// Yuwanda's afternoon violin vignette in The Ancient Forest.
 const START_MINUTE = 11 * 60 + 30;
 const LAST_START_MINUTE = 14 * 60 + 30;
 const END_MINUTE = 17 * 60;
-const TREE_SPOT = [1005, 525];
+// The red-marked position in the user's screenshot: left/lower side of the tree trunk.
+const TREE_SPOT = [885, 400];
 const SPEED = 94;
 
 const FOREST_ROUTE = [
@@ -51,9 +50,9 @@ const FOREST_ROUTE = [
   [765, 295],
   [815, 345],
   [815, 355],
-  [975, 515],
-  [985, 515],
-  [995, 525],
+  [835, 365],
+  [855, 380],
+  [872, 392],
   TREE_SPOT,
 ];
 
@@ -68,7 +67,9 @@ const createEvent = () => ({
   route: [],
 });
 shared.yuwandaEvent = createEvent();
+shared.yuwandaBubbleOpen = false;
 shared.resetYuwandaEvent = () => {
+  closeBubble();
   shared.yuwandaEvent = createEvent();
 };
 
@@ -125,10 +126,12 @@ function arriveAtTree() {
 }
 
 function finishJourney() {
+  closeBubble();
   const e = shared.yuwandaEvent;
   e.active = false;
   e.phase = 'done';
   shared.S.yuwandaViolinDay = shared.S.day;
+  stopLocalAudio();
   const person = shared.people.yuwanda;
   if (person) {
     const nextPlace = place('yuwanda');
@@ -214,44 +217,152 @@ shared.updateYuwandaEvent = (dt) => {
   if (e.phase == 'walking') updateWalking(e, dt);
 };
 
-// Only appears as an interactable object after Yuwanda has reached the tree.
-THINGS.push({
-  n: 'Yuwanda’s violin performance',
-  x: TREE_SPOT[0],
-  y: TREE_SPOT[1],
-  r: 92,
-  area: 'forest',
-  when: () => shared.yuwandaEvent?.active && shared.yuwandaEvent.phase == 'playing',
-  action: 'yuwandaViolinMoment',
-  verb: 'Listen to ',
-});
+// Local audio is deliberately browser-local. The selected file is never uploaded.
+let localAudioUrl = null;
+const audioElement = shared.$('yuwanda-local-audio');
+const audioInput = shared.$('yuwanda-audio-file');
+const songName = shared.$('yuwanda-song-name');
+const audioStatus = shared.$('yuwanda-audio-status');
+const clearSongButton = shared.$('yuwanda-clear-song');
 
-shared.yuwandaViolinMoment = () => {
+function stopLocalAudio() {
+  if (audioElement) {
+    audioElement.pause();
+    audioElement.currentTime = 0;
+  }
+}
+
+function chooseLocalSong() {
+  if (audioInput) audioInput.click();
+}
+
+if (audioInput) {
+  audioInput.addEventListener('change', () => {
+    const file = audioInput.files && audioInput.files[0];
+    if (!file) return;
+    if (file.type && !file.type.startsWith('audio/')) {
+      if (audioStatus) audioStatus.textContent = 'Please choose an audio file.';
+      audioInput.value = '';
+      return;
+    }
+    if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+    localAudioUrl = URL.createObjectURL(file);
+    audioElement.src = localAudioUrl;
+    audioElement.hidden = false;
+    if (songName) songName.textContent = file.name;
+    if (audioStatus) audioStatus.textContent = 'Playing from your device only.';
+    if (clearSongButton) clearSongButton.hidden = false;
+    // File selection is a user gesture. If autoplay is blocked, native controls stay available.
+    audioElement.play().catch(() => {
+      if (audioStatus) audioStatus.textContent = 'Press play on the audio player to start your song.';
+    });
+  });
+}
+
+if (clearSongButton) {
+  clearSongButton.addEventListener('click', () => {
+    stopLocalAudio();
+    if (audioElement) {
+      audioElement.removeAttribute('src');
+      audioElement.load();
+      audioElement.hidden = true;
+    }
+    if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+    localAudioUrl = null;
+    if (songName) songName.textContent = 'No song selected';
+    if (audioStatus) audioStatus.textContent = 'Choose an audio file from your device.';
+    clearSongButton.hidden = true;
+    if (audioInput) audioInput.value = '';
+  });
+}
+
+function setExpression(expression) {
+  if (!shared.yuwandaMood) return;
+  const face = shared.yuwandaMood(expression);
+  const img = shared.$('yuwanda-bubble-face');
+  if (img && face && face.toDataURL) img.src = face.toDataURL();
+}
+
+function updateBubblePosition() {
+  const bubble = shared.$('yuwanda-bubble');
+  const game = shared.$('game');
   const e = shared.yuwandaEvent;
-  if (!e?.active || e.phase != 'playing') return shared.resume();
-  const affection = shared.S.friend.yuwanda || 0;
-  if (shared.yuwandaMood) shared.yuwandaMood(affection >= 45 ? 'loving' : 'happy');
-  shared.show(
-    'A Melody Beneath the Ancient Tree',
-    'Yuwanda stands beneath the old tree, her violin resting against her shoulder. A gentle melody drifts through the grove. When she notices you, she lowers the bow with a small, surprised smile.\n\n“I come here when the academy feels a little too busy. The tree has stood here for so long… somehow, it makes every unfinished thought feel quieter.”',
-    [
-      [
-        'That was beautiful. I could listen all afternoon.',
-        () => respondToPerformance('loving', 5, 'Her expression softens. “Thank you. I think I would like that… having someone to share the music with.”'),
-      ],
-      [
-        'I didn’t know you played the violin.',
-        () => respondToPerformance('shy', 4, 'Yuwanda glances down at her violin. “There are still a few things about me you haven’t discovered.”'),
-      ],
-      [
-        'May I stay here and listen for a while?',
-        () => respondToPerformance('happy', 3, '“Of course,” she replies, shifting slightly to make room beside her. The melody begins again, softer this time.'),
-      ],
-      ['Leave her to her music', shared.resume],
-    ],
-    shared.pf('yuwanda'),
-  );
-};
+  if (!bubble || bubble.hidden || !game || !e || e.area != 'forest') return;
+  const anchorX = (e.x - shared.cam.cx) * shared.cam.z;
+  const anchorY = (e.y - shared.cam.cy) * shared.cam.z;
+  const width = bubble.offsetWidth || 360;
+  const height = bubble.offsetHeight || 280;
+  let left = anchorX + 48;
+  let tailOnLeft = true;
+  if (left + width > game.clientWidth - 12) {
+    left = anchorX - width - 48;
+    tailOnLeft = false;
+  }
+  left = Math.max(10, Math.min(game.clientWidth - width - 10, left));
+  const top = Math.max(10, Math.min(game.clientHeight - height - 10, anchorY - height * 0.55));
+  bubble.classList.toggle('yb-tail-left', tailOnLeft);
+  bubble.classList.toggle('yb-tail-right', !tailOnLeft);
+  bubble.style.left = `${left}px`;
+  bubble.style.top = `${top}px`;
+}
+shared.positionYuwandaBubble = updateBubblePosition;
+
+function closeBubble() {
+  shared.yuwandaBubbleOpen = false;
+  const bubble = shared.$('yuwanda-bubble');
+  if (bubble) bubble.hidden = true;
+  if (shared.yuwandaEvent) shared.yuwandaEvent.talking = false;
+  shared.keys = {};
+}
+shared.closeYuwandaBubble = closeBubble;
+
+function showBubble(message, options = [], expression = 'happy') {
+  const bubble = shared.$('yuwanda-bubble');
+  const text = shared.$('yuwanda-bubble-text');
+  const buttons = shared.$('yuwanda-bubble-options');
+  if (!bubble || !text || !buttons) return;
+  shared.yuwandaBubbleOpen = true;
+  shared.keys = {};
+  shared.path = [];
+  shared.goal = null;
+  shared.mark = null;
+  shared.yuwandaEvent.talking = true;
+  setExpression(expression);
+  text.textContent = message;
+  buttons.replaceChildren();
+  for (const [label, callback] of options) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', callback);
+    buttons.append(button);
+  }
+  bubble.hidden = false;
+  updateBubblePosition();
+}
+
+const followUpOptions = () => [
+  [
+    'What does this old tree mean to you?',
+    () =>
+      showBubble(
+        '“It reminds me that beautiful things do not need to hurry. The tree keeps growing, season after season. I think I want my music to feel a little like that.”',
+        followUpOptions(),
+        'calm',
+      ),
+  ],
+  [
+    'Tell me how you learned the violin.',
+    () =>
+      showBubble(
+        '“I started when I was young. At first, I only wanted to play the notes correctly. Later I learned that the pauses between notes can say just as much.”',
+        followUpOptions(),
+        'shy',
+      ),
+  ],
+  ['Choose music from my device', chooseLocalSong],
+  ['I’ll let you play. Goodbye.', closeBubble],
+];
 
 function respondToPerformance(expression, points, line) {
   const firstVisit = shared.S.yuwandaViolinTalkDay != shared.S.day;
@@ -260,11 +371,79 @@ function respondToPerformance(expression, points, line) {
     mood('yuwanda', points);
     shared.S.xp += 5;
   }
-  if (shared.yuwandaMood) shared.yuwandaMood(expression);
-  shared.show(
-    'Yuwanda',
-    line + (firstVisit ? '\n\n♥ Yuwanda +' + points + ' · +5 XP' : '\n\nYuwanda smiles and returns to her music.'),
-    [['Continue', shared.resume]],
-    shared.pf('yuwanda'),
+  setExpression(expression);
+  showBubble(
+    line +
+      (firstVisit
+        ? `\n\n♥ Yuwanda +${points} · +5 XP`
+        : '\n\nYuwanda smiles and returns to her music.'),
+    followUpOptions(),
+    expression,
   );
 }
+
+shared.yuwandaViolinMoment = () => {
+  const e = shared.yuwandaEvent;
+  if (!e?.active || e.phase != 'playing') return;
+  const affection = shared.S.friend.yuwanda || 0;
+  setExpression(affection >= 45 ? 'loving' : 'happy');
+  showBubble(
+    '“Oh, hello. I come here when the academy feels a little too busy. The tree has stood here for so long… somehow, it makes every unfinished thought feel quieter.”',
+    [
+      [
+        'That was beautiful. I could listen all afternoon.',
+        () =>
+          respondToPerformance(
+            'loving',
+            5,
+            'Her expression softens. “Thank you. I think I would like that… having someone to share the music with.”',
+          ),
+      ],
+      [
+        'I didn’t know you played the violin.',
+        () =>
+          respondToPerformance(
+            'shy',
+            4,
+            'Yuwanda glances down at her violin. “There are still a few things about me you haven’t discovered.”',
+          ),
+      ],
+      [
+        'May I stay here and listen for a while?',
+        () =>
+          respondToPerformance(
+            'happy',
+            3,
+            '“Of course,” she replies, shifting slightly to make room beside her. The melody begins again, softer this time.',
+          ),
+      ],
+      [
+        'What inspired you to play beneath this tree?',
+        () =>
+          showBubble(
+            '“The quiet, I think. Sometimes I cannot find the right words for what I feel. The violin lets me leave those feelings somewhere gentle.”',
+            followUpOptions(),
+            'calm',
+          ),
+      ],
+    ],
+    affection >= 45 ? 'loving' : 'happy',
+  );
+};
+
+const closeButton = shared.$('yuwanda-bubble-close');
+if (closeButton) closeButton.addEventListener('click', closeBubble);
+const chooseButton = shared.$('yuwanda-choose-song');
+if (chooseButton) chooseButton.addEventListener('click', chooseLocalSong);
+
+// The performance is interactable once Yuwanda reaches the marked tree-side spot.
+THINGS.push({
+  n: 'Yuwanda’s violin performance',
+  x: TREE_SPOT[0],
+  y: TREE_SPOT[1],
+  r: 112,
+  area: 'forest',
+  when: () => shared.yuwandaEvent?.active && shared.yuwandaEvent.phase == 'playing',
+  action: 'yuwandaViolinMoment',
+  verb: 'Talk to ',
+});

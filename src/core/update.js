@@ -6,6 +6,8 @@ import { place, spots } from './state.js';
 import { PATH, HUB } from '../world/mapLayout.js';
 
 export function update(dt) {
+  // Freeze movement and the in-game clock while the in-world Yuwanda bubble is open.
+  if (shared.yuwandaBubbleOpen) return;
   shared.soraIdle(dt);
   shared.S.min += dt * 2;
   if (shared.S.min >= 1440) {
