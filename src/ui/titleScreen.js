@@ -115,23 +115,21 @@ hot.setAttribute('aria-label', 'Touch to Start');
 const tap = el('button', 'tap', 'Touch to Start');
 hot.onclick = tap.onclick = art.onclick = open;
 stage.append(art, hot);
-const rail = el('div', 'rail');
-[['Account', account, 'account'], ['Terms', terms, 'terms'], ['Notice', notice, 'notice'],
- ['Repair', repair, 'repair'], ['Language', language, 'language'], ['QR Login', qr, 'qr']].forEach(([name, fn, file]) => {
+// posisi (%) mengikuti ikon yang ada di gambar
+[['Account', account, 4.5], ['Terms', terms, 16.8], ['Notice', notice, 29],
+ ['Repair', repair, 41.2], ['Language', language, 53.4], ['QR Login', qr, 65.4]].forEach(([name, fn, top]) => {
   const h = el('button', 'hot side');
-  const icon = new Image();
-  icon.src = `assets/images/menu-${file}.png`;
-  icon.alt = name;
-  h.append(icon);
+  h.style.top = top + '%';
+  h.setAttribute('aria-label', name);
   h.onclick = fn;
   const t = el('button', '', name);
   t.onclick = fn;
-  rail.append(h);
+  stage.append(h);
   tools.append(t);
 });
 stage.append(tap, nav, tools);
 wrap.append(stage);
-title.append(back, wrap, rail);
+title.append(back, wrap);
 
 function labels() {
   shared.$('t-how').textContent = tr('Cara Main', 'How to Play');
@@ -145,3 +143,14 @@ shared.menu = () => {
   nav.hidden = true;
   labels();
 };
+
+// Landscape: gambar memenuhi layar. Potongan atas dibuat kecil agar ikon Account tidak terpotong,
+// dan di layar yang lebih sempit dari 16:9 yang dipotong sisi kiri, bukan ikon di kanan.
+function fit() {
+  if (matchMedia('(orientation: portrait)').matches) return (stage.style.cssText = '');
+  const vw = wrap.clientWidth, vh = wrap.clientHeight;
+  const w = Math.max(vw, (vh * 16) / 9), h = (w * 9) / 16;
+  stage.style.cssText = `position:absolute;width:${w}px;height:${h}px;left:${vw - w}px;top:${(vh - h) * 0.2}px`;
+}
+new ResizeObserver(fit).observe(wrap);
+addEventListener('resize', fit);

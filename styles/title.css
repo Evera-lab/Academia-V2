@@ -4,25 +4,21 @@
 #title .back { position: fixed; inset: -20px; background: url(../assets/images/menu-title.webp) center/cover; filter: blur(14px) brightness(0.55); }
 #title .wrap { position: relative; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 /* gambar memenuhi seluruh layar */
-#title .wrap { height: 100%; min-height: 0; overflow: hidden; }
+#title .wrap { width: 100%; height: 100%; min-height: 0; overflow: hidden; }
 #title .stage { position: relative; width: max(100vw, 100vh * 1672 / 941); aspect-ratio: 1672 / 941; flex: none; }
 #title .stage > img { width: 100%; height: 100%; display: block; }
 #title .hot { position: absolute; padding: 0; margin: 0; min-width: 0; min-height: 0; background: none; border: 0; border-radius: 12px; box-shadow: none; }
 #title .stage .hot:hover, #title .hot:focus-visible { background: #fff2; outline: 2px solid #fff0bd; }
-/* ikon kanan: menempel di tepi layar, ukurannya mengikuti tinggi layar */
-#title .rail { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); right: calc(8px + env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 1.2vh; }
-#title .rail .hot { position: static; width: clamp(44px, 9.5vh, 82px); }
-#title .rail img { display: block; width: 100%; }
-#title .rail .hot:hover { background: #fff2; }
+#title .side { left: 92.8%; width: 6.8%; height: 10%; }
 #title .start { left: 37%; top: 75%; width: 27%; height: 9%; }
-#title .stage > nav { position: absolute; left: 50%; top: 87%; transform: translate(-50%, -50%); display: flex; flex-direction: row; gap: 1vw; width: max-content; }
+#title .stage > nav { position: fixed; z-index: 3; left: 50%; bottom: calc(2vh + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; flex-direction: row; gap: 1vw; width: max-content; }
 #title nav[hidden], #title .menu-row[hidden] { display: none; }
 #title nav button { min-width: clamp(84px, 13vw, 180px); }
 #title.open .start { display: none; }
 #title .tools { display: none; }
 /* HP posisi tegak: tombol teks di bawah gambar */
 @media (orientation: portrait) {
-  #title .rail, #title .hot.start { display: none; }
+  #title .hot.side, #title .hot.start { display: none; }
   #title .wrap { height: auto; min-height: 100%; }
   #title .stage > nav { position: static; transform: none; }
   #title .stage { aspect-ratio: auto; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -35,7 +31,3 @@
 }
 @media (orientation: landscape) { #title .tap { display: none; } }
 .qr { display: block; width: min(220px, 70%); margin: 0 auto 8px; image-rendering: pixelated; }
-/* bayangan lembut di tepi kanan: ikon lebih terbaca dan menyamarkan bekas ikon lama */
-@media (orientation: landscape) {
-  #title .stage::after { content: ''; position: absolute; inset: 0 0 0 85%; background: linear-gradient(90deg, #15142800, #151428c8 40%, #151428ee); pointer-events: none; }
-}
