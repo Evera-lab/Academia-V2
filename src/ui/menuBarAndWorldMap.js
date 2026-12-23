@@ -34,7 +34,6 @@ import { panel } from './characterPanels.js';
     ['hall', 'Academy', () => shared.goHall()],
     ['town', 'Town', () => shared.goTown()],
     ['lower', 'Lower Town', () => shared.goLower()],
-    ['cottage', 'Cottage', () => shared.enterCottage()],
     ['library', 'Library', () => shared.goLibrary()],
     ['tunnel', 'Tunnel', () => shared.goTunnel()],
     ['forest', 'Ancient Forest', () => shared.goForest()],

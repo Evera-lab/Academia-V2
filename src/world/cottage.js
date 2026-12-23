@@ -8,17 +8,14 @@ import { THINGS } from '../data/readableObjects.js';
 IMG.cottage = 'assets/images/cottage.webp';
 AREAS.cottage = {
   walk: [
-    [250, 220, 350, 120], // upper bedroom
-    [230, 310, 130, 75], // upper stair landing
-    [540, 300, 100, 60], // upper connecting passage
-    [600, 45, 265, 165], // conservatory
-    [600, 190, 275, 165], // study
-    [240, 575, 285, 130], // living room
-    [530, 585, 340, 125], // kitchen
-    [865, 545, 100, 180], // bathroom
-    [435, 690, 245, 170], // front hall and entrance
-    [185, 360, 115, 215], // staircase between floors
-    [215, 560, 65, 45], // lower stair landing
+    [263, 226, 329, 99], // upper bedroom floor
+    [530, 220, 80, 110], // upper landing by the conservatory
+    [611, 205, 252, 144], // upper study floor
+    [248, 575, 273, 129], // lower living room floor
+    [540, 586, 328, 121], // lower kitchen floor
+    [865, 575, 100, 145], // bathroom access
+    [435, 700, 245, 160], // front hall and entrance
+    [187, 361, 111, 267], // staircase between floors
   ],
   solid: [
     [325, 115, 185, 115], // bed
