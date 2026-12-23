@@ -82,7 +82,8 @@ export function draw() {
     () => {
       g.save();
       g.beginPath();
-      for (let i = 0; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]);
+      if (p.length >= 2) g.moveTo(p[0], p[1]);
+      for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]);
       g.clip();
       g.drawImage(pics.map, 0, 0, shared.MW, shared.MH);
       g.restore();
