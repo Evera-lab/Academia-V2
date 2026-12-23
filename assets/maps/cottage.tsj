@@ -1,0 +1,13 @@
+{
+  "image": "cottage.png",
+  "imageheight": 896,
+  "columns": 35,
+  "version": "1.10",
+  "type": "tileset",
+  "tilewidth": 32,
+  "tilecount": 980,
+  "name": "Cottage artwork",
+  "imagewidth": 1120,
+  "tileheight": 32,
+  "tiledversion": "1.10.2"
+}

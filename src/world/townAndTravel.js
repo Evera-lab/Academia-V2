@@ -50,8 +50,8 @@ export const folk = () =>
   );
 export function setArea(a) {
   shared.S.area = a;
-  shared.MW = a == 'tunnel' ? 806 : 1672;
-  shared.MH = a == 'tunnel' ? 768 : 941;
+  shared.MW = AREAS[a].width || (a == 'tunnel' ? 806 : 1672);
+  shared.MH = AREAS[a].height || (a == 'tunnel' ? 768 : 941);
   shared.GW = Math.ceil(shared.MW / 10);
   shared.GH = Math.ceil(shared.MH / 10);
   WALK.splice(0, WALK.length, ...AREAS[a].walk);

@@ -44,6 +44,7 @@ import './world/forestLogEvent.js';
 import './learning/difficultyLevels.js';
 import './learning/questionGenerators.js';
 import './world/lowerTown.js';
+import './world/cottage.js';
 import './core/assetLoader.js';
 import './learning/extraQuestionMakers.js';
 import './learning/examPractice.js';

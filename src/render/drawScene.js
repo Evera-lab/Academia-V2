@@ -63,6 +63,10 @@ export function draw() {
     g.fillStyle = '#000';
     g.fillRect(0, 0, shared.MW, shared.MH);
     g.drawImage(pics.library, 130, 0, 1412, shared.MH);
+  } else if (shared.S.area == 'cottage') {
+    g.fillStyle = '#000';
+    g.fillRect(0, 0, shared.MW, shared.MH);
+    g.drawImage(pics.cottage, 0, 0, shared.MW, shared.MH);
   } else g.drawImage(shared.inTown() ? pics.town : pics.map, 0, 0, shared.MW, shared.MH);
   g.imageSmoothingEnabled = false;
   if (shared.mark) {

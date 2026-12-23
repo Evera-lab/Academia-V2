@@ -25,6 +25,7 @@ Promise.all(
   pics.map = buildMap(raw.map);
   pics.town = buildMap(seasonArt(raw.town, 1));
   pics.library = buildMap(raw.library);
+  pics.cottage = raw.cottage;
   pics.tunnel = seasonArt(raw.tunnel, 0.6);
   pics.forestShut = pics.forest = seasonArt(raw.forest, 1);
   {

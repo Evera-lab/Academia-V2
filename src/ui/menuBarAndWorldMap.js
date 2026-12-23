@@ -1,6 +1,7 @@
 import { shared } from '../core/shared.js';
 import { pics } from '../core/state.js';
 import { panel } from './characterPanels.js';
+import { AREAS } from '../world/townAndTravel.js';
 
 // Icon menu bar and world map.
 {
@@ -35,14 +36,15 @@ import { panel } from './characterPanels.js';
     ['town', 'Town', () => shared.goTown()],
     ['lower', 'Lower Town', () => shared.goLower()],
     ['library', 'Library', () => shared.goLibrary()],
+    ['cottage', 'Cottage', () => shared.goCottage()],
     ['tunnel', 'Tunnel', () => shared.goTunnel()],
     ['forest', 'Ancient Forest', () => shared.goForest()],
   ];
   const here = () => shared.S.area || 'hall';
   function thumb(c, a, dot) {
     const g = c.getContext('2d'),
-      W = a == 'tunnel' ? 806 : 1672,
-      H = a == 'tunnel' ? 768 : 941,
+      W = AREAS[a].width || (a == 'tunnel' ? 806 : 1672),
+      H = AREAS[a].height || (a == 'tunnel' ? 768 : 941),
       k = Math.min(c.width / W, c.height / H),
       img = pics[a == 'hall' ? 'map' : a];
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -52,6 +54,7 @@ import { panel } from './characterPanels.js';
     g.setTransform(k, 0, 0, k, (c.width - W * k) / 2, (c.height - H * k) / 2);
     if (a == 'tunnel') g.drawImage(img, -176, 0, 1152, 768);
     else if (a == 'library') g.drawImage(img, 130, 0, 1412, 941);
+    else if (a == 'cottage') g.drawImage(img, 0, 0, W, H);
     else g.drawImage(img, 0, 0, W, H);
     if (dot) {
       g.fillStyle = '#ff3b3b';
