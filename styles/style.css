@@ -220,6 +220,9 @@ button {
   border-radius: 6px;
   image-rendering: pixelated;
 }
+#box.hero-pick button img.yuwanda-portrait {
+  image-rendering: auto;
+}
 #box.hero-pick button span {
   flex: 1;
 }
@@ -240,6 +243,9 @@ button {
   background: #151428;
   border: 2px solid #c9a35c;
   border-radius: 8px;
+}
+#box img.pf.yuwanda-pf {
+  image-rendering: auto;
 }
 #box img.pf.big {
   width: 92px;

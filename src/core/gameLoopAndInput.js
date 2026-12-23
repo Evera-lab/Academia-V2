@@ -21,6 +21,12 @@ export function frame(now) {
       (n ? 'Talk to ' + characterName(n) : (o.action ? o.verb || 'Study: ' : 'Read: ') + o.n);
     if (shared.$('act').textContent != s) shared.$('act').textContent = s;
   }
+  const eventNotice =
+    shared.yuwandaEvent && shared.yuwandaEvent.active
+      ? shared.yuwandaEvent.phase == 'playing'
+        ? '\n♫ Yuwanda is playing beneath the Ancient Tree.'
+        : '\n♫ Yuwanda is walking to the Ancient Tree.'
+      : '';
   const t =
     'Day ' +
     shared.S.day +
@@ -30,7 +36,8 @@ export function frame(now) {
     String((shared.S.min % 60) | 0).padStart(2, '0') +
     '\n' +
     GOAL[shared.S.step] +
-    shared.sqGoal();
+    shared.sqGoal() +
+    eventNotice;
   if (shared.$('info').textContent != t) shared.$('info').textContent = t;
   requestAnimationFrame(frame);
 }

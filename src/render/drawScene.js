@@ -118,6 +118,18 @@ export function draw() {
       shared.people[id].y,
       () => actor(shared.people[id], pics[id], NPC[id]?.name || characterName(id)),
     ]);
+  const yuwandaEvent = shared.yuwandaEvent;
+  if (yuwandaEvent && yuwandaEvent.active && yuwandaEvent.area == shared.S.area) {
+    list.push([
+      yuwandaEvent.y,
+      () =>
+        actor(
+          { ...yuwandaEvent, playingViolin: yuwandaEvent.phase == 'playing' },
+          pics.yuwanda,
+          NPC.yuwanda.name,
+        ),
+    ]);
+  }
   for (const t of shared.LT())
     list.push([
       2000,

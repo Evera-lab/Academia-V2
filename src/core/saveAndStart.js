@@ -34,6 +34,7 @@ export function save() {
 export function begin(d) {
   shared.S = d || fresh();
   shared.migrateSave();
+  if (shared.resetYuwandaEvent) shared.resetYuwandaEvent();
   if (shared.S.hero == 'sora' && !shared.S.sq.s) shared.S.sq.s = 1;
   setArea(shared.S.area || 'hall');
   reset();

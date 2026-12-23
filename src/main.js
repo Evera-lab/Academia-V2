@@ -41,6 +41,7 @@ import './world/library.js';
 import './world/tunnel.js';
 import './world/forest.js';
 import './world/forestLogEvent.js';
+import './characters/yuwandaEvent.js';
 import './learning/difficultyLevels.js';
 import './learning/questionGenerators.js';
 import './world/lowerTown.js';

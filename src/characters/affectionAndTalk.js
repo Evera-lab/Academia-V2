@@ -58,6 +58,21 @@ const greeting = (id) => {
     a = shared.S.friend[id];
   return a <= -10 ? n.cold : n.talk[a < 25 ? 0 : a < 55 ? 1 : 2];
 };
+const yuwandaMood = (expression) => {
+  if (typeof shared.yuwandaMood == 'function') shared.yuwandaMood(expression);
+};
+const yuwandaMoodFromBond = (affection) =>
+  affection <= -45
+    ? 'furious'
+    : affection <= -10
+      ? 'disappointed'
+      : affection >= 70
+        ? 'loving'
+        : affection >= 35
+          ? 'shy'
+          : affection < 0
+            ? 'sad'
+            : 'happy';
 
 // Topics available right now: upset characters only offer "repair" topics.
 function topics(id) {
@@ -75,6 +90,7 @@ export function talk(id) {
     shared.S.talked[id] = shared.S.day;
     if (shared.S.friend[id] > -10) mood(id, 2);
   }
+  if (id == 'yuwanda') yuwandaMood(yuwandaMoodFromBond(shared.S.friend[id]));
   let line = greeting(id),
     b = [];
   const q = STEPS[shared.S.step] == id;
@@ -135,6 +151,7 @@ function interact(id) {
 function chat(id) {
   const n = NPC[id],
     t = topics(id);
+  if (id == 'yuwanda') yuwandaMood(yuwandaMoodFromBond(shared.S.friend[id]));
   if (!t.length)
     return shared.show(
       n.name,
@@ -156,6 +173,17 @@ function chat(id) {
 }
 
 function topic(id, c) {
+  if (id == 'yuwanda') {
+    const topicMood = {
+      light: 'happy',
+      rug: 'happy',
+      clutter: 'shy',
+      palette: 'happy',
+      secret: 'loving',
+      apology: shared.S.friend[id] < -35 ? 'sad' : 'shy',
+    };
+    yuwandaMood(topicMood[c.id] || yuwandaMoodFromBond(shared.S.friend[id]));
+  }
   shared.S.convo[id] = shared.S.convo[id] || {};
   shared.S.convo[id][c.id] = c.repair ? shared.S.day : 1;
   node(id, c, c.start);
@@ -172,6 +200,22 @@ function node(id, c, nd) {
 function answerChoice(id, c, ch) {
   const n = NPC[id],
     m = mood(id, ch.d);
+  if (id == 'yuwanda') {
+    const affectionAfterChoice = shared.S.friend[id];
+    const expression =
+      ch.d <= -6
+        ? 'furious'
+        : ch.d < 0
+          ? 'disappointed'
+          : ch.d >= 8 && affectionAfterChoice >= 45
+            ? 'loving'
+            : ch.d >= 4
+              ? 'happy'
+              : ch.d > 0
+                ? 'shy'
+                : 'sad';
+    yuwandaMood(expression);
+  }
   if (id == 'sora') shared.sx(ch.d < 0 ? 'angry' : ch.d >= 5 ? 'shy' : 'calm');
   if (id == 'vermonte') shared.vface(ch.d < 0 ? 'angry' : ch.d >= 6 ? 'shy' : 'calm');
   shared.show(

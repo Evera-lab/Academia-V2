@@ -12,11 +12,11 @@ NPC.yuwanda = {
   name: 'Yuwanda',
   role: 'Interior Design',
   tint: '#7fd0ff',
-  desc: 'A calm, elegant interior designer who studies how rooms make people feel. She quietly rearranges the academy’s furniture in her head, and she notices every crooked frame.',
-  traits: ['Elegant', 'Perceptive', 'Reserved'],
-  likes: ['Warm light', 'Fine fabrics', 'Tidy shelves'],
-  dislikes: ['Clutter', 'Harsh lighting', 'Matching everything'],
-  motto: '“A room should feel like a deep breath.”',
+  desc: 'A quiet, elegant interior designer with a deep love for gentle melodies. She notices the small details others miss, and often visits the Ancient Tree to play her violin in the afternoon.',
+  traits: ['Elegant', 'Perceptive', 'Musical'],
+  likes: ['Warm light', 'Fine fabrics', 'Violin music', 'Quiet places'],
+  dislikes: ['Clutter', 'Harsh lighting', 'Unkind words'],
+  motto: '“Some feelings are easier to express through music.”',
   sch: [
     [6, 'lounge'],
     [12, 'terrace'],
@@ -271,17 +271,43 @@ QUIZ.yuwanda = {
 export function buildYuwanda(raw) {
   const P = pics.yuwanda,
     T = (k) => {
-      const c = tinted(raw['yuwanda_' + k]);
-      c.sc = 0.29;
+      const c = tinted(raw['yuwanda_new_' + k]);
+      c.sc = 0.21;
       return c;
-    };
-  P.down0 = T('down0');
-  P.down1 = P.down0;
-  P.down2 = P.down0;
-  P.up0 = T('b0');
-  for (let i = 0; i < 4; i++) P['side' + i] = T('side' + i);
-  P.dnW = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => T('f' + i));
-  P.upW = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => T('b' + i));
-  P.portrait = tinted(raw.yuwanda_portrait);
+    },
+    R = (kind) => [0, 1, 2, 3].map((i) => T(kind + '_' + i));
+
+  // Movement, idle and violin-playing animation frames use the same new model.
+  P.sides = 4;
+  P.dnW = R('front');
+  P.upW = R('back');
+  P.idle = R('idle');
+  P.violin = R('violin');
+  P.down0 = P.dnW[0];
+  P.down1 = P.dnW[1];
+  P.down2 = P.dnW[2];
+  P.up0 = P.upW[0];
+  for (let i = 0; i < 4; i++) P['side' + i] = T('side_' + i);
+
+  P.portrait = tinted(raw.yuwanda_new_portrait);
   P.portrait.cls = 'calm';
+  P.exp = {};
+  const expressions = {
+    happy: ['happy', 'calm'],
+    sad: ['sad', 'calm'],
+    shy: ['shy', 'shy'],
+    loving: ['loving', 'shy'],
+    disappointed: ['disappointed', 'grumpy'],
+    furious: ['furious', 'angry'],
+  };
+  for (const [key, [asset, cls]] of Object.entries(expressions)) {
+    const face = tinted(raw['yuwanda_new_portrait_' + asset]);
+    face.cls = cls;
+    P.exp[key] = face;
+  }
+  P.cur = null;
+  shared.yuwandaMood = (expression = 'calm') => {
+    P.cur = P.exp[expression] || null;
+    return P.cur || P.portrait;
+  };
 }

@@ -45,7 +45,9 @@ shared.inTown = inTown;
 export const folk = () =>
   Object.fromEntries(
     Object.entries(shared.people).filter(
-      ([id]) => (shared.S.area || 'hall') == (id == 'vermonte' ? 'town' : 'hall'),
+      ([id]) =>
+        (shared.S.area || 'hall') == (id == 'vermonte' ? 'town' : 'hall') &&
+        !(id == 'yuwanda' && shared.yuwandaEvent && shared.yuwandaEvent.active),
     ),
   );
 export function setArea(a) {

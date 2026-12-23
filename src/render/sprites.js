@@ -28,6 +28,10 @@ export function actor(a, set, name) {
     im = (dy < 0 ? set.upW : set.dnW)[n % (dy < 0 ? set.upW : set.dnW).length];
   if (set === pics.aressaga && !mv && set.idle)
     im = set.idle[Math.floor(shared.last / 480) % set.idle.length];
+  if (set === pics.yuwanda && a.playingViolin && set.violin)
+    im = set.violin[Math.floor(shared.last / 260) % set.violin.length];
+  else if (set === pics.yuwanda && !mv && set.idle)
+    im = set.idle[Math.floor(shared.last / 620) % set.idle.length];
   if (set === pics.sora && !mv && shared.SI.act) im = shared.soraImg();
   if (set === pics.vermonte && shared.S.hero != 'vermonte' && !mv && shared.VW > 0 && shared.VN % 2)
     im = set.read;

@@ -1,27 +1,44 @@
 import { IMG } from '../data/imageManifest.js';
 
-// Yuwanda sprite set: stand, 8-frame front and back walk, 4-frame side walk, portrait.
+// Current Yuwanda model and expression portraits supplied with the character update.
+// The older files remain in the project for backwards compatibility, but the game
+// now builds Yuwanda from this transparent PNG sprite set.
 Object.assign(IMG, {
-  yuwanda_down0: 'assets/images/yuwanda_down0.webp',
-  yuwanda_portrait: 'assets/images/yuwanda_portrait.webp',
-  yuwanda_f0: 'assets/images/yuwanda_f0.webp',
-  yuwanda_b0: 'assets/images/yuwanda_b0.webp',
-  yuwanda_f1: 'assets/images/yuwanda_f1.webp',
-  yuwanda_b1: 'assets/images/yuwanda_b1.webp',
-  yuwanda_f2: 'assets/images/yuwanda_f2.webp',
-  yuwanda_b2: 'assets/images/yuwanda_b2.webp',
-  yuwanda_f3: 'assets/images/yuwanda_f3.webp',
-  yuwanda_b3: 'assets/images/yuwanda_b3.webp',
-  yuwanda_f4: 'assets/images/yuwanda_f4.webp',
-  yuwanda_b4: 'assets/images/yuwanda_b4.webp',
-  yuwanda_f5: 'assets/images/yuwanda_f5.webp',
-  yuwanda_b5: 'assets/images/yuwanda_b5.webp',
-  yuwanda_f6: 'assets/images/yuwanda_f6.webp',
-  yuwanda_b6: 'assets/images/yuwanda_b6.webp',
-  yuwanda_f7: 'assets/images/yuwanda_f7.webp',
-  yuwanda_b7: 'assets/images/yuwanda_b7.webp',
-  yuwanda_side0: 'assets/images/yuwanda_side0.webp',
-  yuwanda_side1: 'assets/images/yuwanda_side1.webp',
-  yuwanda_side2: 'assets/images/yuwanda_side2.webp',
-  yuwanda_side3: 'assets/images/yuwanda_side3.webp',
+  yuwanda_new_portrait: 'assets/images/Yuwanda_portrait.png',
+  yuwanda_new_portrait_happy: 'assets/images/Yuwanda_portrait_Happy.png',
+  yuwanda_new_portrait_sad: 'assets/images/Yuwanda_portrait_Sad.png',
+  yuwanda_new_portrait_shy: 'assets/images/Yuwanda_portrait_Shy.png',
+  yuwanda_new_portrait_loving: 'assets/images/Yuwanda_portrait_loving.png',
+  yuwanda_new_portrait_disappointed: 'assets/images/Yuwanda_portrait_Dissapointed.png',
+  yuwanda_new_portrait_furious: 'assets/images/Yuwanda_portrait_Furious.png',
+  ...Object.fromEntries(
+    Array.from({ length: 4 }, (_, i) => [
+      'yuwanda_new_idle_' + i,
+      'assets/images/Yuwanda_idle_' + i + '.png',
+    ]),
+  ),
+  ...Object.fromEntries(
+    Array.from({ length: 4 }, (_, i) => [
+      'yuwanda_new_violin_' + i,
+      'assets/images/Yuwanda_idle_time_' + i + '.png',
+    ]),
+  ),
+  ...Object.fromEntries(
+    Array.from({ length: 4 }, (_, i) => [
+      'yuwanda_new_front_' + i,
+      'assets/images/Yuwanda_walk_front_' + i + '.png',
+    ]),
+  ),
+  ...Object.fromEntries(
+    Array.from({ length: 4 }, (_, i) => [
+      'yuwanda_new_back_' + i,
+      'assets/images/Yuwanda_walk_back_' + i + '.png',
+    ]),
+  ),
+  ...Object.fromEntries(
+    Array.from({ length: 4 }, (_, i) => [
+      'yuwanda_new_side_' + i,
+      'assets/images/Yuwanda_walk_side_' + i + '.png',
+    ]),
+  ),
 });

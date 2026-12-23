@@ -25,7 +25,7 @@ shared.el = el;
 export const face = (id, cls) => {
   const i = new Image();
   i.src = pics[id].portrait.toDataURL();
-  i.className = cls || 'pf';
+  i.className = (cls || 'pf') + (id == 'yuwanda' ? ' yuwanda-pf' : '');
   return i;
 };
 const tags = (l) => {

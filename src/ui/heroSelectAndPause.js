@@ -20,6 +20,7 @@ function choose() {
       im = new Image();
     im.src = pics[id].portrait.toDataURL();
     im.alt = '';
+    if (id == 'yuwanda') im.className = 'yuwanda-portrait';
     im.setAttribute('aria-hidden', 'true');
     b.textContent = '';
     b.append(im, shared.el('span', '', label));

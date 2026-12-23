@@ -12,6 +12,7 @@ export function update(dt) {
     shared.S.min -= 1440;
     shared.S.day++;
   }
+  if (shared.updateYuwandaEvent) shared.updateYuwandaEvent(dt);
   if (shared.path.length) {
     const w = shared.path[0],
       ex = w[0] - shared.S.x,
