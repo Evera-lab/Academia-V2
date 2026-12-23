@@ -9,6 +9,7 @@ IMG.cottage = 'assets/images/cottage.webp';
 AREAS.cottage = {
   walk: [
     [263, 226, 329, 99], // upper bedroom floor
+    [230, 300, 75, 90], // landing connecting the bedroom to the staircase
     [530, 220, 80, 110], // upper landing by the conservatory
     [611, 205, 252, 144], // upper study floor
     [248, 575, 273, 129], // lower living room floor
