@@ -4,6 +4,7 @@ import { place, spots } from '../core/state.js';
 
 shared.yuwandaStep = yuwandaStep;
 shared.yuwandaSpawn = yuwandaSpawn;
+shared.yuwandaDue = () => place('yuwanda');
 
 // Midday event: Yuwanda walks from the Academy to the Ancient Tree and plays the violin there.
 // The hours are set in NPC.yuwanda.sch (yuwanda.js): the schedule entry named 'tree'.
@@ -57,7 +58,8 @@ function yuwandaStep(dt) {
   const p = shared.people.yuwanda;
   if (!p) return;
   const to = place('yuwanda');
-  if (to != p.at) {
+  // Stay at the tree until the player's song is over.
+  if (to != p.at && !(p.play && shared.songHolds())) {
     // Start from wherever she is now, even halfway through the trip.
     const back = p.ti >= 0 ? trip.slice(0, p.ti + 1).reverse() : null;
     // (PATH has no entry for the hall or the tree.)

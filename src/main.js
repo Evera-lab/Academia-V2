@@ -31,6 +31,7 @@ import './characters/sora.js';
 import './characters/yuwandaSprites.js';
 import './characters/yuwanda.js';
 import './characters/yuwandaViolin.js';
+import './characters/yuwandaRecital.js';
 import './characters/vermonte.js';
 import './data/newDialogues.js';
 import './ui/inventoryBag.js';

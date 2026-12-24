@@ -143,6 +143,9 @@ function interact(id) {
         shared.S.friend[id] <= -10 ? 'grumpy' : shared.S.friend[id] >= 20 ? 'calm' : null,
       );
     if (id == 'yuwanda') shared.yface(yuwandaGreetingFace(shared.S.friend[id]));
+    // Her performance has its own conversation, unless she is upset with the player.
+    if (id == 'yuwanda' && shared.people.yuwanda?.play && shared.S.friend.yuwanda > -10)
+      return shared.violinTalk();
     return talk(id);
   }
   const line =
