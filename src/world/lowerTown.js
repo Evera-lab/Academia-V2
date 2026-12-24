@@ -90,8 +90,8 @@ THINGS.push(
   { n: 'Lower Town', x: 848, y: 915, r: 70, area: 'town', action: 'goLower', verb: 'Go down to ' },
   {
     n: 'Academy Town',
-    x: 863,
-    y: 1400,
+    x: 1076,
+    y: 200,
     r: 75,
     area: 'lower',
     action: 'leaveLower',
