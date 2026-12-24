@@ -9,7 +9,7 @@
  "height": 45,
  "tilewidth": 16,
  "tileheight": 32,
- "nextlayerid": 36,
+ "nextlayerid": 128,
  "nextobjectid": 15,
  "tilesets": [],
  "layers": [
@@ -41,7 +41,503 @@
    ]
   },
   {
+   "id": 2,
+   "name": "Cut 1",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-001.webp",
+   "imagewidth": 37,
+   "imageheight": 148,
+   "offsetx": 554,
+   "offsety": 278,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
    "id": 3,
+   "name": "Cut 2",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-002.webp",
+   "imagewidth": 67,
+   "imageheight": 177,
+   "offsetx": 402,
+   "offsety": 274,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Cut 3",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-003.webp",
+   "imagewidth": 112,
+   "imageheight": 51,
+   "offsetx": 761,
+   "offsety": 471,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Cut 4",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-004.webp",
+   "imagewidth": 57,
+   "imageheight": 93,
+   "offsetx": 864,
+   "offsety": 484,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Cut 5",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-005.webp",
+   "imagewidth": 82,
+   "imageheight": 82,
+   "offsetx": 484,
+   "offsety": 820,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Cut 6",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-006.webp",
+   "imagewidth": 157,
+   "imageheight": 105,
+   "offsetx": 234,
+   "offsety": 805,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Cut 7",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-007.webp",
+   "imagewidth": 93,
+   "imageheight": 165,
+   "offsetx": 34,
+   "offsety": 673,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Cut 8",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-008.webp",
+   "imagewidth": 40,
+   "imageheight": 32,
+   "offsetx": 1223,
+   "offsety": 697,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Cut 9",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-009.webp",
+   "imagewidth": 44,
+   "imageheight": 24,
+   "offsetx": 925,
+   "offsety": 687,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Cut 10",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-010.webp",
+   "imagewidth": 66,
+   "imageheight": 102,
+   "offsetx": 1220,
+   "offsety": 919,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Cut 11",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-011.webp",
+   "imagewidth": 30,
+   "imageheight": 45,
+   "offsetx": 1721,
+   "offsety": 1008,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Cut 12",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-012.webp",
+   "imagewidth": 75,
+   "imageheight": 129,
+   "offsetx": 1946,
+   "offsety": 796,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Cut 13",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-013.webp",
+   "imagewidth": 91,
+   "imageheight": 80,
+   "offsetx": 1949,
+   "offsety": 665,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Cut 14",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-014.webp",
+   "imagewidth": 183,
+   "imageheight": 85,
+   "offsetx": 1408,
+   "offsety": 445,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Cut 15",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-015.webp",
+   "imagewidth": 37,
+   "imageheight": 99,
+   "offsetx": 1359,
+   "offsety": 453,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Cut 16",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-016.webp",
+   "imagewidth": 36,
+   "imageheight": 48,
+   "offsetx": 1137,
+   "offsety": 263,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 18,
    "name": "Collision 33",
    "type": "objectgroup",
    "visible": true,
@@ -365,6 +861,7 @@
      ]
     }
    ],
+   "locked": true,
    "properties": [
     {
      "name": "solid",
@@ -379,7 +876,7 @@
    ]
   },
   {
-   "id": 4,
+   "id": 19,
    "name": "Collision 4",
    "type": "objectgroup",
    "visible": true,
@@ -2231,483 +2728,18 @@
    ]
   },
   {
-   "id": 5,
-   "name": "Cut 29",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133792009.webp",
-   "imagewidth": 16,
-   "imageheight": 14,
-   "offsetx": 1139,
-   "offsety": 79,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 6,
-   "name": "Cut 28",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133782018.webp",
-   "imagewidth": 16,
-   "imageheight": 16,
-   "offsetx": 1001,
-   "offsety": 79,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 7,
-   "name": "Cut 27",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133768058.webp",
-   "imagewidth": 19,
-   "imageheight": 56,
-   "offsetx": 1137,
-   "offsety": 261,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 8,
-   "name": "Cut 26",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133751128.webp",
-   "imagewidth": 43,
-   "imageheight": 24,
-   "offsetx": 927,
-   "offsety": 692,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 9,
-   "name": "Cut 25",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133739239.webp",
-   "imagewidth": 36,
-   "imageheight": 29,
-   "offsetx": 1222,
-   "offsety": 694,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 10,
-   "name": "Cut 24",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133721684.webp",
-   "imagewidth": 66,
-   "imageheight": 28,
-   "offsetx": 948,
-   "offsety": 581,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 11,
-   "name": "Cut 23",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133704170.webp",
-   "imagewidth": 50,
-   "imageheight": 33,
-   "offsetx": 1167,
-   "offsety": 579,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 12,
-   "name": "Cut 22",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133678801.webp",
-   "imagewidth": 143,
-   "imageheight": 140,
-   "offsetx": 1022,
-   "offsety": 477,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 13,
-   "name": "Cut 21",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133579968.webp",
-   "imagewidth": 63,
-   "imageheight": 76,
-   "offsetx": 693,
-   "offsety": 1203,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 14,
-   "name": "Cut 20",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133515102.webp",
-   "imagewidth": 411,
-   "imageheight": 101,
-   "offsetx": 32,
-   "offsety": 230,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 15,
-   "name": "Cut 19",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133417294.webp",
-   "imagewidth": 167,
-   "imageheight": 54,
-   "offsetx": 759,
-   "offsety": 472,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 16,
-   "name": "Cut 18",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133400409.webp",
-   "imagewidth": 58,
-   "imageheight": 72,
-   "offsetx": 670,
-   "offsety": 437,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 17,
+   "id": 20,
    "name": "Cut 17",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798133333962.webp",
-   "imagewidth": 169,
-   "imageheight": 144,
-   "offsetx": 472,
-   "offsety": 427,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 18,
-   "name": "Cut 16",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133318108.webp",
-   "imagewidth": 42,
-   "imageheight": 130,
-   "offsetx": 439,
-   "offsety": 352,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 19,
-   "name": "Cut 15",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133293253.webp",
-   "imagewidth": 490,
-   "imageheight": 119,
-   "offsetx": 1410,
-   "offsety": 408,
-   "properties": [
-    {
-     "name": "solid",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "path",
-     "type": "bool",
-     "value": false
-    },
-    {
-     "name": "ysort",
-     "type": "bool",
-     "value": true
-    }
-   ]
-  },
-  {
-   "id": 20,
-   "name": "Cut 14",
-   "type": "imagelayer",
-   "visible": true,
-   "opacity": 1,
-   "x": 0,
-   "y": 0,
-   "image": "images/cut-1798133231036.webp",
-   "imagewidth": 64,
-   "imageheight": 103,
-   "offsetx": 1339,
-   "offsety": 450,
+   "image": "images/cut-t7-017.webp",
+   "imagewidth": 28,
+   "imageheight": 42,
+   "offsetx": 1000,
+   "offsety": 266,
    "properties": [
     {
      "name": "solid",
@@ -2728,17 +2760,18 @@
   },
   {
    "id": 21,
-   "name": "Cut 13",
+   "name": "Cut 18",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798133193288.webp",
-   "imagewidth": 58,
-   "imageheight": 77,
-   "offsetx": 1950,
-   "offsety": 671,
+   "image": "images/cut-t7-018.webp",
+   "imagewidth": 15,
+   "imageheight": 14,
+   "offsetx": 1001,
+   "offsety": 79,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -2759,17 +2792,18 @@
   },
   {
    "id": 22,
-   "name": "Cut 12",
+   "name": "Cut 19",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798133168968.webp",
-   "imagewidth": 74,
-   "imageheight": 106,
-   "offsetx": 1943,
-   "offsety": 796,
+   "image": "images/cut-t7-019.webp",
+   "imagewidth": 16,
+   "imageheight": 13,
+   "offsetx": 1139,
+   "offsety": 78,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -2790,17 +2824,18 @@
   },
   {
    "id": 23,
-   "name": "Cut 11",
+   "name": "Cut 20",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798133131281.webp",
-   "imagewidth": 250,
-   "imageheight": 118,
-   "offsetx": 1724,
-   "offsety": 961,
+   "image": "images/cut-t7-020.webp",
+   "imagewidth": 48,
+   "imageheight": 63,
+   "offsetx": 33,
+   "offsety": 257,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -2821,17 +2856,18 @@
   },
   {
    "id": 24,
-   "name": "Cut 10",
+   "name": "Cut 21",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798133049004.webp",
-   "imagewidth": 451,
-   "imageheight": 121,
-   "offsetx": 1492,
-   "offsety": 1217,
+   "image": "images/cut-t7-021.webp",
+   "imagewidth": 48,
+   "imageheight": 68,
+   "offsetx": 81,
+   "offsety": 260,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -2852,17 +2888,18 @@
   },
   {
    "id": 25,
-   "name": "Cut 9",
+   "name": "Cut 22",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798133003546.webp",
-   "imagewidth": 303,
-   "imageheight": 139,
-   "offsetx": 77,
-   "offsety": 734,
+   "image": "images/cut-t7-022.webp",
+   "imagewidth": 48,
+   "imageheight": 43,
+   "offsetx": 129,
+   "offsety": 287,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -2883,17 +2920,18 @@
   },
   {
    "id": 26,
-   "name": "Cut 8",
+   "name": "Cut 23",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798132952726.webp",
-   "imagewidth": 345,
-   "imageheight": 206,
-   "offsetx": 1450,
-   "offsety": 677,
+   "image": "images/cut-t7-023.webp",
+   "imagewidth": 48,
+   "imageheight": 54,
+   "offsetx": 177,
+   "offsety": 274,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -2914,17 +2952,18 @@
   },
   {
    "id": 27,
-   "name": "Cut 7",
+   "name": "Cut 24",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798132897100.webp",
-   "imagewidth": 282,
-   "imageheight": 12,
-   "offsetx": 72,
-   "offsety": 1111,
+   "image": "images/cut-t7-024.webp",
+   "imagewidth": 48,
+   "imageheight": 60,
+   "offsetx": 225,
+   "offsety": 265,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -2945,17 +2984,18 @@
   },
   {
    "id": 28,
-   "name": "Cut 6",
+   "name": "Cut 25",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798132868254.webp",
-   "imagewidth": 62,
-   "imageheight": 95,
-   "offsetx": 423,
-   "offsety": 1194,
+   "image": "images/cut-t7-025.webp",
+   "imagewidth": 48,
+   "imageheight": 90,
+   "offsetx": 273,
+   "offsety": 231,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -2976,17 +3016,18 @@
   },
   {
    "id": 29,
-   "name": "Cut 5",
+   "name": "Cut 26",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798132836537.webp",
-   "imagewidth": 62,
-   "imageheight": 54,
-   "offsetx": 694,
-   "offsety": 1217,
+   "image": "images/cut-t7-026.webp",
+   "imagewidth": 48,
+   "imageheight": 88,
+   "offsetx": 321,
+   "offsety": 230,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -3007,17 +3048,18 @@
   },
   {
    "id": 30,
-   "name": "Cut 4",
+   "name": "Cut 27",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798132801726.webp",
-   "imagewidth": 590,
-   "imageheight": 73,
-   "offsetx": 785,
-   "offsety": 1261,
+   "image": "images/cut-t7-027.webp",
+   "imagewidth": 48,
+   "imageheight": 43,
+   "offsetx": 369,
+   "offsety": 271,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -3038,17 +3080,18 @@
   },
   {
    "id": 31,
-   "name": "Cut 3",
+   "name": "Cut 28",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798132713510.webp",
-   "imagewidth": 146,
-   "imageheight": 36,
-   "offsetx": 1383,
-   "offsety": 1002,
+   "image": "images/cut-t7-028.webp",
+   "imagewidth": 26,
+   "imageheight": 40,
+   "offsetx": 417,
+   "offsety": 271,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -3069,17 +3112,18 @@
   },
   {
    "id": 32,
-   "name": "Cut 2",
+   "name": "Cut 29",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798132683865.webp",
-   "imagewidth": 186,
-   "imageheight": 142,
-   "offsetx": 1098,
-   "offsety": 882,
+   "image": "images/cut-t7-029.webp",
+   "imagewidth": 13,
+   "imageheight": 55,
+   "offsetx": 1142,
+   "offsety": 261,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -3100,17 +3144,18 @@
   },
   {
    "id": 33,
-   "name": "Cut 1",
+   "name": "Cut 30",
    "type": "imagelayer",
    "visible": true,
    "opacity": 1,
    "x": 0,
    "y": 0,
-   "image": "images/cut-1798132620136.webp",
-   "imagewidth": 614,
-   "imageheight": 179,
-   "offsetx": 478,
-   "offsety": 760,
+   "image": "images/cut-t7-030.webp",
+   "imagewidth": 48,
+   "imageheight": 55,
+   "offsetx": 1411,
+   "offsety": 470,
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -3131,6 +3176,2950 @@
   },
   {
    "id": 34,
+   "name": "Cut 31",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-031.webp",
+   "imagewidth": 48,
+   "imageheight": 56,
+   "offsetx": 1459,
+   "offsety": 447,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Cut 32",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-032.webp",
+   "imagewidth": 48,
+   "imageheight": 55,
+   "offsetx": 1507,
+   "offsety": 447,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "name": "Cut 33",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-033.webp",
+   "imagewidth": 48,
+   "imageheight": 31,
+   "offsetx": 1555,
+   "offsety": 470,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "name": "Cut 34",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-034.webp",
+   "imagewidth": 48,
+   "imageheight": 56,
+   "offsetx": 1603,
+   "offsety": 444,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "name": "Cut 35",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-035.webp",
+   "imagewidth": 48,
+   "imageheight": 37,
+   "offsetx": 1651,
+   "offsety": 435,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "name": "Cut 36",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-036.webp",
+   "imagewidth": 48,
+   "imageheight": 35,
+   "offsetx": 1699,
+   "offsety": 420,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "name": "Cut 37",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-037.webp",
+   "imagewidth": 48,
+   "imageheight": 34,
+   "offsetx": 1747,
+   "offsety": 418,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "name": "Cut 38",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-038.webp",
+   "imagewidth": 48,
+   "imageheight": 44,
+   "offsetx": 1795,
+   "offsety": 408,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "name": "Cut 39",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-039.webp",
+   "imagewidth": 48,
+   "imageheight": 34,
+   "offsetx": 1843,
+   "offsety": 415,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "name": "Cut 40",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-040.webp",
+   "imagewidth": 9,
+   "imageheight": 10,
+   "offsetx": 1891,
+   "offsety": 433,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "name": "Cut 41",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-041.webp",
+   "imagewidth": 48,
+   "imageheight": 120,
+   "offsetx": 473,
+   "offsety": 443,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "name": "Cut 42",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-042.webp",
+   "imagewidth": 48,
+   "imageheight": 143,
+   "offsetx": 521,
+   "offsety": 426,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "name": "Cut 43",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-043.webp",
+   "imagewidth": 48,
+   "imageheight": 142,
+   "offsetx": 569,
+   "offsety": 426,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "name": "Cut 44",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-044.webp",
+   "imagewidth": 24,
+   "imageheight": 90,
+   "offsetx": 617,
+   "offsety": 463,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "name": "Cut 45",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-045.webp",
+   "imagewidth": 58,
+   "imageheight": 70,
+   "offsetx": 670,
+   "offsety": 437,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "name": "Cut 46",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-046.webp",
+   "imagewidth": 12,
+   "imageheight": 15,
+   "offsetx": 466,
+   "offsety": 465,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "name": "Cut 47",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-047.webp",
+   "imagewidth": 100,
+   "imageheight": 52,
+   "offsetx": 759,
+   "offsety": 471,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "name": "Cut 48",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-048.webp",
+   "imagewidth": 48,
+   "imageheight": 138,
+   "offsetx": 1022,
+   "offsety": 477,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "name": "Cut 49",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-049.webp",
+   "imagewidth": 48,
+   "imageheight": 124,
+   "offsetx": 1070,
+   "offsety": 491,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "name": "Cut 50",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-050.webp",
+   "imagewidth": 47,
+   "imageheight": 136,
+   "offsetx": 1118,
+   "offsety": 479,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "name": "Cut 51",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-051.webp",
+   "imagewidth": 29,
+   "imageheight": 33,
+   "offsetx": 1168,
+   "offsety": 578,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "name": "Cut 52",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-052.webp",
+   "imagewidth": 66,
+   "imageheight": 28,
+   "offsetx": 948,
+   "offsety": 580,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "name": "Cut 53",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-053.webp",
+   "imagewidth": 48,
+   "imageheight": 66,
+   "offsetx": 1450,
+   "offsety": 815,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "name": "Cut 54",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-054.webp",
+   "imagewidth": 48,
+   "imageheight": 52,
+   "offsetx": 1498,
+   "offsety": 779,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "name": "Cut 55",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-055.webp",
+   "imagewidth": 48,
+   "imageheight": 106,
+   "offsetx": 1546,
+   "offsety": 685,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "name": "Cut 56",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-056.webp",
+   "imagewidth": 48,
+   "imageheight": 81,
+   "offsetx": 1594,
+   "offsety": 677,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "name": "Cut 57",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-057.webp",
+   "imagewidth": 48,
+   "imageheight": 55,
+   "offsetx": 1642,
+   "offsety": 689,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "name": "Cut 58",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-058.webp",
+   "imagewidth": 48,
+   "imageheight": 52,
+   "offsetx": 1690,
+   "offsety": 682,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 62,
+   "name": "Cut 59",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-059.webp",
+   "imagewidth": 48,
+   "imageheight": 37,
+   "offsetx": 1738,
+   "offsety": 681,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "name": "Cut 60",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-060.webp",
+   "imagewidth": 8,
+   "imageheight": 15,
+   "offsetx": 1786,
+   "offsety": 696,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "name": "Cut 61",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-061.webp",
+   "imagewidth": 48,
+   "imageheight": 156,
+   "offsetx": 505,
+   "offsety": 782,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "name": "Cut 62",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-062.webp",
+   "imagewidth": 48,
+   "imageheight": 106,
+   "offsetx": 553,
+   "offsety": 771,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 66,
+   "name": "Cut 63",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-063.webp",
+   "imagewidth": 48,
+   "imageheight": 43,
+   "offsetx": 601,
+   "offsety": 834,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 67,
+   "name": "Cut 64",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-064.webp",
+   "imagewidth": 48,
+   "imageheight": 82,
+   "offsetx": 649,
+   "offsety": 792,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 68,
+   "name": "Cut 65",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-065.webp",
+   "imagewidth": 48,
+   "imageheight": 107,
+   "offsetx": 697,
+   "offsety": 759,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 69,
+   "name": "Cut 66",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-066.webp",
+   "imagewidth": 48,
+   "imageheight": 107,
+   "offsetx": 745,
+   "offsety": 759,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "name": "Cut 67",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-067.webp",
+   "imagewidth": 48,
+   "imageheight": 91,
+   "offsetx": 793,
+   "offsety": 775,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 71,
+   "name": "Cut 68",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-068.webp",
+   "imagewidth": 48,
+   "imageheight": 99,
+   "offsetx": 841,
+   "offsety": 775,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 72,
+   "name": "Cut 69",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-069.webp",
+   "imagewidth": 48,
+   "imageheight": 113,
+   "offsetx": 889,
+   "offsety": 776,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 73,
+   "name": "Cut 70",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-070.webp",
+   "imagewidth": 48,
+   "imageheight": 90,
+   "offsetx": 937,
+   "offsety": 811,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 74,
+   "name": "Cut 71",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-071.webp",
+   "imagewidth": 48,
+   "imageheight": 78,
+   "offsetx": 985,
+   "offsety": 823,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 75,
+   "name": "Cut 72",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-072.webp",
+   "imagewidth": 48,
+   "imageheight": 87,
+   "offsetx": 1033,
+   "offsety": 823,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 76,
+   "name": "Cut 73",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-073.webp",
+   "imagewidth": 48,
+   "imageheight": 92,
+   "offsetx": 1081,
+   "offsety": 858,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 77,
+   "name": "Cut 74",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-074.webp",
+   "imagewidth": 48,
+   "imageheight": 36,
+   "offsetx": 1129,
+   "offsety": 923,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 78,
+   "name": "Cut 75",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-075.webp",
+   "imagewidth": 48,
+   "imageheight": 48,
+   "offsetx": 1177,
+   "offsety": 941,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 79,
+   "name": "Cut 76",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-076.webp",
+   "imagewidth": 48,
+   "imageheight": 85,
+   "offsetx": 1225,
+   "offsety": 938,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 80,
+   "name": "Cut 77",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-077.webp",
+   "imagewidth": 4,
+   "imageheight": 17,
+   "offsetx": 1273,
+   "offsety": 1002,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 81,
+   "name": "Cut 78",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-078.webp",
+   "imagewidth": 48,
+   "imageheight": 18,
+   "offsetx": 77,
+   "offsety": 799,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 82,
+   "name": "Cut 79",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-079.webp",
+   "imagewidth": 48,
+   "imageheight": 27,
+   "offsetx": 125,
+   "offsety": 792,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 83,
+   "name": "Cut 80",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-080.webp",
+   "imagewidth": 48,
+   "imageheight": 42,
+   "offsetx": 173,
+   "offsety": 779,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 84,
+   "name": "Cut 81",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-081.webp",
+   "imagewidth": 48,
+   "imageheight": 31,
+   "offsetx": 221,
+   "offsety": 798,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 85,
+   "name": "Cut 82",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-082.webp",
+   "imagewidth": 48,
+   "imageheight": 28,
+   "offsetx": 269,
+   "offsety": 809,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 86,
+   "name": "Cut 83",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-083.webp",
+   "imagewidth": 48,
+   "imageheight": 40,
+   "offsetx": 317,
+   "offsety": 824,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 87,
+   "name": "Cut 84",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-084.webp",
+   "imagewidth": 10,
+   "imageheight": 27,
+   "offsetx": 365,
+   "offsety": 843,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 88,
+   "name": "Cut 85",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-085.webp",
+   "imagewidth": 48,
+   "imageheight": 67,
+   "offsetx": 1804,
+   "offsety": 1011,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 89,
+   "name": "Cut 86",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-086.webp",
+   "imagewidth": 48,
+   "imageheight": 97,
+   "offsetx": 1852,
+   "offsety": 979,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 90,
+   "name": "Cut 87",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-087.webp",
+   "imagewidth": 48,
+   "imageheight": 111,
+   "offsetx": 1900,
+   "offsety": 961,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 91,
+   "name": "Cut 88",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-088.webp",
+   "imagewidth": 25,
+   "imageheight": 108,
+   "offsetx": 1948,
+   "offsety": 961,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 92,
+   "name": "Cut 89",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-089.webp",
+   "imagewidth": 48,
+   "imageheight": 35,
+   "offsetx": 1384,
+   "offsety": 1001,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 93,
+   "name": "Cut 90",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-090.webp",
+   "imagewidth": 48,
+   "imageheight": 32,
+   "offsetx": 1432,
+   "offsety": 1001,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 94,
+   "name": "Cut 91",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-091.webp",
+   "imagewidth": 48,
+   "imageheight": 34,
+   "offsetx": 1480,
+   "offsety": 1003,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 95,
+   "name": "Cut 92",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-092.webp",
+   "imagewidth": 48,
+   "imageheight": 8,
+   "offsetx": 78,
+   "offsety": 1113,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 96,
+   "name": "Cut 93",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-093.webp",
+   "imagewidth": 48,
+   "imageheight": 11,
+   "offsetx": 126,
+   "offsety": 1110,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 97,
+   "name": "Cut 94",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-094.webp",
+   "imagewidth": 48,
+   "imageheight": 7,
+   "offsetx": 174,
+   "offsety": 1114,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 98,
+   "name": "Cut 95",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-095.webp",
+   "imagewidth": 48,
+   "imageheight": 8,
+   "offsetx": 222,
+   "offsety": 1113,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 99,
+   "name": "Cut 96",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-096.webp",
+   "imagewidth": 48,
+   "imageheight": 10,
+   "offsetx": 270,
+   "offsety": 1111,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 100,
+   "name": "Cut 97",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-097.webp",
+   "imagewidth": 36,
+   "imageheight": 8,
+   "offsetx": 318,
+   "offsety": 1113,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 101,
+   "name": "Cut 98",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-098.webp",
+   "imagewidth": 59,
+   "imageheight": 94,
+   "offsetx": 423,
+   "offsety": 1193,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "name": "Cut 99",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-099.webp",
+   "imagewidth": 62,
+   "imageheight": 76,
+   "offsetx": 694,
+   "offsety": 1202,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "name": "Cut 100",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-100.webp",
+   "imagewidth": 48,
+   "imageheight": 40,
+   "offsetx": 1493,
+   "offsety": 1216,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "name": "Cut 101",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-101.webp",
+   "imagewidth": 48,
+   "imageheight": 24,
+   "offsetx": 1541,
+   "offsety": 1230,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "name": "Cut 102",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-102.webp",
+   "imagewidth": 48,
+   "imageheight": 33,
+   "offsetx": 1589,
+   "offsety": 1219,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "name": "Cut 103",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-103.webp",
+   "imagewidth": 48,
+   "imageheight": 32,
+   "offsetx": 1637,
+   "offsety": 1219,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 107,
+   "name": "Cut 104",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-104.webp",
+   "imagewidth": 48,
+   "imageheight": 27,
+   "offsetx": 1685,
+   "offsety": 1232,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 108,
+   "name": "Cut 105",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-105.webp",
+   "imagewidth": 48,
+   "imageheight": 41,
+   "offsetx": 1733,
+   "offsety": 1218,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 109,
+   "name": "Cut 106",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-106.webp",
+   "imagewidth": 48,
+   "imageheight": 32,
+   "offsetx": 1781,
+   "offsety": 1233,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 110,
+   "name": "Cut 107",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-107.webp",
+   "imagewidth": 48,
+   "imageheight": 65,
+   "offsetx": 1829,
+   "offsety": 1233,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 111,
+   "name": "Cut 108",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-108.webp",
+   "imagewidth": 48,
+   "imageheight": 69,
+   "offsetx": 1877,
+   "offsety": 1265,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 112,
+   "name": "Cut 109",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-109.webp",
+   "imagewidth": 18,
+   "imageheight": 54,
+   "offsetx": 1925,
+   "offsety": 1283,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 113,
+   "name": "Cut 110",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-110.webp",
+   "imagewidth": 48,
+   "imageheight": 29,
+   "offsetx": 785,
+   "offsety": 1272,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 114,
+   "name": "Cut 111",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-111.webp",
+   "imagewidth": 48,
+   "imageheight": 54,
+   "offsetx": 833,
+   "offsety": 1272,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 115,
+   "name": "Cut 112",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-112.webp",
+   "imagewidth": 48,
+   "imageheight": 23,
+   "offsetx": 881,
+   "offsety": 1308,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 116,
+   "name": "Cut 113",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-113.webp",
+   "imagewidth": 48,
+   "imageheight": 22,
+   "offsetx": 929,
+   "offsety": 1309,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 117,
+   "name": "Cut 114",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-114.webp",
+   "imagewidth": 48,
+   "imageheight": 24,
+   "offsetx": 977,
+   "offsety": 1304,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 118,
+   "name": "Cut 115",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-115.webp",
+   "imagewidth": 48,
+   "imageheight": 37,
+   "offsetx": 1025,
+   "offsety": 1287,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 119,
+   "name": "Cut 116",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-116.webp",
+   "imagewidth": 48,
+   "imageheight": 26,
+   "offsetx": 1073,
+   "offsety": 1300,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 120,
+   "name": "Cut 117",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-117.webp",
+   "imagewidth": 48,
+   "imageheight": 28,
+   "offsetx": 1121,
+   "offsety": 1303,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 121,
+   "name": "Cut 118",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-118.webp",
+   "imagewidth": 48,
+   "imageheight": 27,
+   "offsetx": 1169,
+   "offsety": 1304,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 122,
+   "name": "Cut 119",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-119.webp",
+   "imagewidth": 48,
+   "imageheight": 29,
+   "offsetx": 1217,
+   "offsety": 1299,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 123,
+   "name": "Cut 120",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-120.webp",
+   "imagewidth": 48,
+   "imageheight": 49,
+   "offsetx": 1265,
+   "offsety": 1264,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 124,
+   "name": "Cut 121",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-121.webp",
+   "imagewidth": 48,
+   "imageheight": 39,
+   "offsetx": 1313,
+   "offsety": 1261,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 125,
+   "name": "Cut 122",
+   "type": "imagelayer",
+   "visible": true,
+   "opacity": 1,
+   "x": 0,
+   "y": 0,
+   "image": "images/cut-t7-122.webp",
+   "imagewidth": 14,
+   "imageheight": 9,
+   "offsetx": 1361,
+   "offsety": 1286,
+   "locked": false,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "path",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "ysort",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 126,
    "name": "Character",
    "type": "objectgroup",
    "visible": true,
@@ -3139,6 +6128,7 @@
    "y": 0,
    "draworder": "topdown",
    "objects": [],
+   "locked": false,
    "properties": [
     {
      "name": "solid",
@@ -3158,7 +6148,7 @@
    ]
   },
   {
-   "id": 35,
+   "id": 127,
    "name": "Points",
    "type": "objectgroup",
    "visible": true,
@@ -3176,8 +6166,8 @@
      "width": 0,
      "height": 0,
      "point": true,
-     "x": 1076,
-     "y": 200
+     "x": 863.3925977099434,
+     "y": 1277.4816824675456
     }
    ]
   }
