@@ -20,6 +20,7 @@ export function quizStats(id) {
 export function ask(id, item, o, tries = 0) {
   const n = NPC[id];
   if (id == 'sora') shared.sx(tries ? 'angry' : 'calm');
+  if (id == 'yuwanda') shared.yface(tries ? 'disappointed' : null);
   o.order = o.order || shuffle(item.o.map((t, i) => [t, i]));
   shared.show(
     o.head,
@@ -27,7 +28,10 @@ export function ask(id, item, o, tries = 0) {
     o.order.map(([t, i]) => [
       t,
       () => {
-        if (i == item.a) return o.right(tries);
+        if (i == item.a) {
+          if (id == 'yuwanda') shared.yface('happy');
+          return o.right(tries);
+        }
         if (!tries) mood(id, -1);
         ask(id, item, o, tries + 1);
       },

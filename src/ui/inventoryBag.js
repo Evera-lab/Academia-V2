@@ -440,6 +440,7 @@ function giveGift(id, k) {
   removeItem(k);
   const m = mood(id, loved ? 6 : 2);
   shared.S.xp += loved ? 6 : 2;
+  if (id == 'yuwanda') shared.yface(loved ? 'loving' : 'happy');
   shared.show(
     n.name,
     (loved

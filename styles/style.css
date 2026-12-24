@@ -1776,3 +1776,86 @@ button {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* ===== Yuwanda's recital under the Ancient Tree ===== */
+#box.recital {
+  width: min(474px, 94%);
+  max-height: 94%;
+  border-width: 2px;
+  border-radius: 18px;
+  padding: 18px;
+  font-family: Lora, Georgia, serif;
+}
+#box.recital .head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#box.recital .head img {
+  float: none;
+  width: 66px;
+  height: 66px;
+  margin: 0;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid #c9a35c;
+  border-radius: 10px;
+  background: #151428;
+}
+#box.recital h2 {
+  margin: 0;
+}
+#box.recital .sub {
+  font-size: 14px;
+  opacity: 0.75;
+}
+#box.recital button {
+  font-family: inherit;
+}
+#box.recital button.close {
+  width: 42px;
+  height: 42px;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+#box.recital p {
+  margin: 14px 0;
+  line-height: 1.5;
+}
+#box.recital button.choice {
+  text-align: left;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+#box.recital .music {
+  border-top: 1px solid #c9a35c66;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+#box.recital h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #e8c77b;
+}
+#box.recital .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+#box.recital .song {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#box.recital .row button {
+  width: auto;
+  margin: 0;
+}
+#box.recital small {
+  display: block;
+  margin-top: 8px;
+  opacity: 0.8;
+}

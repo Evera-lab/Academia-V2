@@ -52,8 +52,9 @@ export function update(dt) {
     }
   }
   shared.vermonteStep(dt);
+  shared.yuwandaStep(dt);
   for (const id in shared.people) {
-    if (!NPC[id] || id == 'vermonte') continue;
+    if (!NPC[id] || id == 'vermonte' || id == 'yuwanda') continue;
     const p = shared.people[id],
       to = place(id);
     if (to != p.at && !p.route.length) {
