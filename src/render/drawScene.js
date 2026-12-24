@@ -59,6 +59,8 @@ export function draw() {
     g.fillStyle = '#000';
     g.fillRect(cx - 100, cy - 100, vw + 200, vh + 200);
     g.drawImage(pics.forest, 0, 0, 1672, 941);
+  } else if (shared.S.area == 'witch') {
+    g.drawImage(pics.witch, 0, 0);
   } else if (shared.S.area == 'library') {
     g.fillStyle = '#000';
     g.fillRect(0, 0, shared.MW, shared.MH);
@@ -113,6 +115,12 @@ export function draw() {
         g.restore();
       },
     ]);
+  if (shared.S.area == 'witch')
+    for (const p of shared.witchProps) {
+      const im = pics[p.key];
+      // Sorted by the lower edge of the cutout: heroes above it walk behind.
+      list.push([p.y + im.height, () => g.drawImage(im, p.x, p.y)]);
+    }
   for (const id in folk())
     list.push([
       shared.people[id].y,

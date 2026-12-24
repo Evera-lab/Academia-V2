@@ -43,6 +43,7 @@ import './world/library.js';
 import './world/tunnel.js';
 import './world/forest.js';
 import './world/forestLogEvent.js';
+import './world/witchHunt.js';
 import './learning/difficultyLevels.js';
 import './learning/questionGenerators.js';
 import './world/lowerTown.js';

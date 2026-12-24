@@ -9,8 +9,9 @@ import { buildYuwanda } from '../characters/yuwanda.js';
 import { buildVermonte } from '../characters/vermonte.js';
 import { vermonteFrames } from '../characters/vermonteFrames.js';
 import { frame } from './gameLoopAndInput.js';
+import { witchReady } from '../world/witchHunt.js';
 
-Promise.all(
+witchReady.then(() => Promise.all(
   Object.entries(IMG).map(
     ([k, src]) =>
       new Promise((ok) => {
@@ -20,7 +21,7 @@ Promise.all(
         i.src = src;
       }),
   ),
-).then((a) => {
+)).then((a) => {
   const raw = Object.fromEntries(a);
   pics.map = buildMap(raw.map);
   pics.town = buildMap(seasonArt(raw.town, 1));
@@ -38,6 +39,8 @@ Promise.all(
     x.drawImage(raw.logPatch, 1200 * k, 520 * q, 472 * k, 200 * q);
     pics.forestOpen = seasonArt(c, 1);
   }
+  if (raw.witch) pics.witch = seasonArt(raw.witch, 1);
+  for (const p of shared.witchProps) pics[p.key] = seasonArt(raw[p.key], 1);
   {
     const c = buildMap(raw.lower),
       x = c.getContext('2d');
