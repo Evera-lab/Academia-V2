@@ -52,6 +52,10 @@ export function reset() {
   const hero = shared.S.hero || 'me';
   for (const id of PLAYABLE_HEROES) {
     if (id == hero || id == 'vermonte') continue;
+    if (id == 'yuwanda') {
+      shared.people[id] = shared.yuwandaSpawn(place(id));
+      continue;
+    }
     const s = NPC[id] ? spots(place(id), id).at(-1) : HERO_SPOTS[id];
     shared.people[id] = {
       x: s[0],

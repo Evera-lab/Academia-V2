@@ -19,8 +19,9 @@ NPC.yuwanda = {
   motto: '“A room should feel like a deep breath.”',
   sch: [
     [6, 'lounge'],
-    [12, 'terrace'],
-    [17, 'garden'],
+    [12, 'tree'],
+    [16, 'terrace'],
+    [18, 'garden'],
   ],
   talk: [
     'Hello. Forgive me, I was measuring the light in this corner.',
@@ -61,6 +62,7 @@ CONVO.yuwanda = [
         {
           t: 'Honestly, neither. It’s just a room.',
           d: -4,
+          face: 'sad',
           r: '“Just a room.” …I’ll try not to take that personally.',
         },
       ],
@@ -104,7 +106,8 @@ CONVO.yuwanda = [
           d: 5,
           r: 'We understand each other. Shelves first, then thoughts.',
         },
-        { t: 'Mess is fine. Who cares?', d: -3, r: 'I care. Deeply. About every stray pencil.' },
+        { t: 'Mess is fine. Who cares?', d: -3, face: 'furious',
+          r: 'I care. Deeply. About every stray pencil.' },
       ],
     },
   },
@@ -134,17 +137,20 @@ CONVO.yuwanda = [
     title: 'Why she designs rooms',
     min: 45,
     start: {
+      face: 'shy',
       say: 'I design rooms because I want people to feel safe walking in. A room can be a hug. Is that a silly reason?',
       choices: [
         {
           t: 'Not silly at all. I feel that here.',
           d: 8,
+          face: 'loving',
           r: '…Thank you. That is the best thing someone could say about my work.',
         },
         { t: 'It’s a lovely reason.', d: 5, r: 'Lovely. I’ll keep it, then.' },
         {
           t: 'Rooms are just walls and furniture.',
           d: -7,
+          face: 'sad',
           r: '…Then you haven’t been in the right room yet.',
         },
       ],
@@ -156,6 +162,7 @@ CONVO.yuwanda = [
     min: -100,
     repair: true,
     start: {
+      face: 'sad',
       say: 'I think we’ve both been out of tune lately. I’d rather clear the air than leave it unfinished, like a half-hung curtain.',
       choices: [
         {
@@ -168,7 +175,8 @@ CONVO.yuwanda = [
           d: 7,
           r: 'A clean slate. Like an empty room. Hello.',
         },
-        { t: 'Whatever.', d: -3, r: '…I see. I’ll leave you be.' },
+        { t: 'Whatever.', d: -3, face: 'sad',
+          r: '…I see. I’ll leave you be.' },
       ],
     },
   },
@@ -268,20 +276,41 @@ QUIZ.yuwanda = {
     },
   ],
 };
+// Portrait glow/animation per expression (CSS classes that already exist in style.css).
+const FACE_STYLE = {
+  happy: 'calm',
+  sad: 'calm',
+  disappointed: 'grumpy',
+  furious: 'angry',
+  shy: 'shy',
+  loving: 'shy',
+};
+// Expression shown in dialogue; no argument (or an unknown one) means the neutral portrait.
+shared.yface = (k) => {
+  pics.yuwanda.cur = (k && pics.yuwanda.exp[k]) || null;
+};
 export function buildYuwanda(raw) {
   const P = pics.yuwanda,
     T = (k) => {
       const c = tinted(raw['yuwanda_' + k]);
-      c.sc = 0.29;
+      c.sc = 0.41;
       return c;
-    };
-  P.down0 = T('down0');
-  P.down1 = P.down0;
-  P.down2 = P.down0;
-  P.up0 = T('b0');
-  for (let i = 0; i < 4; i++) P['side' + i] = T('side' + i);
-  P.dnW = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => T('f' + i));
-  P.upW = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => T('b' + i));
+    },
+    R = (k) => [0, 1, 2, 3].map((i) => T(k + i));
+  P.idle = R('idle_');
+  P.violin = R('violin_');
+  P.dnW = R('walk_front_');
+  P.upW = R('walk_back_');
+  R('walk_side_').forEach((c, i) => (P['side' + i] = c));
+  P.down0 = P.down1 = P.down2 = P.idle[0];
+  P.up0 = P.upW[0];
   P.portrait = tinted(raw.yuwanda_portrait);
   P.portrait.cls = 'calm';
+  P.exp = {};
+  for (const k in FACE_STYLE) {
+    const c = tinted(raw['yuwanda_x_' + k]);
+    c.ex = false;
+    c.cls = FACE_STYLE[k];
+    P.exp[k] = c;
+  }
 }
