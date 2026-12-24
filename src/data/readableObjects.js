@@ -43,7 +43,7 @@ export const THINGS = [
     r: 160,
     pages: [
       'LEARN LANGUAGES\n\nExplore cultures and build a global mind.',
-      'Arthur counts books in the morning. Felix starts his day in the east study tables.',
+      'Arthur counts books in the Library in the morning. Felix starts his day among the plants in the Ancient Forest.',
     ],
   },
   {

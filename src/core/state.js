@@ -56,15 +56,10 @@ export function reset() {
       shared.people[id] = shared.yuwandaSpawn(place(id));
       continue;
     }
-    const s = NPC[id] ? spots(place(id), id).at(-1) : HERO_SPOTS[id];
-    shared.people[id] = {
-      x: s[0],
-      y: s[1],
-      at: NPC[id] ? place(id) : null,
-      route: [],
-      dir: [0, 0],
-      t: 0,
-    };
+    if (id == 'me') {
+      const [x, y] = HERO_SPOTS.me;
+      shared.people.me = { x, y, at: null, route: [], dir: [0, 0], t: 0 };
+    } else shared.people[id] = shared.roamSpawn(id);
   }
   if (hero != 'vermonte') shared.people.vermonte = { x: 600, y: 450, dir: [0, 0], t: 0 };
   shared.VI = 1;

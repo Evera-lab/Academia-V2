@@ -11,6 +11,7 @@ import { vermonteFrames } from '../characters/vermonteFrames.js';
 import { frame } from './gameLoopAndInput.js';
 import { witchReady } from '../world/witchHunt.js';
 import { lowerReady } from '../world/lowerTown.js';
+import '../world/roaming.js';
 
 Promise.all([witchReady, lowerReady]).then(() => Promise.all(
   Object.entries(IMG).map(
