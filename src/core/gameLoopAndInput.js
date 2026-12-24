@@ -2,7 +2,7 @@ import { shared } from './shared.js';
 import { update } from './update.js';
 import { draw, characterName } from '../render/drawScene.js';
 import { near, thing, read } from '../world/collisionAndObjects.js';
-import { GOAL } from '../data/story.js';
+import { GOAL, STEPS } from '../data/story.js';
 import { cv } from './state.js';
 import { folk } from '../world/townAndTravel.js';
 import { route } from './pathfinding.js';
@@ -12,6 +12,7 @@ export function frame(now) {
   shared.last = now;
   if (shared.run) update(dt);
   draw();
+  shared.padSync?.();
   const n = shared.run && near(),
     o = shared.run && !n && thing();
   shared.$('act').hidden = !n && !o;
@@ -30,10 +31,17 @@ export function frame(now) {
     String((shared.S.min % 60) | 0).padStart(2, '0') +
     '\n' +
     GOAL[shared.S.step] +
-    shared.sqGoal();
+    atPlace(STEPS[shared.S.step]) +
+    shared.sqGoal() +
+    atPlace(['sora', '', 'sora', 'arthur', 'felix', 'sora'][shared.S.sq.s]);
   if (shared.$('info').textContent != t) shared.$('info').textContent = t;
   requestAnimationFrame(frame);
 }
+// “ (Library)” after a goal, so the player knows where to look.
+const atPlace = (id) => {
+  const w = id && shared.whereIs(id);
+  return w ? ' (' + w + ')' : '';
+};
 const act = () => {
   if (!shared.run) return;
   const n = near(),

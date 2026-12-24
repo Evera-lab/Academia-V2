@@ -44,6 +44,8 @@ import './world/tunnel.js';
 import './world/forest.js';
 import './world/forestLogEvent.js';
 import './world/witchHunt.js';
+import './world/roaming.js';
+import './ui/controls.js';
 import './learning/difficultyLevels.js';
 import './learning/questionGenerators.js';
 import './world/lowerTown.js';

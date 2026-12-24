@@ -10,6 +10,7 @@ import { buildVermonte } from '../characters/vermonte.js';
 import { vermonteFrames } from '../characters/vermonteFrames.js';
 import { frame } from './gameLoopAndInput.js';
 import { witchReady } from '../world/witchHunt.js';
+import '../world/roaming.js';
 
 witchReady.then(() => Promise.all(
   Object.entries(IMG).map(
