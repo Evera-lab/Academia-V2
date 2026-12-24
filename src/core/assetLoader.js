@@ -10,8 +10,9 @@ import { buildVermonte } from '../characters/vermonte.js';
 import { vermonteFrames } from '../characters/vermonteFrames.js';
 import { frame } from './gameLoopAndInput.js';
 import { witchReady } from '../world/witchHunt.js';
+import { lowerReady } from '../world/lowerTown.js';
 
-witchReady.then(() => Promise.all(
+Promise.all([witchReady, lowerReady]).then(() => Promise.all(
   Object.entries(IMG).map(
     ([k, src]) =>
       new Promise((ok) => {
@@ -41,14 +42,8 @@ witchReady.then(() => Promise.all(
   }
   if (raw.witch) pics.witch = seasonArt(raw.witch, 1);
   for (const p of shared.witchProps) pics[p.key] = seasonArt(raw[p.key], 1);
-  {
-    const c = buildMap(raw.lower),
-      x = c.getContext('2d');
-    x.globalCompositeOperation = 'multiply';
-    x.fillStyle = 'rgb(228,208,192)';
-    x.fillRect(0, 0, c.width, c.height);
-    pics.lower = seasonArt(c, 0.9);
-  }
+  if (raw.lower) pics.lower = seasonArt(raw.lower, 0.9);
+  for (const p of shared.lowerProps) pics[p.key] = seasonArt(raw[p.key], 0.9);
   for (const id of ['me', 'aressaga', ...Object.keys(NPC)]) {
     pics[id] = {};
     for (const k of [

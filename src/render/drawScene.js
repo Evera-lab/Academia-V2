@@ -1,6 +1,6 @@
 import { shared } from '../core/shared.js';
 import { cv, pics, g } from '../core/state.js';
-import { PROPS, FPROPS, LPROPS, TPROPS } from '../world/mapLayout.js';
+import { PROPS, FPROPS, TPROPS } from '../world/mapLayout.js';
 import { folk } from '../world/townAndTravel.js';
 import { actor } from './sprites.js';
 import { NPC } from '../data/characters.js';
@@ -54,7 +54,7 @@ export function draw() {
     g.fillRect(cx - 100, cy - 100, vw + 200, vh + 200);
     g.drawImage(pics.tunnel, -176, 0, 1152, 768);
   } else if (shared.S.area == 'lower') {
-    g.drawImage(pics.lower, 0, 0, 1672, 941);
+    g.drawImage(pics.lower, 0, 0);
   } else if (shared.S.area == 'forest') {
     g.fillStyle = '#000';
     g.fillRect(cx - 100, cy - 100, vw + 200, vh + 200);
@@ -90,9 +90,7 @@ export function draw() {
   ]);
   for (const [y, p] of shared.S.area == 'forest'
     ? FPROPS
-    : shared.S.area == 'lower'
-      ? LPROPS
-      : shared.inTown()
+    : shared.inTown()
         ? TPROPS
         : [])
     list.push([
@@ -115,8 +113,8 @@ export function draw() {
         g.restore();
       },
     ]);
-  if (shared.S.area == 'witch')
-    for (const p of shared.witchProps) {
+  if (shared.S.area == 'witch' || shared.S.area == 'lower')
+    for (const p of shared.S.area == 'witch' ? shared.witchProps : shared.lowerProps) {
       const im = pics[p.key];
       // Sorted by the lower edge of the cutout: heroes above it walk behind.
       list.push([p.y + im.height, () => g.drawImage(im, p.x, p.y)]);
