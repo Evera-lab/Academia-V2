@@ -8,7 +8,7 @@ shared.leaveLower = leaveLower;
 
 // Lower Town is read straight from the Tiled file, so a re-export only needs to replace that folder.
 const DIR = 'assets/maps/lower-town/';
-const ENTRY = [863, 1277]; // the "spawn" point in the Tiled file
+const ENTRY = [1076, 200]; // the "spawn" point in the Tiled file
 const CS = 4;
 AREAS.lower = { walk: [], solid: [] };
 let mask = null,
@@ -90,9 +90,9 @@ THINGS.push(
   { n: 'Lower Town', x: 848, y: 915, r: 70, area: 'town', action: 'goLower', verb: 'Go down to ' },
   {
     n: 'Academy Town',
-    x: 863,
-    y: 1400,
-    r: 75,
+    x: 1076,
+    y: 50,
+    r: 80,
     area: 'lower',
     action: 'leaveLower',
     verb: 'Go up to ',
