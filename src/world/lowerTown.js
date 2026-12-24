@@ -6,53 +6,92 @@ import { THINGS } from '../data/readableObjects.js';
 shared.goLower = goLower;
 shared.leaveLower = leaveLower;
 
-// Startup: load all images, build tinted sprites, then start the game loop.
-IMG.lower = 'assets/images/lower.webp';
-AREAS.lower = {
-  walk: [[0, 0, 1672, 941]],
-  solid: [
-    [50, 520, 130, 100],
-    [1050, 580, 450, 50],
-    [1050, 670, 450, 70],
-    [980, 520, 120, 80],
-    [190, 380, 70, 120],
-  ],
+// Lower Town is read straight from the Tiled file, so a re-export only needs to replace that folder.
+const DIR = 'assets/maps/lower-town/';
+const ENTRY = [1076, 200]; // the "spawn" point in the Tiled file
+const CS = 4;
+AREAS.lower = { walk: [], solid: [] };
+let mask = null,
+  cols = 0,
+  rows = 0;
+const props = [];
+shared.lowerProps = props;
+shared.LOWER_ENTRY = ENTRY;
+shared.lm = (x, y) => {
+  const i = Math.floor(x / CS),
+    j = Math.floor(y / CS);
+  return !!mask && i >= 0 && j >= 0 && i < cols && j < rows && mask[j * cols + i] === 1;
 };
-const LM = Uint8Array.from(
-  atob(
-    'AAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAH+AAAAAAAAAAAAAAAAAP8AAAAAAAH+AAAAAAAAAAAAAAAAAP8AAAAAAAH+AAAAAAAAAAAAAAAAAP8AAAAAAAH+AAAAAAAAAAAAAAAAAP8AAAAAAAH+AAAAAAAAAAAAAAAAAP8AAAAAAAH+AAAAAAAAAAAAAAAAAP8AAAAAAAH+AAAAAAAAAAAAAAAAAP+AAAAAAAD8AAAAAAAAAAAAAAAAAP/AAAAAAAH8AAAAAAAAAAAAAAAAAP+AAAAAAAH8AAAAAAAAAAAAAAAAAP+AAAAAAAH8AAAAAAAAAAAAAAAAAP8AAAAAAAP8AAAAAAAAAAAAAAAAAP8AAAAAAAP8AAAAAAAAAAAAAAAAAf8AAAAAAAP8AAAAAAAAAAAAAAAAA/8AAAAAAAf8AAAAAAAAAAAAAAAAA/8AAB/wAAf8AAAAAAAAAAAAAAAAA/8AAD/4AAf8AAAAAAAAAAAAB/AAA/8AAD/4AAf8B4+AAAAAAAAIB/AAB//AAD/4AAf8B8/AAAAAAAAfh/gAH//gAf//AD/+D8/AAAAAAAAf//n/////////////n8/D4AAAAAAO////////////////////4AAAAAAAf/8R////////////////4AAAAAAAH/8AP///////////////4AAAAAAAH/wAH//////////////wAAAAAAAAH/wAH//////////////gAAAAAAAAH/gAAf4f/nz8//j////gAAAAAAAAH/gAAf4fgDjwZ/j////gAAAAAAAAH/gAAP4fADhwA/j////wAAAAAAAAH/gAAP8eADhwAfj///2YAAAAAAAAH/gAAf/+AGAMAP3////+AAAAAAAAH/gAA//+AYAGAP3///4/AAAAAAAAH/gAB/4eAwADAPB///4+AAAAAAAAH/gAH/weAwABgPB///44AAAAAAAAH/gA//wP/wAB/+A///44AAAAAAAAH/gH//gH/wAB3+A////4AAAAAAAAH/AH//wABwABwGA////4AAAAAAAAH/AP//wAAwABwGA///9/AAAAAAAAP/////4AAYADAHB///4/AAAAAAAAP/////4IAOAPAHD///4/AAAAAAAAH//////4AP//AH////4/4AAAAAAAB//////5/f//f3////4/4AAAAAAAA///////////////////gAAAAAAAAf//////////////////AAAAAAAAAf//////////////////AAAAAAAAAf//////////////////AAAAAAAAAf/////////////////+AAAAAAAAAf/////////////////+AAAAAAAAD/////////////////vgAAAAAAAAX/////////////////sAAAAAAAAA//////////////////AAAAAAAAAAf/4AAAAAAAAB//////AP4AAAAAAAI/4AAAAAAAAAf/////D/4AAAAAAAAP4AAAAAAAAAH///////v///+AAAAP4AAAAAAAAAD/////v/P///+AAAAP4AAAAAAAAAD/////v4P///+AAAAf8AAAAAAAAAD/////mAP///+AAAAf+AAAAAAAAAD/////AAP///+AAAAH+AAAAAAAAAD/gAAAAAAAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAAAAAAAH/AAAAAAAAAD/gAAAAAAAAAAAAAAH/AAAAAAAAAD/gAAAAAAAAAAAAAAH/AAAAAAAAAD/gAAAAAAAAAAAAAAH/AAAAAAAAAD/gAAAAAAAAAAAAAAH/AAAAAAAAAD/gAAAAAAAAAAAAAAH/AAAAAAAAAD/gAAAAAAAAAAAAAAH/AAAAAAAAAD/AAAAAAAAAAAAAAAH/AAAAAAAAAD/AAAAAAAAAAAAAAAP/AAAAAAAAAD//AAAAAAAAAAAAAA//wAAAAAAAAD/xAAAAAAAAAAAAAB//wAAAAAAAAP+AAAAAAAAAAAAAP///wAAAAAAAAP+AAAAAAAAAAAAAAAP/wAAAAAAAAP+AAAAAAAAAAAAAAAP/wAAAAAAAAf+AAAAAAAAAAAAAAAH/8AAAAAAAA/+AAAAAAAAAAAAAAAH//AAA/AAAB//AAAAAAAAAAAAAAAB//wAB/gAAD//AAAAAAAAAAAAAAAA//4AB/gAAD//gAAAAAAAAAAAAAAA//8YR/g3///4AAAAAAAAAAAAAAAAf//////////wAAAAAAAAAAAAAAAAK//////////AAAAAAAAAAAAAAAAH///AAAAAAAf4AAAAAAAAAAAAAAAH///AAAAAAAf4AAAAAAAAAAAAAAAH///AAAAAAAf4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
-  ),
-  (c) => c.charCodeAt(0),
-);
-const lm = (x, y) => {
-  const i = (x / 10) | 0,
-    j = (y / 10) | 0;
-  if (x < 0 || y < 0 || i >= 168 || j >= 95) return 0;
-  const k = j * 168 + i;
-  return (LM[k >> 3] >> (7 - (k & 7))) & 1;
-};
-shared.lm = lm;
+
+const prop = (l, name) => (l.properties || []).some((p) => p.name === name && p.value);
+// Block one Tiled polygon or rectangle in the grid, row by row.
+function block(o) {
+  const pts = (
+    o.polygon || [
+      { x: 0, y: 0 },
+      { x: o.width, y: 0 },
+      { x: o.width, y: o.height },
+      { x: 0, y: o.height },
+    ]
+  ).map((p) => [o.x + p.x, o.y + p.y]);
+  for (let j = 0; j < rows; j++) {
+    const y = (j + 0.5) * CS,
+      xs = [];
+    pts.forEach(([ax, ay], n) => {
+      const [bx, by] = pts[(n + 1) % pts.length];
+      if (ay > y != by > y) xs.push(ax + ((bx - ax) * (y - ay)) / (by - ay));
+    });
+    xs.sort((a, b) => a - b);
+    for (let n = 0; n + 1 < xs.length; n += 2)
+      for (let i = Math.max(0, Math.ceil(xs[n] / CS - 0.5)); i < cols && (i + 0.5) * CS < xs[n + 1]; i++)
+        mask[j * cols + i] = 0;
+  }
+}
+
+async function load() {
+  const res = await fetch(DIR + 'map.tmj');
+  if (!res.ok) throw new Error(res.status);
+  const map = await res.json();
+  const layers = (function flat(list) {
+    return list.flatMap((l) => (l.type === 'group' ? flat(l.layers) : [l]));
+  })(map.layers).filter((l) => l.visible !== false);
+  cols = Math.ceil((map.width * map.tilewidth) / CS);
+  rows = Math.ceil((map.height * map.tileheight) / CS);
+  // Walkable = the whole map, minus every shape on a "solid" layer.
+  mask = new Uint8Array(cols * rows).fill(1);
+  for (const l of layers) if (l.type === 'objectgroup' && prop(l, 'solid')) l.objects.forEach(block);
+  let n = 0;
+  for (const l of layers) {
+    // collision.png is only a drawing guide for the editor.
+    if (l.type !== 'imagelayer' || l.name === 'collision.png') continue;
+    if (prop(l, 'ysort')) {
+      const key = 'lowerProp' + n++;
+      IMG[key] = DIR + l.image;
+      props.push({ key, x: l.offsetx || 0, y: l.offsety || 0 });
+    } else IMG.lower = DIR + l.image;
+  }
+}
+// The asset loader waits for this, so the images above are registered in time.
+export const lowerReady = load().catch((e) => console.error('Lower Town map failed to load', e));
+
 const LOWLAMPS = [
-  [589, 316],
-  [1045, 316],
-  [1306, 394],
-  [408, 540],
-  [858, 540],
-  [714, 198],
-  [911, 198],
-  [210, 204],
-  [315, 204],
-  [1177, 212],
-  [1275, 586],
-  [568, 795],
+  [697, 455],
+  [637, 543],
+  [1376, 468],
+  [569, 795],
+  [1605, 704],
+  [1253, 945],
+  [456, 1218],
+  [724, 1218],
+  [239, 578],
 ];
 shared.LOWLAMPS = LOWLAMPS;
 THINGS.push(
   { n: 'Lower Town', x: 848, y: 915, r: 70, area: 'town', action: 'goLower', verb: 'Go down to ' },
   {
     n: 'Academy Town',
-    x: 540,
-    y: 30,
+    x: 1076,
+    y: 200,
     r: 75,
     area: 'lower',
     action: 'leaveLower',
@@ -60,7 +99,7 @@ THINGS.push(
   },
 );
 function goLower() {
-  travel('lower', 540, 90);
+  travel('lower', ...ENTRY);
 }
 function leaveLower() {
   travel('town', 848, 860);

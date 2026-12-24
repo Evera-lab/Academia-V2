@@ -39,7 +39,7 @@ export function begin(d) {
   reset();
   if (!walkable(shared.S.x, shared.S.y)) {
     [shared.S.x, shared.S.y] =
-      shared.S.area == 'witch' ? shared.WITCH_ENTRY : shared.S.area == 'forest' ? [821, 899] : shared.S.area == 'lower' ? [540, 90] : START;
+      shared.S.area == 'witch' ? shared.WITCH_ENTRY : shared.S.area == 'forest' ? [821, 899] : shared.S.area == 'lower' ? shared.LOWER_ENTRY : START;
   }
   shared.resume();
 }
