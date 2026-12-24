@@ -82,9 +82,6 @@ function clearLog(way, n) {
     ],
   );
 }
-// Replace this with travel('yourMap',x,y) when the next map is ready.
 function nextMap() {
-  panel('New trail', (b) => b.append(shared.el('p', '', 'The next area is still being built.')), [
-    ['Go back', shared.resume],
-  ]);
+  shared.goWitch();
 }
