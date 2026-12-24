@@ -1,9 +1,16 @@
 import { shared } from './shared.js';
 import { route } from './pathfinding.js';
 import { read } from '../world/collisionAndObjects.js';
-import { NPC } from '../data/characters.js';
-import { place, spots } from './state.js';
-import { PATH, HUB } from '../world/mapLayout.js';
+import { walkable } from '../world/collisionAndObjects.js';
+
+function manual() {
+  const k = shared.keys,
+    [x, y] = shared.stick || [0, 0];
+  return [
+    x || (k.d || k.arrowright ? 1 : 0) - (k.a || k.arrowleft ? 1 : 0),
+    y || (k.s || k.arrowdown ? 1 : 0) - (k.w || k.arrowup ? 1 : 0),
+  ];
+}
 
 export function update(dt) {
   shared.soraIdle(dt);
@@ -12,7 +19,21 @@ export function update(dt) {
     shared.S.min -= 1440;
     shared.S.day++;
   }
-  if (shared.path.length) {
+  const [mx, my] = manual();
+  if (mx || my) {
+    // Joystick, arrows or keyboard take over from tap-to-walk.
+    shared.path = [];
+    shared.goal = null;
+    shared.mark = null;
+    const len = Math.max(1, Math.hypot(mx, my)),
+      sx = (mx / len) * 170 * dt,
+      sy = (my / len) * 170 * dt;
+    // Try each axis on its own so the hero slides along walls.
+    if (walkable(shared.S.x + sx, shared.S.y)) shared.S.x += sx;
+    if (walkable(shared.S.x, shared.S.y + sy)) shared.S.y += sy;
+    shared.me.dir = Math.abs(mx) > Math.abs(my) ? [Math.sign(mx), 0] : [0, Math.sign(my)];
+    shared.me.t += dt * 8;
+  } else if (shared.path.length) {
     const w = shared.path[0],
       ex = w[0] - shared.S.x,
       ey = w[1] - shared.S.y,
@@ -53,31 +74,5 @@ export function update(dt) {
   }
   shared.vermonteStep(dt);
   shared.yuwandaStep(dt);
-  for (const id in shared.people) {
-    if (!NPC[id] || id == 'vermonte' || id == 'yuwanda') continue;
-    const p = shared.people[id],
-      to = place(id);
-    if (to != p.at && !p.route.length) {
-      p.route = [...(p.at == 'hall' ? [] : [...PATH[p.at]].reverse()), HUB, ...spots(to, id)];
-      p.at = to;
-    }
-    p.dir = [0, 0];
-    const w = p.route[0];
-    if (w && Math.hypot(p.x - shared.S.x, p.y - shared.S.y) > 60) {
-      const ex = w[0] - p.x,
-        ey = w[1] - p.y,
-        d = Math.hypot(ex, ey),
-        s = 80 * dt;
-      if (d <= s) {
-        p.x = w[0];
-        p.y = w[1];
-        p.route.shift();
-      } else {
-        p.x += (ex / d) * s;
-        p.y += (ey / d) * s;
-        p.dir = Math.abs(ex) > Math.abs(ey) ? [Math.sign(ex), 0] : [0, Math.sign(ey)];
-      }
-    }
-    p.t = p.dir[0] || p.dir[1] ? p.t + dt * 8 : 0;
-  }
+  shared.roamStep();
 }

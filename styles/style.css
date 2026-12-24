@@ -1859,3 +1859,16 @@ button {
   margin-top: 8px;
   opacity: 0.8;
 }
+
+/* Movement pad: joystick or arrows */
+#pad { position: absolute; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 132px; height: 132px; z-index: 3; touch-action: none; user-select: none; -webkit-user-select: none; }
+#pad[hidden] { display: none; }
+#pad.joystick { border-radius: 50%; background: rgba(27, 31, 59, 0.45); border: 2px solid rgba(255, 224, 138, 0.7); }
+#pad.joystick i { position: absolute; left: 40px; top: 40px; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 224, 138, 0.9); pointer-events: none; }
+#pad.arrows button { position: absolute; width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 10px; background: rgba(27, 31, 59, 0.7); color: #ffe08a; border: 2px solid rgba(255, 224, 138, 0.7); font-size: 16px; touch-action: none; }
+#pad.arrows .up { left: 44px; top: 0; }
+#pad.arrows .left { left: 0; top: 44px; }
+#pad.arrows .right { left: 88px; top: 44px; }
+#pad.arrows .down { left: 44px; top: 88px; }
+/* On narrow screens the action button sits above the pad, so long labels never cover it. */
+@media (max-width: 600px) { #game:has(#pad:not([hidden])) #act { bottom: calc(170px + env(safe-area-inset-bottom, 0px)); } }
