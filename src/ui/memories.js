@@ -24,6 +24,24 @@ function finish() {
 export const story = (leave = shared.resume) => playStory(finish, leave);
 export const hasMemory = () => done;
 
+// Gambar ukuran penuh, dengan tombol unduh.
+function view(name, file) {
+  const box = shared.el('div', 'memory-view'), img = new Image(), bar = shared.el('div'),
+    save = shared.el('a', '', 'Download'), shut = shared.el('button', '', 'Close');
+  img.src = save.href = ART + file + '.webp';
+  img.alt = name;
+  save.download = 'academia-' + name.toLowerCase().replaceAll(' ', '-') + '.webp';
+  const close = () => { removeEventListener('keydown', key, true); box.remove(); };
+  const key = (e) => {
+    e.stopImmediatePropagation();
+    if (e.key == 'Escape') close();
+  };
+  shut.onclick = close;
+  addEventListener('keydown', key, true);
+  bar.append(save, shut);
+  box.append(img, bar);
+  shared.$('game').append(box);
+}
 export function memories(back = shared.resume) {
   panel('Memories', (b) => {
     if (!done) return b.append(shared.el('p', 'sub', 'Nothing here yet. Visit the Christmas tree in Lower Town during the event.'));
@@ -31,14 +49,17 @@ export function memories(back = shared.resume) {
       shared.el('strong', '', 'A Wish Beneath the Stars'),
       shared.el('p', 'sub', 'Eight people, eight wishes, one Christmas night. Your title: Starlit Wisher.'),
     );
+    b.classList.add('gallery');
+    const grid = shared.el('div', 'memory-grid');
     for (const [name, file] of PICTURES) {
-      const link = shared.el('a', 'memory'), img = new Image();
-      link.href = img.src = ART + file + '.webp';
-      link.target = '_blank';
+      const card = shared.el('button', 'memory'), img = new Image();
+      img.src = ART + file + '.webp';
       img.alt = name;
-      link.append(img, shared.el('span', 'sub', name));
-      b.append(link);
+      card.append(img, shared.el('span', '', name));
+      card.onclick = () => view(name, file);
+      grid.append(card);
     }
+    b.append(grid);
   }, [...(done ? [['Replay story', () => story(() => memories(back))]] : []), ['Back', back]]);
 }
 shared.memories = () => memories(shared.pause);

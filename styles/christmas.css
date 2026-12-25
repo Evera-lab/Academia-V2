@@ -45,3 +45,20 @@
 #vn .vn-next:hover, #vn .vn-next:focus-visible { filter: brightness(1.25); }
 #vn .vn-next:active { transform: scale(0.95); }
 #vn.art .vn-next { position: absolute; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+
+/* Galeri memories */
+#box.gallery { width: min(1040px, 96%); max-height: 94%; }
+#box.gallery .memory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 8px 0; }
+#box.gallery button.memory { margin: 0; padding: 6px; }
+#box.gallery .memory img { float: none; display: block; width: 100%; height: auto; margin: 0 0 6px; cursor: zoom-in; }
+.memory-view { position: absolute; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; box-sizing: border-box; background: #0f0b24f2; }
+.memory-view img { min-height: 0; flex: 1; width: 100%; object-fit: contain; }
+.memory-view div { display: flex; gap: 10px; }
+.memory-view a { color: #2c1a5c; background: #e6c78f; border-radius: 6px; padding: 10px 18px; text-decoration: none; }
+/* Gelembung musik */
+#music { position: absolute; left: calc(14px + env(safe-area-inset-left, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 65; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+#game:has(#pad:not([hidden])) #music { bottom: calc(166px + env(safe-area-inset-bottom, 0px)); }
+#music .music-bubble { width: 52px; height: 52px; border-radius: 50%; padding: 0; font-size: 26px; background: #2c1a5ce6; border: 2px solid #e6c78f; }
+#music .music-bubble.on { background: #e6c78f; color: #2c1a5c; }
+#music .music-pop { display: flex; flex-direction: column; gap: 6px; padding: 12px; width: 210px; background: #2c1a5cf2; border: 1px solid #e6c78f; border-radius: 10px; color: #f8ecd2; }
+#music input { width: 100%; }
