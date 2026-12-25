@@ -3,6 +3,9 @@ import { panel } from './characterPanels.js';
 import { playStory } from './visualNovel.js';
 import { ART } from '../data/christmasStory.js';
 
+// CSS dimuat dari file sendiri, supaya style.css lama di cache tidak membuat layar cerita hilang.
+document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'styles/christmas.css' }));
+
 // Disimpan terpisah dari save utama, jadi tidak hilang saat New Game.
 const KEY = 'academia_memories';
 let done = false;

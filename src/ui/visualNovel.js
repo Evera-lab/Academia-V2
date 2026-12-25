@@ -17,6 +17,8 @@ export function playStory(done, leave) {
   const cache = STORY.filter((s) => s.art).map((s) => Object.assign(new Image(), { src: ART + s.art }));
   const root = make('div', '', '', shared.$('game'));
   root.id = 'vn';
+  // Tetap menutupi layar walaupun CSS gagal dimuat.
+  Object.assign(root.style, { position: 'absolute', inset: '0', zIndex: '60', overflow: 'auto', backgroundColor: '#241449' });
   let at = -1, typing = 0, waiting = 0, auto = false, over = null, full = '', target = null, shownAt = 0;
   const stop = () => { clearInterval(typing); clearTimeout(waiting); typing = 0; };
   const close = (then) => { stop(); removeEventListener('keydown', key, true); root.remove(); then(); };

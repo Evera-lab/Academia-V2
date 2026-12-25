@@ -1,0 +1,47 @@
+/* Christmas Memories: visual novel */
+#vn { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px; box-sizing: border-box; color: #f6ecd6; font-family: Lora, Georgia, serif; background: radial-gradient(#fff9 1px, transparent 2px) 0 0/90px 110px, radial-gradient(#ffe9a866 1px, transparent 2px) 40px 30px/150px 130px, linear-gradient(#1c1140, #3d2370 60%, #241449); animation: vn-snow 14s linear infinite; }
+#vn::before { content: ''; position: absolute; inset: 8px; border: 2px double #d8b56a; border-radius: 4px; pointer-events: none; }
+@keyframes vn-snow { to { background-position: 0 1100px, 40px 680px, 0 0; } }
+@keyframes vn-in { from { opacity: 0; } }
+@keyframes vn-open { from { transform: scaleY(0.1); opacity: 0; } }
+#vn > * { z-index: 1; }
+#vn h4 { margin: 4px 0 0; color: #e8cd8f; font-weight: 400; }
+#vn button.on { background: #c9a35c; color: #1c1140; }
+.vn-bar { display: flex; gap: 8px; }
+.vn-stage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; overflow: auto; }
+.vn-card { max-width: 620px; text-align: center; font-size: 21px; line-height: 1.6; }
+.vn-card img { display: block; height: min(34vh, 240px); margin: 0 auto 8px; }
+.vn-card b { color: #f0cd7c; }
+.vn-wish { background: #f6ecd6; color: #3a2440; padding: 18px 28px; border-radius: 4px; font-family: Kalam, cursive; animation: vn-open 0.6s; }
+.vn-wish b { color: #8a3346 !important; }
+.vn-art { width: 100%; height: 100%; object-fit: contain; animation: vn-in 1s; }
+#vn.art { background: #000; animation: none; padding: 0 0 8px; }
+#vn.art::before, #vn.art h4, #vn.art .vn-bar { display: none; }
+#vn.cover > :not(.vn-cover, .vn-snow) { display: none; }
+.vn-cover { margin: auto; text-align: center; animation: vn-in 1s; }
+.vn-cover h1 { font: 400 clamp(32px, 7vw, 60px)/1.1 'DM Serif Display', serif; color: #f0cd7c; margin: 8px; }
+.vn-cover h2 { font-weight: 400; font-style: italic; }
+.vn-cover button { margin: 6px; }
+.vn-pop { position: absolute; inset: 10% 8%; z-index: 2 !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; background: #1c1140f5; border: 2px solid #d8b56a; border-radius: 8px; text-align: center; }
+.vn-log { overflow: auto; min-height: 0; width: 100%; text-align: left; }
+.memory { display: block; text-align: center; margin: 8px 0; }
+.memory img { width: 100%; }
+@media (prefers-reduced-motion: reduce) { #vn, #vn * { animation: none !important; } }
+
+/* Latar, gambar layar penuh, salju, tombol */
+#vn { padding: 6vh 18px; animation: none; background: url(../assets/images/xmas/memories/bg.webp) center/100% 100% #241449; }
+#vn::before { display: none; }
+@media (orientation: portrait) { #vn { background-size: cover; } }
+#vn canvas.vn-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; image-rendering: auto; }
+#vn.art { padding: 0; }
+#vn.art .vn-stage { position: absolute; inset: 0; overflow: hidden; }
+#vn.art .vn-art { object-fit: cover; }
+/* HP tegak: gambar penuh, digeser pelan supaya semua bagian terlihat. */
+@media (orientation: portrait) { #vn.art .vn-art { animation: vn-in 1s, vn-pan 8s ease-in-out both; } }
+@keyframes vn-pan { 0%, 10% { object-position: 0 center; } 90%, 100% { object-position: 100% center; } }
+#vn button { background: #2c1a5cd1; border: 1px solid #e6c78f; border-radius: 3px; color: #f8ecd2; font-family: Lora, Georgia, serif; }
+#vn button.on { background: #e6c78f; color: #2c1a5c; }
+#vn .vn-next { position: relative; flex: none; width: 180px; height: 56px; padding: 0; border: 0; font-size: 20px; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 56' preserveAspectRatio='none'><path d='M26 4H154L174 28L154 52H26L6 28Z' fill='%232c1a5c' fill-opacity='.82' stroke='%23e6c78f' stroke-width='1.6'/><path d='M29 9H151L167 28L151 47H29L13 28Z' fill='none' stroke='%23e6c78f' stroke-opacity='.5'/><path d='M6 20l2 6 4 2-4 2-2 6-2-6-4-2 4-2zM174 20l2 6 4 2-4 2-2 6-2-6-4-2 4-2z' fill='%23f6e2b4'/></svg>") center/100% 100% no-repeat; }
+#vn .vn-next:hover, #vn .vn-next:focus-visible { filter: brightness(1.25); }
+#vn .vn-next:active { transform: scale(0.95); }
+#vn.art .vn-next { position: absolute; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
