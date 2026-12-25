@@ -62,3 +62,9 @@
 #music .music-bubble.on { background: #e6c78f; color: #2c1a5c; }
 #music .music-pop { display: flex; flex-direction: column; gap: 6px; padding: 12px; width: 210px; background: #2c1a5cf2; border: 1px solid #e6c78f; border-radius: 10px; color: #f8ecd2; }
 #music input { width: 100%; }
+#music[hidden] { display: none; }
+#music .music-pop[hidden] { display: none; }
+#music .music-pop strong { overflow-wrap: anywhere; }
+#music .music-upload { display: block; text-align: center; border: 2px dashed #e6c78f; border-radius: 6px; padding: 8px; cursor: pointer; }
+#music .music-upload:focus-within { outline: 2px solid #fff; }
+#music .music-upload input { position: absolute; opacity: 0; width: 1px; height: 1px; }

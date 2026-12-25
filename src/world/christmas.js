@@ -7,6 +7,7 @@ import { NPC } from '../data/characters.js';
 import { characterName } from '../render/drawScene.js';
 import { mood } from '../characters/affectionAndTalk.js';
 
+export const eventOn = () => on();
 const on = () => {
   const d = new Date();
   return /[?&]xmas=1/.test(location.search) || (d.getFullYear() == 2026 && d.getMonth() == 11 && d.getDate() >= 25);
