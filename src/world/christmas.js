@@ -1,5 +1,7 @@
-// Christmas party in Lower Town, 25 December 2026 only (device date). Add ?xmas=1 to the URL to preview.
+// Christmas party in Lower Town, 25-31 December 2026 (device date). Add ?xmas=1 to the URL to preview.
 import { shared } from '../core/shared.js';
+import { THINGS } from '../data/readableObjects.js';
+import { story, memories, hasMemory } from '../ui/memories.js';
 import { pics } from '../core/state.js';
 import { NPC } from '../data/characters.js';
 import { characterName } from '../render/drawScene.js';
@@ -7,8 +9,12 @@ import { mood } from '../characters/affectionAndTalk.js';
 
 const on = () => {
   const d = new Date();
-  return /[?&]xmas=1/.test(location.search) || (d.getFullYear() == 2026 && d.getMonth() == 11 && d.getDate() == 25);
+  return /[?&]xmas=1/.test(location.search) || (d.getFullYear() == 2026 && d.getMonth() == 11 && d.getDate() >= 25);
 };
+// Pohon Natal: tekan F. Setelah tamat, membuka Memories (ada Replay).
+shared.xmasStory = () => (hasMemory() ? memories() : story());
+if (on()) THINGS.push({ n: 'Christmas Memories', x: 1097, y: 575, r: 85, area: 'lower', action: 'xmasStory', verb: 'Open: ' });
+
 // Where everyone stands, around the tree on the plaza.
 const SEAT = {
   me: [1080, 832], arthur: [850, 640], evelyn: [1300, 632], felix: [720, 760], sora: [1280, 832], yuwanda: [1778, 1192], vermonte: [1470, 640], aressaga: [1310, 1000],
@@ -99,7 +105,7 @@ shared.roamStep = () => {
     }
   if (!invited) {
     invited = true;
-    shared.show('🎄 Merry Christmas!', 'Everyone is gathering in Lower Town to celebrate together. Today only!', [
+    shared.show('🎄 Merry Christmas!', 'Everyone is gathering in Lower Town to celebrate together. Until 31 December!', [
       ['Join the party', () => { shared.resume(); shared.goLower(); }],
       ['Later', shared.resume],
     ]);

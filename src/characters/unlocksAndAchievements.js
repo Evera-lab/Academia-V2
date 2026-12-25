@@ -200,6 +200,7 @@ function pause() {
   shared.show('Paused', '', [
     ['Resume', shared.resume],
     ['Achievements', achievements],
+    ['Memories', () => shared.memories()],
     ['Controls: ' + shared.controlsName(), shared.controlsMenu],
     ['Change Character', switchCharacter],
     ['Save', save],
