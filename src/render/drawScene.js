@@ -17,7 +17,9 @@ export function draw() {
   // Follow camera: zoom in on small screens, glide after the hero, stay inside the map
   const base = Math.max(W / 1672, H / 941),
     sm = Math.min(W, H),
-    z = sm <= 600 ? Math.max(base, sm / 480) : base,
+    z0 = sm <= 600 ? Math.max(base, sm / 480) : base,
+    // Never smaller than the size at which the whole map fits on screen.
+    z = Math.max(z0 * (shared.zoom || 1), Math.min(W / shared.MW, H / shared.MH)),
     vw = W / z,
     vh = H / z;
   const nt = performance.now(),
@@ -45,10 +47,14 @@ export function draw() {
   cx = Math.round(cx * z * r) / (z * r);
   cy = Math.round(cy * z * r) / (z * r);
   shared.cam = { z, cx, cy };
+  if (shared.zoom) shared.zoom = z / z0;
   if (pics.forestOpen) pics.forest = shared.S.logGone ? pics.forestOpen : pics.forestShut;
   g.setTransform(r * z, 0, 0, r * z, -cx * r * z, -cy * r * z);
   g.imageSmoothingEnabled = true;
   g.imageSmoothingQuality = 'high';
+  // Clear the borders that show when zoomed out past the map edge.
+  g.fillStyle = '#000';
+  g.fillRect(cx - 2, cy - 2, vw + 4, vh + 4);
   if (shared.S.area == 'tunnel') {
     g.fillStyle = '#000';
     g.fillRect(cx - 100, cy - 100, vw + 200, vh + 200);
