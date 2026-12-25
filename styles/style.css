@@ -1874,6 +1874,7 @@ button {
 @media (max-width: 600px) { #game:has(#pad:not([hidden])) #act { bottom: calc(170px + env(safe-area-inset-bottom, 0px)); } }
 
 /* Christmas gift exchange needs a taller bubble */
+#modal.talk #box.xmas-menu,
 #modal.talk #box:has(.xmas-gift) {
   max-height: 75%;
 }

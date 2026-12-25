@@ -11,7 +11,7 @@ const on = () => {
 };
 // Where everyone stands, around the tree on the plaza.
 const SEAT = {
-  me: [1074, 798], arthur: [1138, 816], evelyn: [1010, 816], felix: [1114, 870], sora: [954, 786], yuwanda: [1202, 798], vermonte: [1186, 858], aressaga: [1250, 840],
+  me: [1080, 832], arthur: [850, 640], evelyn: [1300, 632], felix: [720, 760], sora: [1280, 832], yuwanda: [1778, 1192], vermonte: [1470, 640], aressaga: [1310, 1000],
 };
 // [greeting, question, [answer, reply, affection] x2]
 const TALK = {
@@ -23,7 +23,7 @@ const TALK = {
     ['Green, with a bucket of water ready.', 'Festive AND responsible. You’re promoted to lab partner.', 6], ['Both at once!', 'I knew you were a true scientist. Stand back!', 4]],
   sora: ['D-don’t stare. I only came because the plaza stones are interesting.', '…Fine. I brought a present. It’s a rock. Do you want it or not?',
     ['I’ll treasure it.', 'G-good. It’s quartz. It looks like snow. Merry Christmas.', 7], ['Did you pick it for me?', 'W-who else would I pick it for?! Just take it!', 5]],
-  yuwanda: ['Merry Christmas. Snow, lamps, everyone in one place… it feels like a song.', 'What should I play for everyone tonight?',
+  yuwanda: ['Merry Christmas. You found me. The harbour is quiet enough to hear the water keep time.', 'What should I play for everyone tonight?',
     ['Something soft and warm.', 'Then stay close. The soft parts are easy to miss.', 6], ['Something everyone can sing.', 'Even Arthur? Now that I would love to hear.', 5]],
   vermonte: ['Merry Christmas. Today I am off duty. Almost.', 'Cookies have vanished from the table. Your first step?',
     ['Check Felix for crumbs.', 'Sound reasoning. There is also soot on the plate.', 6], ['Let it go. It’s Christmas.', 'A generous verdict. Case closed, for today.', 4]],
@@ -35,8 +35,8 @@ const TALK = {
 
 // The tree and presents are painted into the Christmas map. These are its extra outlines.
 const DIR = 'assets/images/xmas/';
-const CUT = [[[907, 127], [933, 167], [993, 313], [1047, 333], [1047, 447], [773, 447], [773, 333], [824, 313], [880, 167]], [[1109, 651], [1149, 643], [1187, 616], [1240, 616], [1251, 693], [1171, 744], [1112, 727]], [[1260, 607], [1291, 607], [1304, 637], [1304, 687], [1253, 687], [1251, 637]]];
-const BLOCK = [[[773, 363], [827, 327], [993, 327], [1047, 363], [1047, 433], [987, 460], [833, 460], [773, 433]], [[753, 533], [789, 527], [856, 620], [856, 667], [753, 593]], [[1096, 533], [1060, 523], [971, 633], [971, 669], [1093, 593]], [[1109, 693], [1193, 651], [1247, 660], [1247, 696], [1167, 741], [1109, 727]], [[1253, 660], [1304, 660], [1304, 688], [1253, 688]]];
+const CUT = [[[1094, 152], [1122, 194], [1137, 242], [1172, 312], [1198, 384], [1210, 441], [1198, 493], [1142, 502], [1038, 502], [990, 485], [981, 441], [1004, 377], [1028, 312], [1063, 239], [1070, 194]], [[1340, 782], [1385, 774], [1430, 744], [1499, 749], [1502, 848], [1416, 900], [1336, 879]], [[1530, 729], [1556, 729], [1575, 775], [1575, 834], [1516, 834], [1516, 775]]];
+const BLOCK = [[[990, 441], [1038, 402], [1156, 402], [1208, 441], [1253, 453], [1253, 511], [1194, 550], [1004, 550], [945, 511], [945, 453]], [[912, 654], [952, 644], [1047, 762], [1047, 810], [912, 727]], [[1319, 654], [1277, 644], [1177, 762], [1177, 810], [1319, 727]], [[1336, 834], [1437, 793], [1502, 800], [1502, 852], [1416, 900], [1336, 879]], [[1518, 800], [1573, 800], [1573, 836], [1518, 836]]];
 const inside = (x, y, p) =>
   p.reduce((hit, [ax, ay], i) => {
     const [bx, by] = p[(i + 1) % p.length];
@@ -117,6 +117,17 @@ const MORE = {
   aressaga: ['I built a paper town with lit windows every winter.', 'A square that always feels like tonight.', 'wreath', 'scroll'],
   me: ['I don’t have a Christmas memory here yet. This is going to be the first.', 'That next year we are all here again.', 'gingerbread', 'cupcake'],
 };
+// Extra chat: [another greeting, Christmas food, about a friend, tonight's plan]
+const EXTRA = {
+  arthur: ['You’re back. I have now counted the presents too.', 'I like gingerbread. Each one is nearly the same shape. Nearly. It bothers me, then I eat it.', 'Evelyn gave me a card with no numbers in it. I have read it four times anyway.', 'I’ll stay until the last lamp goes out. Somebody should count them.'],
+  evelyn: ['Oh, good, it’s you! My fingers are freezing but my pen isn’t.', 'Pudding! Mostly because of the word. Say it slowly. Pud-ding. Lovely.', 'Sora pretended not to want a card. Then she asked whether hers had a rock on it.', 'I’m collecting one sentence from everyone for a Christmas story. Will you give me yours?'],
+  felix: ['Perfect timing! Nothing has exploded for eleven whole minutes.', 'Hot cocoa is just delicious chemistry. I added cinnamon. And a second cinnamon.', 'Vermonte keeps watching my pockets. There is only one sparkler in there. Or five.', 'Midnight finale! Small, safe and green. Two of those are promises.'],
+  sora: ['You again? …The bench next to me is not saved. It just happens to be empty.', 'The star cookie. It’s hard, like a good sample. That is a compliment.', 'Felix wanted to put glitter on my quartz. He will not be doing that twice.', 'I’m going to look at the snow. You can come. If you’re quiet.'],
+  yuwanda: ['I saved you a place by the rail. The music carries better from here.', 'Something warm in both hands. My fingers need them before I play.', 'Arthur asked how many notes are in my carol. I told him to listen and find out.', 'When the lamps reach the water, I’ll play. Come and stand with me.'],
+  vermonte: ['Ah, a witness. Where were you when the last cupcake disappeared?', 'Fruit cake. Nobody else takes it, so there is never a dispute.', 'Aressaga measured the tree twice. Suspicious? No. Merely thorough.', 'One patrol round the harbour, then I will sit down. That is the official plan.'],
+  aressaga: ['Have you seen how the roofs hold the snow? Every one a little differently.', 'A gingerbread house, naturally. Though I keep redesigning the roof before I eat it.', 'Yuwanda chose the harbour. Water carries sound beautifully; she knew that.', 'I want to see the whole square from the top stairs after dark.'],
+  me: ['Hi again! I still can’t believe how bright everything is.', 'Cupcakes. I may have had three. Don’t tell Vermonte.', 'Everyone has been so kind. Even Sora, in her own way.', 'I’m going to walk the whole town and look at every light.'],
+};
 const LABEL = { cocoa: 'Hot cocoa', gingerbread: 'Gingerbread', letter: 'Sealed letter', snowglobe: 'Snow globe',
   lantern: 'Lantern', bell: 'Golden bell', scroll: 'Ribbon scroll', cupcake: 'Cupcake',
   cookie: 'Star cookie', card: 'Christmas card', jar: 'Treasure jar', pudding: 'Pudding', wreath: 'Wreath' };
@@ -174,14 +185,19 @@ shared.interact = (id) => {
     }
     shared.$('box').querySelector('p').after(row);
   };
-  const menu = (text) =>
+  const menu = (text) => {
     say(text, [
       ['🎄 Under the tree', () => say(ask, [...answers.map((a) => [a[0], () => say(a[1], [more])]), more])],
       ['❄️ A Christmas memory', () => say(memory, [more])],
       ['⭐ Your Christmas wish', () => say(wish, [more])],
+      ['🍪 Christmas treats', () => say(EXTRA[id][1], [more])],
+      ['💬 About the others', () => say(EXTRA[id][2], [more])],
+      ['🌙 Plans for tonight', () => say(EXTRA[id][3], [more])],
       ['🎁 Exchange presents', exchange],
       ['Normal chat', () => interact(id)],
       ['Goodbye', shared.resume],
     ]);
-  menu(hello);
+    shared.$('box').classList.add('xmas-menu');
+  };
+  menu(Math.random() < 0.5 ? hello : EXTRA[id][0]);
 };
