@@ -8,7 +8,10 @@ shared.leaveHouse = leaveHouse;
 
 // Lower Town house interior, read from its Tiled file like Lower Town itself.
 const DIR = 'assets/maps/house/';
-const ENTRY = [1280, 1250];
+// Drawn at the same 1672px width as the other maps, so furniture matches the characters.
+const SCALE = 1672 / 2560;
+shared.HOUSE_SCALE = SCALE;
+const ENTRY = [836, 816];
 const CS = 4;
 AREAS.house = { walk: [], solid: [] };
 shared.HOUSE_ENTRY = ENTRY;
@@ -32,8 +35,8 @@ async function load() {
   const layers = (function flat(list) {
     return list.flatMap((l) => (l.type === 'group' ? flat(l.layers) : [l]));
   })(map.layers).filter((l) => l.visible !== false);
-  cols = Math.ceil((map.width * map.tilewidth) / CS);
-  rows = Math.ceil((map.height * map.tileheight) / CS);
+  cols = Math.ceil((map.width * map.tilewidth * SCALE) / CS);
+  rows = Math.ceil((map.height * map.tileheight * SCALE) / CS);
   // Walkable = white. Every shape on a "solid" layer is painted black.
   const c = document.createElement('canvas');
   c.width = cols;
@@ -42,7 +45,7 @@ async function load() {
   x.fillStyle = '#fff';
   x.fillRect(0, 0, cols, rows);
   x.fillStyle = '#000';
-  x.scale(1 / CS, 1 / CS);
+  x.scale(SCALE / CS, SCALE / CS);
   let n = 0;
   for (const l of layers) {
     if (l.type === 'objectgroup' && prop(l, 'solid'))
@@ -56,7 +59,7 @@ async function load() {
     if (prop(l, 'ysort')) {
       const key = 'houseProp' + n++;
       IMG[key] = DIR + l.image;
-      props.push({ key, x: l.offsetx || 0, y: l.offsety || 0 });
+      props.push({ key, x: (l.offsetx || 0) * SCALE, y: (l.offsety || 0) * SCALE });
     } else IMG.house = DIR + l.image;
   }
   mask = x.getImageData(0, 0, cols, rows).data;
@@ -66,7 +69,7 @@ export const houseReady = load().catch((e) => console.error('House map failed to
 
 THINGS.push(
   { n: 'the house', x: 353, y: 248, r: 55, area: 'lower', action: 'goHouse', verb: 'Enter ' },
-  { n: 'the house', x: 1280, y: 1310, r: 55, area: 'house', action: 'leaveHouse', verb: 'Leave ' },
+  { n: 'the house', x: 836, y: 855, r: 40, area: 'house', action: 'leaveHouse', verb: 'Leave ' },
 );
 function goHouse() {
   travel('house', ...ENTRY);

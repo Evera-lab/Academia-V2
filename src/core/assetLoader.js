@@ -14,6 +14,17 @@ import { lowerReady } from '../world/lowerTown.js';
 import '../world/roaming.js';
 import { houseReady } from '../world/house.js';
 
+// Smoothly scales the house art down to its in-game size.
+function shrink(img) {
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.width * shared.HOUSE_SCALE);
+  c.height = Math.round(img.height * shared.HOUSE_SCALE);
+  const x = c.getContext('2d');
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(img, 0, 0, c.width, c.height);
+  return c;
+}
+
 function paint(raw) {
   pics.map = buildMap(raw.map);
   pics.town = buildMap(seasonArt(raw.town, 1));
@@ -33,8 +44,8 @@ function paint(raw) {
   }
   if (raw.witch) pics.witch = seasonArt(raw.witch, 1);
   for (const p of shared.witchProps) pics[p.key] = seasonArt(raw[p.key], 1);
-  if (raw.house) pics.house = raw.house;
-  for (const p of shared.houseProps) pics[p.key] = raw[p.key];
+  if (raw.house) pics.house = shrink(raw.house);
+  for (const p of shared.houseProps) pics[p.key] = shrink(raw[p.key]);
   if (raw.lower) pics.lower = seasonArt(raw.lower, 0.9);
   for (const p of shared.lowerProps) pics[p.key] = seasonArt(raw[p.key], 0.9);
 }

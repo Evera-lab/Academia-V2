@@ -1,7 +1,7 @@
 import { shared } from '../core/shared.js';
 import { cv } from '../core/state.js';
 
-// Map zoom: buttons, mouse wheel, +/-/0 keys and two-finger pinch.
+// Map zoom: buttons, +/-/0 keys and two-finger pinch.
 // drawScene applies it as one scale for both axes, so nothing gets stretched.
 const KEY = 'academia-zoom',
   MAX = 2.5;
@@ -57,14 +57,10 @@ show();
 // Inside the menu column, so it can never sit on top of the menu.
 shared.$('side').append(box);
 
-cv.addEventListener(
-  'wheel',
-  (e) => {
-    e.preventDefault();
-    set(shared.zoom * Math.exp(-e.deltaY * 0.0015));
-  },
-  { passive: false },
-);
+// The mouse wheel does not zoom. It is only blocked so ctrl+wheel cannot zoom the page.
+cv.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+// Stops middle-click autoscroll.
+cv.addEventListener('mousedown', (e) => e.button == 1 && e.preventDefault());
 addEventListener('keydown', (e) => {
   if (!shared.run || e.ctrlKey || e.metaKey) return;
   if (e.key == '+' || e.key == '=') set(shared.zoom * 1.2);
