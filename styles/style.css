@@ -1872,3 +1872,27 @@ button {
 #pad.arrows .down { left: 44px; top: 88px; }
 /* On narrow screens the action button sits above the pad, so long labels never cover it. */
 @media (max-width: 600px) { #game:has(#pad:not([hidden])) #act { bottom: calc(170px + env(safe-area-inset-bottom, 0px)); } }
+
+/* Christmas gift exchange needs a taller bubble */
+#modal.talk #box.xmas-menu,
+#modal.talk #box:has(.xmas-gift) {
+  max-height: 75%;
+}
+
+/* Map zoom buttons, below the menu button */
+#zoom {
+  position: absolute;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  top: calc(72px + env(safe-area-inset-top, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: auto;
+}
+#zoom button {
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
