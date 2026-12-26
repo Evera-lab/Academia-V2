@@ -13,41 +13,7 @@ import { witchReady } from '../world/witchHunt.js';
 import { lowerReady } from '../world/lowerTown.js';
 import '../world/roaming.js';
 
-// Loading bar (markup in index.html).
-function progress(part) {
-  const n = Math.round(part * 100),
-    bar = shared.$('load-bar');
-  if (!bar) return;
-  bar.firstElementChild.style.width = n + '%';
-  bar.setAttribute('aria-valuenow', n);
-  shared.$('load-num').textContent = n + '%';
-  if (n == 100) shared.$('load-text').textContent = 'Preparing the academy…';
-}
-// A failed download is tried once more, then left blank, so one file can never freeze the game.
-const load = (src, again = true) =>
-  new Promise((ok) => {
-    const i = new Image();
-    i.onload = () => ok(i);
-    i.onerror = () => {
-      if (again) return ok(load(src, false));
-      console.error('Missing image: ' + src);
-      ok(Object.assign(document.createElement('canvas'), { width: 1, height: 1 }));
-    };
-    i.src = src;
-  });
-
-Promise.all([witchReady, lowerReady]).then(() => {
-  const list = Object.entries(IMG);
-  let done = 0;
-  return Promise.all(
-    list.map(async ([k, src]) => {
-      const i = await load(src);
-      progress(++done / list.length);
-      return [k, i];
-    }),
-  );
-}).then((a) => {
-  const raw = Object.fromEntries(a);
+function paint(raw) {
   pics.map = buildMap(raw.map);
   pics.town = buildMap(seasonArt(raw.town, 1));
   pics.library = buildMap(raw.library);
@@ -68,6 +34,23 @@ Promise.all([witchReady, lowerReady]).then(() => {
   for (const p of shared.witchProps) pics[p.key] = seasonArt(raw[p.key], 1);
   if (raw.lower) pics.lower = seasonArt(raw.lower, 0.9);
   for (const p of shared.lowerProps) pics[p.key] = seasonArt(raw[p.key], 0.9);
+}
+
+Promise.all([witchReady, lowerReady]).then(() => Promise.all(
+  Object.entries(IMG).map(
+    ([k, src]) =>
+      new Promise((ok) => {
+        const i = new Image();
+        i.onload = () => ok([k, i]);
+        i.onerror = () => console.error('Missing image: ' + src);
+        i.src = src;
+      }),
+  ),
+)).then((a) => {
+  const raw = Object.fromEntries(a);
+  paint(raw);
+  // Redraw the outdoor art when the season is changed in game.
+  shared.repaint = () => paint(raw);
   for (const id of ['me', 'aressaga', ...Object.keys(NPC)]) {
     pics[id] = {};
     for (const k of [

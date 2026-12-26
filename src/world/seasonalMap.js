@@ -4,11 +4,24 @@ import { IMG } from '../data/imageManifest.js';
 // The academy hall artwork is kept separate from the gameplay map data.
 IMG.map = 'assets/images/css-title-bg.webp';
 
-// Seasons follow the device date (northern hemisphere: Dec–Feb is winter).
-const SEASON = ['winter', 'spring', 'summer', 'autumn'][
-  (((new Date().getMonth() + 1) % 12) / 3) | 0
-];
+// Season and weather. 'auto' follows the device date (Dec–Feb is winter).
+const pick = (k, list) => {
+  try {
+    const v = localStorage.getItem('academia-' + k);
+    if (list.includes(v)) return v;
+  } catch (e) {}
+  return 'auto';
+};
+export const sky = {
+  season: pick('season', ['spring', 'summer', 'autumn', 'winter']),
+  weather: pick('weather', ['clear', 'rain', 'snow', 'fog']),
+};
+const season = () =>
+  sky.season != 'auto'
+    ? sky.season
+    : ['winter', 'spring', 'summer', 'autumn'][(((new Date().getMonth() + 1) % 12) / 3) | 0];
 export function seasonArt(img, k) {
+  const SEASON = season();
   if (SEASON == 'summer' || !k) return img;
   const c = document.createElement('canvas');
   c.width = img.width;
@@ -48,6 +61,8 @@ export function seasonArt(img, k) {
   return c;
 }
 export function seasonAir(g, t, cx, cy, w, h) {
+  const SEASON = season(),
+    W = sky.weather;
   const out = shared.S.area == 'forest' || shared.S.area == 'lower' || shared.S.area == 'witch' || shared.inTown();
   if (SEASON == 'winter' && !out) {
     const v = g.createRadialGradient(
@@ -63,13 +78,18 @@ export function seasonAir(g, t, cx, cy, w, h) {
     g.fillStyle = v;
     g.fillRect(cx, cy, w, h);
   }
-  if (!out || SEASON == 'summer') return;
+  if (!out) return;
+  if (W == 'rain') return rain(g, t, cx, cy, w, h);
+  if (W == 'fog') return fog(g, t, cx, cy, w, h);
+  // 'auto' shows the season's own particles; 'snow' forces snowfall.
+  const kind = W == 'snow' ? 'winter' : W == 'clear' ? 'summer' : SEASON;
+  if (kind == 'summer') return;
   g.fillStyle = {
     winter: 'rgba(255,255,255,.9)',
     spring: 'rgba(255,183,205,.85)',
     autumn: 'rgba(214,116,40,.85)',
-  }[SEASON];
-  const n = SEASON == 'winter' ? 140 : 35,
+  }[kind];
+  const n = kind == 'winter' ? 140 : 35,
     m = (v, q) => ((v % q) + q) % q;
   for (let i = 0; i < n; i++) {
     const px = cx + m(i * 97.3 + Math.sin(t / 900 + i) * 22 - cx, w),
@@ -77,6 +97,35 @@ export function seasonAir(g, t, cx, cy, w, h) {
     g.beginPath();
     g.arc(px, py, 1.2 + (i % 3) * 0.7, 0, 7);
     g.fill();
+  }
+}
+const wrap = (v, q) => ((v % q) + q) % q;
+function rain(g, t, cx, cy, w, h) {
+  g.fillStyle = 'rgba(40,60,90,.22)';
+  g.fillRect(cx, cy, w, h);
+  g.strokeStyle = 'rgba(190,215,255,.6)';
+  g.lineWidth = 1.2;
+  g.beginPath();
+  for (let i = 0; i < 180; i++) {
+    const px = cx + wrap(i * 97.3 - t * 0.12 - cx, w),
+      py = cy + wrap(i * 53.7 + t * (0.6 + (i % 5) * 0.05) - cy, h);
+    g.moveTo(px, py);
+    g.lineTo(px - 3, py + 15);
+  }
+  g.stroke();
+}
+function fog(g, t, cx, cy, w, h) {
+  g.fillStyle = 'rgba(205,214,222,.3)';
+  g.fillRect(cx, cy, w, h);
+  for (let i = 0; i < 9; i++) {
+    const r = 180 + (i % 3) * 60,
+      px = cx - r + wrap(i * 263 + t * 0.012 - cx, w + 2 * r),
+      py = cy + wrap(i * 149 - cy, h),
+      q = g.createRadialGradient(px, py, 0, px, py, r);
+    q.addColorStop(0, 'rgba(225,232,238,.35)');
+    q.addColorStop(1, 'rgba(225,232,238,0)');
+    g.fillStyle = q;
+    g.fillRect(px - r, py - r, 2 * r, 2 * r);
   }
 }
 // Night lamps in town: warm light pools plus a bright flame at each lamp.

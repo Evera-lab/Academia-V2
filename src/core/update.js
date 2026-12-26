@@ -14,7 +14,7 @@ function manual() {
 
 export function update(dt) {
   shared.soraIdle(dt);
-  shared.S.min += dt * 2;
+  if (!shared.freeze) shared.S.min += dt * 2;
   if (shared.S.min >= 1440) {
     shared.S.min -= 1440;
     shared.S.day++;
