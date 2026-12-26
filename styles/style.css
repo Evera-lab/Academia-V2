@@ -1997,3 +1997,24 @@ button {
 #loader progress::-moz-progress-bar {
   background: #f2c45a;
 }
+
+/* JLPT Hall */
+.jlv {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+#box.jp .jlv button {
+  padding-left: 0;
+  padding-right: 0;
+}
+.jlq {
+  white-space: pre-line;
+  line-height: 1.5;
+}
+#box.jp .jlq.jq.small {
+  font-size: 22px;
+}
+.jrow {
+  display: block;
+}

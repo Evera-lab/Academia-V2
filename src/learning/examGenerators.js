@@ -3,9 +3,11 @@ import { shuffle } from '../characters/affectionAndTalk.js';
 import { rnd, pick } from './difficultyLevels.js';
 import { pairs } from './examWordLists.js';
 import { EX, deal, parseEx } from './examPractice.js';
-import { save } from '../core/saveAndStart.js';
+import { keep } from '../core/saveAndStart.js';
 
 shared.examQs = examQs;
+// Lets the menu show which sections are endless.
+queueMicrotask(() => (shared.examGen = x_G));
 
 // ===== endless generated exam questions =====
 const x_d3 = (a, x) => shuffle(a.filter((y) => y != x)).slice(0, 3),
@@ -417,6 +419,6 @@ function examQs(lv, sec) {
     rows.push(r);
   }
   shared.S.exr[key] = [...old, ...seen].slice(-150);
-  save();
+  keep();
   return shuffle(rows).map((r) => parseEx(r, sec));
 }

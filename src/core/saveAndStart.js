@@ -22,6 +22,12 @@ export function load() {
   } catch (e) {}
   return null;
 }
+// Save without opening the "Game saved" box, for use in the middle of a lesson.
+export function keep() {
+  try {
+    localStorage.setItem('academia', JSON.stringify(shared.S));
+  } catch (e) {}
+}
 export function save() {
   let ok = true;
   try {

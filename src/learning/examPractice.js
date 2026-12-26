@@ -1,7 +1,7 @@
 import { shared } from '../core/shared.js';
 import { shuffle, gainXp } from '../characters/affectionAndTalk.js';
 import { lroot, lhead } from './learningStudio.js';
-import { save } from '../core/saveAndStart.js';
+import { keep } from '../core/saveAndStart.js';
 import { pick } from './difficultyLevels.js';
 import { JPG, jpGenAsk } from './questionGenerators.js';
 
@@ -205,7 +205,7 @@ function exam(lv, sec) {
               gainXp(6);
             }
             ask(o);
-            save();
+            keep();
           };
           w.append(b);
         });
@@ -252,7 +252,7 @@ function exam(lv, sec) {
 const exRow = (host, lv, label) => {
   host.append(shared.el('p', 'sub', label));
   Object.keys(EX[lv]).forEach((s) => {
-    const b = shared.el('button', '', s + ' (' + ((G[lv] || {})[s] ? '∞' : EX[lv][s].length) + ')');
+    const b = shared.el('button', '', s + ' (' + (shared.examGen?.[lv]?.[s]?.length ? '∞' : EX[lv][s].length) + ')');
     b.style.cssText = 'display:block;width:100%;margin:6px 0';
     b.onclick = () => exam(lv, s);
     host.append(b);
@@ -264,8 +264,9 @@ const exRow = (host, lv, label) => {
     hub();
     const b = shared.$('box'),
       w = shared.el('div');
-    exRow(w, 'n5', 'JLPT N5 practice');
-    exRow(w, 'n4', 'JLPT N4 practice');
+    const hallBtn = shared.el('button', 'go', '🎌 JLPT Hall · N5 → N1 practice and tests');
+    hallBtn.onclick = () => shared.jlptHall();
+    w.append(hallBtn);
     b.insertBefore(w, b.querySelector('.jcard'));
   };
   const home = shared.learnHome;
@@ -291,7 +292,7 @@ const exRow = (host, lv, label) => {
       q.push(x);
     }
     shared.S.jp.recent = [...shared.S.jp.recent, ...seen].slice(-150);
-    save();
+    keep();
     shared.JG = { q, i: 0, right: 0, xp: 0, lv };
     jpGenAsk();
   };
