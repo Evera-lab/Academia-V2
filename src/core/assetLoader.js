@@ -12,6 +12,7 @@ import { frame } from './gameLoopAndInput.js';
 import { witchReady } from '../world/witchHunt.js';
 import { lowerReady } from '../world/lowerTown.js';
 import '../world/roaming.js';
+import { houseReady } from '../world/house.js';
 
 function paint(raw) {
   pics.map = buildMap(raw.map);
@@ -32,11 +33,13 @@ function paint(raw) {
   }
   if (raw.witch) pics.witch = seasonArt(raw.witch, 1);
   for (const p of shared.witchProps) pics[p.key] = seasonArt(raw[p.key], 1);
+  if (raw.house) pics.house = raw.house;
+  for (const p of shared.houseProps) pics[p.key] = raw[p.key];
   if (raw.lower) pics.lower = seasonArt(raw.lower, 0.9);
   for (const p of shared.lowerProps) pics[p.key] = seasonArt(raw[p.key], 0.9);
 }
 
-Promise.all([witchReady, lowerReady]).then(() => Promise.all(
+Promise.all([witchReady, lowerReady, houseReady]).then(() => Promise.all(
   Object.entries(IMG).map(
     ([k, src]) =>
       new Promise((ok) => {

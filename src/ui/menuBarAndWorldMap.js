@@ -35,6 +35,7 @@ import { panel } from './characterPanels.js';
     ['town', 'Town', () => shared.goTown()],
     ['lower', 'Lower Town', () => shared.goLower()],
     ['library', 'Library', () => shared.goLibrary()],
+    ['house', 'Lower Town House', () => shared.goHouse()],
     ['tunnel', 'Tunnel', () => shared.goTunnel()],
     ['forest', 'Ancient Forest', () => shared.goForest()],
     ['witch', 'Witch Hunt', () => shared.goWitch()],
@@ -42,8 +43,8 @@ import { panel } from './characterPanels.js';
   const here = () => shared.S.area || 'hall';
   function thumb(c, a, dot) {
     const g = c.getContext('2d'),
-      W = a == 'tunnel' ? 806 : a == 'witch' ? 2560 : a == 'lower' ? 2160 : 1672,
-      H = a == 'tunnel' ? 768 : a == 'witch' || a == 'lower' ? 1440 : 941,
+      W = a == 'tunnel' ? 806 : a == 'witch' || a == 'house' ? 2560 : a == 'lower' ? 2160 : 1672,
+      H = a == 'tunnel' ? 768 : a == 'witch' || a == 'lower' || a == 'house' ? 1440 : 941,
       k = Math.min(c.width / W, c.height / H),
       img = pics[a == 'hall' ? 'map' : a];
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -77,6 +78,7 @@ import { panel } from './characterPanels.js';
         for (const [a, name, go] of PLACES) {
           // Witch Hunt stays hidden until the fallen log is cleared.
           if (a == 'witch' && !shared.S.logGone) continue;
+          if (a == 'house' && here() != 'house') continue;
           const btn = shared.el('button'),
             c = document.createElement('canvas');
           c.width = 264;
