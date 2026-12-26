@@ -1936,3 +1936,64 @@ button {
 #sky input {
   width: 100%;
 }
+#zoom button svg,
+#skyb img {
+  width: 30px;
+  height: 30px;
+  display: block;
+  margin: auto;
+}
+#zoom #sky button img {
+  width: 20px;
+  height: 20px;
+  margin-right: 3px;
+  vertical-align: -5px;
+}
+#zoom #sky button {
+  padding: 0 2px;
+  white-space: nowrap;
+}
+#act::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  vertical-align: -6px;
+  background: url(../assets/images/icons/sparkle.webp) center / contain no-repeat;
+}
+/* Loading screen shown until the game's images are ready */
+#loader {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #0b0b16;
+  color: #f4ead2;
+  font: 18px Georgia, serif;
+}
+#loader[hidden] {
+  display: none;
+}
+#loader progress {
+  appearance: none;
+  width: min(420px, 80%);
+  height: 18px;
+  border: 2px solid #c9a35c;
+  border-radius: 10px;
+  background: #232445;
+  overflow: hidden;
+}
+#loader progress::-webkit-progress-bar {
+  background: #232445;
+}
+#loader progress::-webkit-progress-value {
+  background: #f2c45a;
+}
+#loader progress::-moz-progress-bar {
+  background: #f2c45a;
+}

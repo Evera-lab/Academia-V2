@@ -25,6 +25,8 @@ function shrink(img) {
   return c;
 }
 
+IMG.sparkle = 'assets/images/icons/sparkle.webp';
+
 function paint(raw) {
   pics.map = buildMap(raw.map);
   pics.town = buildMap(seasonArt(raw.town, 1));
@@ -44,10 +46,20 @@ function paint(raw) {
   }
   if (raw.witch) pics.witch = seasonArt(raw.witch, 1);
   for (const p of shared.witchProps) pics[p.key] = seasonArt(raw[p.key], 1);
+  pics.sparkle = raw.sparkle;
   if (raw.house) pics.house = shrink(raw.house);
   for (const p of shared.houseProps) pics[p.key] = shrink(raw[p.key]);
   if (raw.lower) pics.lower = seasonArt(raw.lower, 0.9);
   for (const p of shared.lowerProps) pics[p.key] = seasonArt(raw[p.key], 0.9);
+}
+
+// Moves the loading bar each time one more image is ready.
+let done = 0;
+function progress(total) {
+  const p = Math.round((++done / total) * 100),
+    box = shared.$('loader');
+  box.querySelector('progress').value = p;
+  box.querySelector('b').textContent = p + '%';
 }
 
 Promise.all([witchReady, lowerReady, houseReady]).then(() => Promise.all(
@@ -55,8 +67,14 @@ Promise.all([witchReady, lowerReady, houseReady]).then(() => Promise.all(
     ([k, src]) =>
       new Promise((ok) => {
         const i = new Image();
-        i.onload = () => ok([k, i]);
-        i.onerror = () => console.error('Missing image: ' + src);
+        i.onload = () => {
+          progress(Object.keys(IMG).length);
+          ok([k, i]);
+        };
+        i.onerror = () => {
+          console.error('Missing image: ' + src);
+          shared.$('loader').querySelector('span').textContent = 'Could not load ' + src + '. Please reload.';
+        };
         i.src = src;
       }),
   ),
@@ -92,5 +110,6 @@ Promise.all([witchReady, lowerReady, houseReady]).then(() => Promise.all(
   vermonteFrames(raw);
   reset();
   shared.menu();
+  shared.$('loader').hidden = true;
   requestAnimationFrame(frame);
 });

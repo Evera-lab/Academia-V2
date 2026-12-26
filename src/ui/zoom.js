@@ -17,11 +17,23 @@ const set = (z) => {
 };
 set(saved);
 
+// Magnifier icons drawn in the gold-and-navy style of the icon sheet.
+const lens = (mark) =>
+  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round">' +
+  '<path d="M15 15l5.500 5.500" stroke="#10132b" stroke-width="6"/><path d="M15 15l5.500 5.500" stroke="#f2b63c" stroke-width="3"/>' +
+  '<circle cx="10" cy="10" r="7" fill="#dbe8ff" stroke="#10132b" stroke-width="4.500"/><circle cx="10" cy="10" r="7" stroke="#f2b63c" stroke-width="2"/>' +
+  '<path d="' + mark + '" stroke="#10132b" stroke-width="2"/></svg>';
+const ICONS = {
+  '+': lens('M7 10h6M10 7v6'),
+  '−': lens('M7 10h6'),
+  '1:1': lens('M8 8.500l1-.800v5M12.500 8.500l1-.800v5'),
+};
+
 const box = document.createElement('div');
 box.id = 'zoom';
 for (const [label, name, step] of [['+', 'Zoom in', 1.2], ['−', 'Zoom out', 1 / 1.2], ['1:1', 'Reset zoom', 0]]) {
   const b = document.createElement('button');
-  b.textContent = label;
+  b.innerHTML = ICONS[label];
   b.title = name;
   b.setAttribute('aria-label', name);
   b.onclick = () => {
@@ -33,7 +45,7 @@ for (const [label, name, step] of [['+', 'Zoom in', 1.2], ['−', 'Zoom out', 1 
 // Magnifier button folds the zoom buttons away.
 const fold = document.createElement('button');
 fold.id = 'zoomfold';
-fold.textContent = '🔍';
+fold.innerHTML = lens('');
 let small = false;
 try {
   small = localStorage.getItem(KEY + '-small') == '1';

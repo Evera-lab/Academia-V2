@@ -12,8 +12,13 @@ try {
 } catch (e) {}
 
 const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
-const open = el('button', { id: 'skyb', textContent: '⛅', title: 'Time and weather' });
+const icon = (name) => el('img', { src: 'assets/images/icons/' + name + '.webp', alt: '' });
+const WEATHER = { auto: 'partly', clear: 'sun', rain: 'rain', snow: 'snow', fog: 'fog' };
+const open = el('button', { id: 'skyb', title: 'Time and weather' });
 open.setAttribute('aria-label', open.title);
+// The button shows the icon of the chosen weather.
+const face = icon(WEATHER[sky.weather]);
+open.append(face);
 const panel = el('div', { id: 'sky', hidden: true });
 
 const clock = el('p');
@@ -34,10 +39,11 @@ const setTime = (m) => {
 slider.oninput = () => setTime(+slider.value);
 slider.onchange = () => slider.blur();
 
-const row = (items, isOn, choose) => {
+const row = (items, isOn, choose, icons) => {
   const div = el('div', { className: 'row' });
   const buttons = items.map(([label, value]) => {
     const b = el('button', { textContent: label });
+    if (icons?.[value]) b.prepend(icon(icons[value]));
     b.onclick = () => {
       choose(value);
       mark();
@@ -75,8 +81,10 @@ const weathers = row(
   (v) => sky.weather == v,
   (v) => {
     sky.weather = v;
+    face.src = icon(WEATHER[v]).src;
     save('weather', v);
   },
+  WEATHER,
 );
 
 panel.append(

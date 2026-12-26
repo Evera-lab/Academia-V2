@@ -137,14 +137,10 @@ export function draw() {
     list.push([
       2000,
       () => {
-        g.fillStyle = '#ffe08a';
-        g.strokeStyle = '#1b1a33';
-        g.lineWidth = 4;
-        g.font = '18px Georgia';
-        g.textAlign = 'center';
         const y = t.y - 45 + Math.sin(shared.last / 300) * 3;
-        g.strokeText('✦', t.x, y);
-        g.fillText('✦', t.x, y);
+        g.imageSmoothingEnabled = true;
+        g.drawImage(pics.sparkle, t.x - 14, y - 20, 28, 28);
+        g.imageSmoothingEnabled = false;
       },
     ]);
   const hero = shared.S.hero || 'me';
