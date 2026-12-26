@@ -1896,3 +1896,12 @@ button {
   padding: 0;
   text-align: center;
 }
+
+/* Loading bar */
+#load { display: flex; flex-direction: column; gap: 10px; text-align: center; }
+#load p { margin: 0; }
+#load-bar { height: 18px; overflow: hidden; border-radius: 9px; border: 1px solid #c9a35c; background: #14162b; }
+#load-bar i { display: block; position: relative; overflow: hidden; width: 0; height: 100%; background: #e6c78f; transition: width 0.3s ease-out; }
+#load-bar i::after { content: ''; position: absolute; inset: 0 -40px 0 0; background: repeating-linear-gradient(115deg, #fff6 0 10px, transparent 10px 20px); animation: load-run 0.9s linear infinite; }
+@keyframes load-run { from { transform: translateX(-22.07px); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { #load-bar i::after { animation: none; } }

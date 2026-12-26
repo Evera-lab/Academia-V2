@@ -1,7 +1,6 @@
 import { shared } from '../core/shared.js';
-import { cv } from '../core/state.js';
 
-// Map zoom: buttons, mouse wheel, +/-/0 keys and two-finger pinch.
+// Map zoom: the on-screen + / − / 1:1 buttons only.
 // drawScene applies it as one scale for both axes, so nothing gets stretched.
 const KEY = 'academia-zoom',
   MAX = 2.5;
@@ -32,45 +31,12 @@ for (const [label, name, step] of [['+', 'Zoom in', 1.2], ['−', 'Zoom out', 1 
 }
 shared.$('hud').append(box);
 
-cv.addEventListener(
+// Zoom changes only through the buttons above. Ctrl + scroll (and trackpad pinch) would
+// otherwise zoom the whole page, so block that too.
+addEventListener(
   'wheel',
   (e) => {
-    e.preventDefault();
-    set(shared.zoom * Math.exp(-e.deltaY * 0.0015));
+    if (e.ctrlKey || e.metaKey) e.preventDefault();
   },
   { passive: false },
 );
-addEventListener('keydown', (e) => {
-  if (!shared.run || e.ctrlKey || e.metaKey) return;
-  if (e.key == '+' || e.key == '=') set(shared.zoom * 1.2);
-  if (e.key == '-') set(shared.zoom / 1.2);
-  if (e.key == '0') set(1);
-});
-
-const fingers = new Map();
-let gap = 0;
-const spread = () => {
-  const [a, b] = [...fingers.values()];
-  return Math.hypot(a.x - b.x, a.y - b.y);
-};
-cv.addEventListener('pointerdown', (e) => {
-  if (e.pointerType != 'touch') return;
-  if (e.isPrimary) fingers.clear();
-  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (fingers.size == 2) {
-    gap = spread();
-    // A pinch is not a tap: cancel the walk the first finger started.
-    shared.path = [];
-    shared.goal = null;
-    shared.mark = null;
-  }
-});
-cv.addEventListener('pointermove', (e) => {
-  if (!fingers.has(e.pointerId)) return;
-  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (fingers.size != 2) return;
-  const now = spread();
-  if (gap) set((shared.zoom * now) / gap);
-  gap = now;
-});
-for (const type of ['pointerup', 'pointercancel']) cv.addEventListener(type, (e) => fingers.delete(e.pointerId));
