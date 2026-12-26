@@ -47,6 +47,7 @@ import './world/witchHunt.js';
 import './world/roaming.js';
 import './ui/controls.js';
 import './ui/zoom.js';
+import './ui/sky.js';
 import './learning/difficultyLevels.js';
 import './learning/questionGenerators.js';
 import './world/lowerTown.js';

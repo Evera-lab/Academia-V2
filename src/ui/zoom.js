@@ -1,7 +1,7 @@
 import { shared } from '../core/shared.js';
 import { cv } from '../core/state.js';
 
-// Map zoom: buttons, mouse wheel, +/-/0 keys and two-finger pinch.
+// Map zoom: buttons, +/-/0 keys and two-finger pinch.
 // drawScene applies it as one scale for both axes, so nothing gets stretched.
 const KEY = 'academia-zoom',
   MAX = 2.5;
@@ -17,11 +17,23 @@ const set = (z) => {
 };
 set(saved);
 
+// Magnifier icons drawn in the gold-and-navy style of the icon sheet.
+const lens = (mark) =>
+  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round">' +
+  '<path d="M15 15l5.500 5.500" stroke="#10132b" stroke-width="6"/><path d="M15 15l5.500 5.500" stroke="#f2b63c" stroke-width="3"/>' +
+  '<circle cx="10" cy="10" r="7" fill="#dbe8ff" stroke="#10132b" stroke-width="4.500"/><circle cx="10" cy="10" r="7" stroke="#f2b63c" stroke-width="2"/>' +
+  '<path d="' + mark + '" stroke="#10132b" stroke-width="2"/></svg>';
+const ICONS = {
+  '+': lens('M7 10h6M10 7v6'),
+  '−': lens('M7 10h6'),
+  '1:1': lens('M8 8.500l1-.800v5M12.500 8.500l1-.800v5'),
+};
+
 const box = document.createElement('div');
 box.id = 'zoom';
 for (const [label, name, step] of [['+', 'Zoom in', 1.2], ['−', 'Zoom out', 1 / 1.2], ['1:1', 'Reset zoom', 0]]) {
   const b = document.createElement('button');
-  b.textContent = label;
+  b.innerHTML = ICONS[label];
   b.title = name;
   b.setAttribute('aria-label', name);
   b.onclick = () => {
@@ -30,16 +42,37 @@ for (const [label, name, step] of [['+', 'Zoom in', 1.2], ['−', 'Zoom out', 1 
   };
   box.append(b);
 }
-shared.$('hud').append(box);
+// Magnifier button folds the zoom buttons away.
+const fold = document.createElement('button');
+fold.id = 'zoomfold';
+fold.innerHTML = lens('');
+let small = false;
+try {
+  small = localStorage.getItem(KEY + '-small') == '1';
+} catch (e) {}
+const show = () => {
+  box.classList.toggle('small', small);
+  fold.title = small ? 'Show zoom buttons' : 'Hide zoom buttons';
+  fold.setAttribute('aria-label', fold.title);
+  fold.setAttribute('aria-expanded', !small);
+};
+fold.onclick = () => {
+  small = !small;
+  try {
+    localStorage.setItem(KEY + '-small', small ? '1' : '0');
+  } catch (e) {}
+  show();
+  fold.blur();
+};
+box.prepend(fold);
+show();
+// Inside the menu column, so it can never sit on top of the menu.
+shared.$('side').append(box);
 
-cv.addEventListener(
-  'wheel',
-  (e) => {
-    e.preventDefault();
-    set(shared.zoom * Math.exp(-e.deltaY * 0.0015));
-  },
-  { passive: false },
-);
+// The mouse wheel does not zoom. It is only blocked so ctrl+wheel cannot zoom the page.
+cv.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+// Stops middle-click autoscroll.
+cv.addEventListener('mousedown', (e) => e.button == 1 && e.preventDefault());
 addEventListener('keydown', (e) => {
   if (!shared.run || e.ctrlKey || e.metaKey) return;
   if (e.key == '+' || e.key == '=') set(shared.zoom * 1.2);

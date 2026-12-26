@@ -76,6 +76,7 @@ export function travel(a, x, y, dir) {
     f.textContent =
       {
         lower: 'Lower Town',
+        house: 'Lower Town House',
         town: 'Academy Town',
         library: 'The Library',
         tunnel: 'The Forest Tunnel',

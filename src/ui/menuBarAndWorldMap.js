@@ -35,6 +35,7 @@ import { panel } from './characterPanels.js';
     ['town', 'Town', () => shared.goTown()],
     ['lower', 'Lower Town', () => shared.goLower()],
     ['library', 'Library', () => shared.goLibrary()],
+    ['house', 'Lower Town House', () => shared.goHouse()],
     ['tunnel', 'Tunnel', () => shared.goTunnel()],
     ['forest', 'Ancient Forest', () => shared.goForest()],
     ['witch', 'Witch Hunt', () => shared.goWitch()],
@@ -77,6 +78,7 @@ import { panel } from './characterPanels.js';
         for (const [a, name, go] of PLACES) {
           // Witch Hunt stays hidden until the fallen log is cleared.
           if (a == 'witch' && !shared.S.logGone) continue;
+          if (a == 'house' && here() != 'house') continue;
           const btn = shared.el('button'),
             c = document.createElement('canvas');
           c.width = 264;

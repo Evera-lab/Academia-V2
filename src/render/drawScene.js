@@ -61,6 +61,8 @@ export function draw() {
     g.drawImage(pics.tunnel, -176, 0, 1152, 768);
   } else if (shared.S.area == 'lower') {
     g.drawImage(pics.lower, 0, 0);
+  } else if (shared.S.area == 'house') {
+    g.drawImage(pics.house, 0, 0);
   } else if (shared.S.area == 'forest') {
     g.fillStyle = '#000';
     g.fillRect(cx - 100, cy - 100, vw + 200, vh + 200);
@@ -119,8 +121,9 @@ export function draw() {
         g.restore();
       },
     ]);
-  if (shared.S.area == 'witch' || shared.S.area == 'lower')
-    for (const p of shared.S.area == 'witch' ? shared.witchProps : shared.lowerProps) {
+  const cutouts = { witch: shared.witchProps, lower: shared.lowerProps, house: shared.houseProps }[shared.S.area];
+  if (cutouts)
+    for (const p of cutouts) {
       const im = pics[p.key];
       // Sorted by the lower edge of the cutout: heroes above it walk behind.
       list.push([p.y + im.height, () => g.drawImage(im, p.x, p.y)]);
@@ -134,14 +137,10 @@ export function draw() {
     list.push([
       2000,
       () => {
-        g.fillStyle = '#ffe08a';
-        g.strokeStyle = '#1b1a33';
-        g.lineWidth = 4;
-        g.font = '18px Georgia';
-        g.textAlign = 'center';
         const y = t.y - 45 + Math.sin(shared.last / 300) * 3;
-        g.strokeText('✦', t.x, y);
-        g.fillText('✦', t.x, y);
+        g.imageSmoothingEnabled = true;
+        g.drawImage(pics.sparkle, t.x - 14, y - 20, 28, 28);
+        g.imageSmoothingEnabled = false;
       },
     ]);
   const hero = shared.S.hero || 'me';
