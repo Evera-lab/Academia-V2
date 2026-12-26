@@ -275,6 +275,9 @@ const exRow = (host, lv, label) => {
     if (s != 'english') return;
     const m = document.querySelector('#learn .lm'),
       w = shared.el('div');
+    const hallBtn = shared.el('button', 'go', '📝 IELTS Hall · 118 questions, 3 levels');
+    hallBtn.onclick = () => shared.ieltsHall();
+    w.append(hallBtn);
     exRow(w, 'ielts', 'IELTS practice');
     m.insertBefore(w, m.children[1]);
   };

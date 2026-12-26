@@ -57,6 +57,7 @@ import './learning/examPractice.js';
 import './learning/examWordLists.js';
 import './learning/examGenerators.js';
 import './learning/jlptHall.js';
+import './learning/ieltsHall.js';
 import './ui/menuBarAndWorldMap.js';
 import './world/market.js';
 import './characters/unlocksAndAchievements.js';
