@@ -64,3 +64,4 @@ import './characters/unlocksAndAchievements.js';
 import './world/christmas.js';
 import './core/autosave.js';
 import './ui/music.js';
+import './ui/dragPanel.js';
