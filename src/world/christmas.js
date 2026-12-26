@@ -1,4 +1,5 @@
-// Christmas party in Lower Town, 25-31 December 2026 (device date). Add ?xmas=1 to the URL to preview.
+// Christmas party in Lower Town. Live on 25 December 2026 only (device date); afterwards it can be
+// replayed from Pause > Archive Event. Add ?xmas=1 to the URL to preview.
 import { shared } from '../core/shared.js';
 import { THINGS } from '../data/readableObjects.js';
 import { story, memories, hasMemory } from '../ui/memories.js';
@@ -6,15 +7,19 @@ import { pics } from '../core/state.js';
 import { NPC } from '../data/characters.js';
 import { characterName } from '../render/drawScene.js';
 import { mood } from '../characters/affectionAndTalk.js';
+import { panel } from '../ui/characterPanels.js';
 
 export const eventOn = () => on();
-const on = () => {
-  const d = new Date();
-  return /[?&]xmas=1/.test(location.search) || (d.getFullYear() == 2026 && d.getMonth() == 11 && d.getDate() >= 25);
-};
+// Replay from the archive lasts for this session only; it is never written to the save.
+let replay = false,
+  replayGifts = {};
+const preview = () => /[?&]xmas=1/.test(location.search);
+const live = () => new Date().toDateString() == new Date(2026, 11, 25).toDateString();
+const ended = () => new Date() >= new Date(2026, 11, 26);
+const on = () => replay || preview() || live();
 // Pohon Natal: tekan F. Setelah tamat, membuka Memories (ada Replay).
 shared.xmasStory = () => (hasMemory() ? memories() : story());
-if (on()) THINGS.push({ n: 'Christmas Memories', x: 1097, y: 575, r: 85, area: 'lower', action: 'xmasStory', verb: 'Open: ' });
+THINGS.push({ n: 'Christmas Memories', x: 1097, y: 575, r: 85, area: 'lower', action: 'xmasStory', verb: 'Open: ', when: on });
 
 // Where everyone stands, around the tree on the plaza.
 const SEAT = {
@@ -54,12 +59,14 @@ shared.lm = (x, y) => walk(x, y) && !(on() && BLOCK.some((p) => inside(x, y, p))
 
 const art = new Image();
 art.src = DIR + 'lower-town.webp';
-let dressed = false;
+let festive = null, // Christmas map art, built once
+  normal = null; // the everyday map, kept while the Christmas one is showing
 // Swap in the Christmas art. Walk-behind cutouts reuse the normal cutouts' shapes.
 function dress() {
   const props = shared.lowerProps;
   if (!art.complete || !art.width || !props.every((p) => pics[p.key])) return;
-  dressed = true;
+  normal = { lower: pics.lower, props: [...props] };
+  if (festive) return show(festive);
   const cut = (key, x, y, w, h, shape) => {
     const c = document.createElement('canvas');
     c.width = w;
@@ -88,8 +95,28 @@ function dress() {
       }),
     );
   });
-  props.splice(0, props.length, ...list);
-  pics.lower = art;
+  festive = { lower: art, props: list };
+  show(festive);
+}
+function show(look) {
+  shared.lowerProps.splice(0, shared.lowerProps.length, ...look.props);
+  pics.lower = look.lower;
+}
+
+// Where everyone was before the party, so they can go back when it ends.
+let before = null;
+function packUp() {
+  if (normal) {
+    show(normal);
+    normal = null;
+  }
+  if (before?.people == shared.people)
+    for (const [id, was] of Object.entries(before.spots)) {
+      const p = shared.people[id];
+      for (const k in p) delete p[k];
+      Object.assign(p, was);
+    }
+  before = null;
 }
 
 let invited = false;
@@ -97,8 +124,10 @@ const step = shared.roamStep;
 // roamStep runs last in update(), so this overrides every schedule for today.
 shared.roamStep = () => {
   step();
-  if (!on()) return;
-  if (!dressed) dress();
+  if (!on()) return packUp();
+  if (!normal) dress();
+  if (before?.people != shared.people)
+    before = { people: shared.people, spots: Object.fromEntries(Object.entries(shared.people).map(([id, p]) => [id, { ...p }])) };
   for (const id in shared.people)
     if (SEAT[id]) {
       const [x, y] = SEAT[id];
@@ -106,7 +135,7 @@ shared.roamStep = () => {
     }
   if (!invited) {
     invited = true;
-    shared.show('🎄 Merry Christmas!', 'Everyone is gathering in Lower Town to celebrate together. Until 31 December!', [
+    shared.show('🎄 Merry Christmas!', 'Everyone is gathering in Lower Town to celebrate together. Today only! Afterwards, find it in Pause → Archive Event.', [
       ['Join the party', () => { shared.resume(); shared.goLower(); }],
       ['Later', shared.resume],
     ]);
@@ -161,8 +190,9 @@ shared.interact = (id) => {
     shared.$('modal').classList.add('talk');
     shared.show(name, text, btns, shared.pf(id));
   };
-  // Stored with the save, so each character swaps only once.
-  const swapped = () => (shared.S.xmasGifts ||= {});
+  // Each character swaps once per save, or once per archive replay.
+  const saved = () => (shared.S.xmasGifts ||= {}),
+    swapped = () => (replay ? replayGifts : saved());
   const more = ['Talk about something else', () => menu('What else shall we talk about?')];
   const exchange = () => {
     if (swapped()[id]) return say('We already swapped presents. I’m keeping yours close.', [more]);
@@ -176,8 +206,9 @@ shared.interact = (id) => {
       b.append(picture(n, 30), LABEL[n]);
       b.style.cssText = 'font-size:12px;padding:4px;margin:0';
       b.onclick = () => {
-        const bonus = NPC[id] ? mood(id, n == love ? 12 : 6) : '';
-        swapped()[id] = back;
+        // Affection only counts the first time, so replays cannot farm it.
+        const bonus = NPC[id] && !saved()[id] ? mood(id, n == love ? 12 : 6) : '';
+        saved()[id] = swapped()[id] = back;
         say(
           (n == love ? `A ${LABEL[n].toLowerCase()}! How did you know? I love it.` : `A ${LABEL[n].toLowerCase()} for me? Thank you.`) +
             `\n\nAnd this is for you: ${LABEL[back]}. Merry Christmas.` + (bonus ? '\n\n' + bonus : ''),
@@ -207,4 +238,38 @@ shared.interact = (id) => {
     shared.$('box').classList.add('xmas-menu');
   };
   menu(Math.random() < 0.5 ? hello : EXTRA[id][0]);
+};
+
+// Archive Event menu.
+function playAgain() {
+  replay = true;
+  replayGifts = {};
+  invited = true; // no invitation pop-up, the player just chose to go
+  shared.resume();
+  shared.goLower();
+}
+function endReplay() {
+  replay = false;
+  shared.resume();
+}
+shared.eventArchive = () =>
+  panel(
+    'Archive Event',
+    (b) => {
+      if (!ended() && !replay) return b.append(shared.el('p', 'sub', 'No finished events yet.'));
+      b.append(
+        shared.el('strong', '', '🎄 Christmas 2026'),
+        shared.el('p', 'sub', replay ? 'You are replaying this event now.' : 'Ended on 25 December. Play it again any time.'),
+      );
+    },
+    [
+      ...(replay ? [['End replay', endReplay]] : ended() ? [['Play event again', playAgain]] : []),
+      ['Back', shared.pause],
+    ],
+  );
+// Going back to the title screen also ends a replay.
+const toTitle = shared.menu;
+shared.menu = () => {
+  replay = false;
+  toTitle();
 };
