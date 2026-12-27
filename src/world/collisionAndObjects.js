@@ -91,7 +91,9 @@ export function walkable(x, y) {
     (townPath(x, y) ||
       ((shared.S.area == 'witch'
         ? shared.wm(x, y)
-        : shared.S.area == 'house'
+        : shared.S.area == 'dorm'
+    ? shared.dm(x, y)
+    : shared.S.area == 'house'
     ? shared.hm(x, y)
     : shared.S.area == 'lower'
         ? shared.lm(x, y)

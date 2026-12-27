@@ -22,6 +22,12 @@ export function load() {
   } catch (e) {}
   return null;
 }
+// Save without opening the "Game saved" box, for use in the middle of a lesson.
+export function keep() {
+  try {
+    localStorage.setItem('academia', JSON.stringify(shared.S));
+  } catch (e) {}
+}
 export function save() {
   let ok = true;
   try {
@@ -39,7 +45,7 @@ export function begin(d) {
   reset();
   if (!walkable(shared.S.x, shared.S.y)) {
     [shared.S.x, shared.S.y] =
-      shared.S.area == 'witch' ? shared.WITCH_ENTRY : shared.S.area == 'forest' ? [821, 899] : shared.S.area == 'lower' ? shared.LOWER_ENTRY : shared.S.area == 'house' ? shared.HOUSE_ENTRY : START;
+      shared.S.area == 'witch' ? shared.WITCH_ENTRY : shared.S.area == 'forest' ? [821, 899] : shared.S.area == 'lower' ? shared.LOWER_ENTRY : shared.S.area == 'house' ? shared.HOUSE_ENTRY : shared.S.area == 'dorm' ? shared.DORM_ENTRY : START;
   }
   shared.resume();
 }

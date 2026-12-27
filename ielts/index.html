@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>IELTS practice hall</title>
+<meta name="claude:search" content="Advanced IELTS English practice with reading, listening, grammar, vocabulary and paraphrase questions, a timed mixed test and mistake review. Styled like an exam answer sheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--sheet:#fff;--ink:#14264a;--mute:#566583;--line:#c4cede;--mark:#ffe16b;--ok:#146c43;--no:#a82a3a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a30;--sheet:#182542;--ink:#e8edf8;--mute:#a7b4cf;--line:#34456b;--mark:#6b5a12;--ok:#6fd3a0;--no:#ff94a0;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a30;--sheet:#182542;--ink:#e8edf8;--mute:#a7b4cf;--line:#34456b;--mark:#6b5a12;--ok:#6fd3a0;--no:#ff94a0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',sans-serif}
+main{max-width:42rem;margin:auto;padding:1.5rem 1rem 3rem}
+h1,h2{font-family:Literata,serif;line-height:1.2;margin:.2rem 0 .8rem}
+button{font:inherit;color:inherit;background:var(--sheet);border:1.5px solid var(--line);border-radius:6px;padding:.6rem .9rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;justify-content:space-between;gap:1rem;width:100%;text-align:left;margin:.4rem 0}
+.row small,.mute{color:var(--mute)}
+.opt{display:flex;gap:.7rem;width:100%;text-align:left;margin:.45rem 0}
+.opt b{flex:none;width:1.6rem;height:1.6rem;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:.8rem}
+.opt.ok{border-color:var(--ok);border-width:3px}.opt.ok b{background:var(--ok);color:var(--sheet)}
+.opt.no{border-color:var(--no);border-width:3px}.opt.no b{background:var(--no);color:var(--sheet)}
+.pass{background:var(--sheet);border-left:4px solid var(--mark);padding:.8rem 1rem}
+.why{background:var(--mark);padding:.7rem .9rem;border-radius:4px}
+.levels{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}.levels [aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+</style></head><body><main id="app"></main>
+<script>
+// each line: question|correct|wrong|wrong...|#explanation
+const P={
+bees:"Urban beekeeping has grown rapidly, often promoted as a way to help pollinators. Yet ecologists caution that honeybees are a managed species in no danger of extinction. Where flowers are scarce, adding hives may intensify competition and leave wild bees with less food. Some cities have therefore begun to prioritise planting over hive installation, though evidence on whether this policy works remains limited.",
+sleep:"In a laboratory study, volunteers memorised word pairs in the evening. Those allowed a full night’s sleep recalled more the next morning than those kept awake. The researchers argue that sleep actively consolidates memory rather than merely shielding it from interference. They note, however, that all participants were healthy university students, so the findings may not extend to older adults.",
+s1:"Good morning. The walking tour was due to start at nine thirty, but because of the market it will now leave at quarter past ten. We’ll meet outside the post office, not the museum. The price is eighteen pounds, or fifteen for students. Please bring a waterproof jacket. Lunch is not included.",
+s2:"Today’s lecture concerns green roofs. People assume their main benefit is cooling buildings, and they do help. But in our city the council funds them chiefly to slow rainwater entering the drains. The biggest obstacle is not installation cost, as many expect, but the need to strengthen older structures. Sedum is the usual plant because it survives drought."
+};
+const TF=["True","False","Not Given"];
+const S={
+Reading:[
+["bees","Honeybees are currently at risk of dying out.",1,"The text says they are in no danger of extinction."],
+["bees","Extra hives can reduce the food available to wild bees.",0,"Matches “leave wild bees with less food”."],
+["bees","Urban honey is of higher quality than rural honey.",2,"Quality is never mentioned."],
+["bees","Some cities now put planting ahead of adding hives.",0,"“Prioritise planting over hive installation”."],
+["bees","Research has proved that this policy is effective.",1,"Evidence “remains limited”, so it is not proved."],
+["sleep","The volunteers learned the pairs in the morning.",1,"They memorised them in the evening."],
+["sleep","The group that slept remembered more.",0,"Stated directly."],
+["sleep","The researchers think sleep only protects memories from interference.",1,"They argue it actively consolidates them."],
+["sleep","The volunteers were paid for taking part.",2,"Payment is not mentioned."],
+["sleep","The results may not apply to elderly people.",0,"“May not extend to older adults”."]
+].map(([p,q,a,why])=>({p,q,o:TF,a,why,fix:1})),
+Listening:`s1|What time will the tour leave?|10:15|9:30|9:45|#9:30 was the old time.
+s1|Where is the meeting point?|The post office|The museum|The market|#“Not the museum”.
+s1|What does a student pay?|£15|£18|£50|#£18 is the full price.
+s1|What should visitors bring?|A waterproof jacket|A packed lunch only|A student map|#Lunch is not included, but only the jacket is requested.
+s2|Why does the council mainly fund green roofs?|To slow rainwater|To cool buildings|To support birds|#Cooling is the common assumption, a distractor.
+s2|What is the biggest obstacle?|Strengthening old structures|Installation cost|Lack of water|#“Not installation cost”.
+s2|Which plant is usually used?|Sedum|Grass|Moss|#Sedum survives drought.
+s2|Why is that plant chosen?|It survives drought|It is cheap|It grows tall|#Only drought is given as the reason.`,
+Grammar:`Hardly ___ the report when the figures changed.|had we finished|we had finished|did we finished|#Negative adverb first, so invert.
+Not only ___ costs, but it also saves time.|does it cut|it cuts|cuts it does|#Invert after “Not only”.
+If she ___ earlier, she would be here now.|had left|left|would leave|#Mixed conditional: past condition, present result.
+The number of visitors ___ risen sharply.|has|have|are|#“The number of” is singular.
+It is essential that every applicant ___ a form.|submit|submits|submitted|#Subjunctive after “essential that”.
+By 2035, the city ___ its new line.|will have completed|will complete have|has completed|#Future perfect with “by”.
+___ the rain, the event went ahead.|Despite|Although|However|#“Despite” takes a noun.
+She denied ___ the file.|having deleted|to delete|to have deleting|#“Deny” takes -ing.
+No sooner had he sat down ___ the phone rang.|than|when|then|#No sooner … than.
+The data, ___ were collected in May, are reliable.|which|that|what|#Non-defining clause needs “which”.
+Were the tax ___, demand would fall.|to rise|rise|rising|#Inverted second conditional.
+I’d rather you ___ smoke here.|didn’t|don’t|won’t|#Past form after “would rather you”.
+Little ___ that the plan would fail.|did they realise|they realised|they did realise|#Invert after “Little”.
+The bridge is believed ___ in 1780.|to have been built|to be built|that it was built|#Perfect passive infinitive for an earlier event.`,
+Vocabulary:`The new rule may ___ inequality.|exacerbate|exaggerate|exasperate|#Exacerbate: make worse.
+Her findings ___ the earlier theory.|corroborate|collaborate|elaborate|#Corroborate: support with evidence.
+Smartphones are now ___.|ubiquitous|ambiguous|unanimous|#Ubiquitous: found everywhere.
+The city must ___ the effects of flooding.|mitigate|migrate|militate|#Mitigate: reduce harm.
+Choose the collocation: ___ a conclusion.|draw|make up|do|#Draw a conclusion.
+Choose the collocation: ___ a threat.|pose|put|make up|#Pose a threat.
+There is a ___ difference between the two groups.|marked|marking|remarked|#Marked: clearly noticeable.
+Funding was cut, ___ delaying the project.|thereby|whereby|hereby|#Thereby: as a result of that.
+The benefits ___ the drawbacks.|outweigh|overweigh|outweight|#Outweigh.
+Evidence for the claim is ___: very little exists.|scant|ample|robust|#Scant: barely enough.
+A ___ approach considers cost before ideals.|pragmatic|dogmatic|erratic|#Pragmatic: practical.
+The policy had ___ effects nobody planned.|inadvertent|inherent|imminent|#Inadvertent: unintended.
+Prices are expected to ___ after the surge.|plateau|plunder|plummet upward|#Plateau: level off.
+The two studies are not directly ___.|comparable|comparing|comparative to|#Comparable.`,
+Paraphrase:`“Sales rose dramatically.” Closest meaning?|There was a sharp increase in sales|Sales grew slightly|Sales were dramatic but flat|#Rose dramatically = sharp increase.
+“Few people disagree.”|There is broad consensus|Nobody has an opinion|Many people object|#Few disagree = broad agreement.
+“The scheme is by no means cheap.”|The scheme is very costly|The scheme is free|The scheme is fairly cheap|#By no means = not at all.
+“Attendance has halved.”|Attendance has fallen by 50%|Attendance is 50 people|Attendance has doubled|#Halved = down by half.
+“Cars account for most emissions.”|Most emissions come from cars|Most cars emit nothing|Emissions are counted by car|#Account for = make up.
+“He is reluctant to move.”|He is unwilling to relocate|He is unable to walk|He is keen to leave|#Reluctant = unwilling.
+“The effect is negligible.”|The impact is too small to matter|The impact is harmful neglect|The impact is huge|#Negligible = tiny.
+“Unless funding arrives, we will stop.”|We will continue only if we are funded|We will stop if funded|Funding will stop us|#Unless = if not.`
+};
+Object.assign(P,{
+bike:"A town introduced a bike-sharing scheme in May. Riders pay a small yearly fee, and the first thirty minutes of each trip are free. Use was high in summer but fell by half in winter. The council plans to add more stations near schools next year.",
+ai:"Automated translation has improved so markedly that some predict the decline of language study. Such forecasts arguably confuse the transfer of information with participation in a culture. A traveller may order a meal through a phone, yet negotiating trust or catching irony remains another matter. Nevertheless, enrolments in several language courses have fallen, although it is unclear whether technology is the cause.",
+s3:"Hello, this is the sports centre. The pool will be closed on Monday for cleaning and will reopen on Wednesday. Swimming lessons move to Saturday at two o’clock. Members should bring their card; a photo is not needed.",
+s4:"My research began as a study of traffic noise and birdsong. I expected birds to sing louder. In fact, the clearer change was timing: many started before the morning rush. I would not call this adaptation yet, since we cannot tell whether it is inherited or simply learned."
+});
+const MORE={Intermediate:{
+Reading:`bike|Riders pay once a year.|T|A small yearly fee.
+bike|Every trip is completely free.|F|Only the first thirty minutes are free.
+bike|The scheme was used less in winter.|T|Use fell by half.
+bike|The bikes are often damaged.|N|Damage is not mentioned.
+bike|The council intends to add stations near schools.|T|Planned for next year.
+bike|The scheme started in summer.|F|It started in May.`,
+Listening:`s3|When will the pool reopen?|Wednesday|Monday|Saturday|#Monday is the closing day.
+s3|Why is the pool closing?|For cleaning|For repairs|For a competition|#Stated directly.
+s3|When are lessons now?|Saturday at 2|Monday at 2|Wednesday at 12|#Lessons move to Saturday.
+s3|What must members bring?|Their card|A photo|A towel|#A photo is not needed.`,
+Grammar:`She ___ here since 2020.|has worked|works|is working|#“Since” takes the present perfect.
+If it rains, we ___ inside.|will stay|stayed|would stay|#First conditional.
+This is the house ___ I grew up.|where|which|who|#“Where” refers to a place.
+He is interested ___ history.|in|on|at|#Interested in.
+There are ___ people than yesterday.|fewer|less|little|#“Fewer” for countable nouns.
+The road ___ repaired last week.|was|has|did|#Past passive.
+I look forward to ___ you.|seeing|see|have seen|#“To” is a preposition here.
+You ___ smoke here; it is forbidden.|must not|need not|do not have to|#Prohibition.`,
+Vocabulary:`Prices ___ by 10% last year.|rose|raised|arose|#“Rise” takes no object.
+The factory causes air ___.|pollution|pollute|pollutant free|#Noun needed.
+Exercise is ___ to health.|beneficial|benefit|benefiting|#Beneficial to.
+We must ___ a decision.|make|do|create up|#Make a decision.
+The two answers are very ___.|similar|same as|alike to|#Similar.
+The company will ___ more staff.|hire|rent|borrow|#Hire staff.
+Traffic is a ___ problem in big cities.|common|usually|commonly|#Adjective needed.
+The talk had a big ___ on me.|effect|affect|effective|#“Effect” is the noun.`,
+Paraphrase:`“The number of visitors went up.”|Visitor numbers increased|Visitors went upstairs|Visitor numbers fell|#Went up = increased.
+“Most students agree.”|The majority of students agree|All students agree|A few students agree|#Most = the majority.
+“The museum is free.”|There is no entry charge|The museum is empty|Entry is cheap|#Free = no charge.
+“He gave up smoking.”|He quit smoking|He started smoking|He smoked less|#Give up = quit.
+“The task was hardly easy.”|The task was difficult|The task was very easy|The task was hard but short|#Hardly easy = not easy.
+“Children are not allowed.”|Children are banned|Children need not come|Children are welcome|#Not allowed = banned.`},
+Expert:{
+Reading:`ai|The writer fully accepts that translation tools will make language study pointless.|F|The writer says such forecasts confuse two different things.
+ai|The writer distinguishes passing on information from taking part in a culture.|T|Stated in the second sentence.
+ai|Phones are unable to help travellers order food.|F|A traveller may order a meal through a phone.
+ai|Translation software detects irony better in some languages than others.|N|Languages are not compared.
+ai|Some language courses now attract fewer students.|T|Enrolments have fallen.
+ai|Technology has been shown to cause the fall in enrolments.|F|The text says the cause is unclear, so it has not been shown.`,
+Listening:`s4|What did the speaker expect?|Louder song|Earlier song|Less song|#The expectation differed from the clearer finding.
+s4|What was the clearer change?|When birds sang|How loudly they sang|Where they nested|#Timing changed.
+s4|Why does the speaker avoid the word “adaptation”?|The cause of the change is unknown|No change was found|The study was about traffic|#It may be inherited or learned.
+s4|The speaker’s tone about the conclusion is|cautious|certain|dismissive|#“I would not call this adaptation yet”.`,
+Grammar:`Under no circumstances ___ the door be left open.|should|it should|does|#Inversion after a negative phrase.
+___ it not for her help, I would fail.|Were|Was|Had|#“Were it not for”.
+So rapid ___ that few could adapt.|was the change|the change was|did the change|#Inversion after “So + adjective”.
+He talks as though he ___ the owner.|were|is being|be|#Unreal comparison.
+Not until 1990 ___ the law changed.|was|did|had been it|#Inverted passive.
+The report, the findings of ___ were disputed, was withdrawn.|which|that|what|#“Of which”.
+Try ___ she might, she could not open it.|as|so|even|#“Try as she might”.
+It is high time the city ___ action.|took|takes|will take|#Past form after “it’s high time”.`,
+Vocabulary:`His account was ___, shifting with each telling.|inconsistent|incessant|incidental|#Inconsistent.
+The minister gave an ___ reply that committed to nothing.|equivocal|equitable|equable|#Equivocal: deliberately unclear.
+Cheap imports can ___ local industry.|undermine|underlie|undertake|#Undermine: weaken.
+The evidence is ___ rather than conclusive.|suggestive|exhaustive|definitive|#Points to something without proving it.
+She is a ___ critic of the plan, attacking it openly.|vocal|vocational|vacant|#Vocal critic.
+The reform met with ___ resistance.|stiff|rigid up|hardly|#Stiff resistance.
+Costs have ___ out of control.|spiralled|spired|sprawled|#Spiral out of control.
+The theory has gained ___ in recent years.|currency|current|occurrence|#Gain currency: become accepted.`,
+Paraphrase:`“The findings are far from conclusive.”|The findings leave the question open|The findings settle the matter|The findings are very distant|#Far from = not at all.
+“Scarcely anyone objected.”|There was almost no opposition|Everyone objected|Objectors were frightened|#Scarcely anyone = almost nobody.
+“The policy is not without merit.”|The policy has some value|The policy is worthless|The policy is flawless|#Double negative.
+“Her success owes little to luck.”|Luck played only a small part|She owes money|She was very lucky|#Owes little to = hardly due to.
+“The benefits have been overstated.”|The gains are smaller than claimed|The gains were announced twice|The gains exceed claims|#Overstated = exaggerated.
+“Were demand to fall, prices would follow.”|Lower demand would lead to lower prices|Demand has fallen already|Prices control demand|#Hypothetical condition.`}};
+const SETS={Advanced:S,...MORE};
+for(const L in SETS){const G=SETS[L];for(const k in G)if(typeof G[k]=='string')G[k]=G[k].split('\n').map(l=>{const x=l.split('|');if(k=='Reading'&&x.length==4){const[p,q,a,why]=x;return{p,q,o:TF,a:'TFN'.indexOf(a),why,fix:1}}const why=x.pop().slice(1),p=k=='Listening'?x.shift():0,q=x.shift();return{p,q,o:x,a:0,why}})}
+const ALL=[];for(const L in SETS)for(const k in SETS[L])SETS[L][k].forEach((q,i)=>ALL.push(Object.assign(q,{id:(L=='Advanced'?'':L)+k+i,k,L})));
+let save={done:{},miss:[]};try{save=Object.assign(save,JSON.parse(localStorage.getItem('hall'))||{})}catch(e){}
+const keep=()=>{try{localStorage.setItem('hall',JSON.stringify(save))}catch(e){}};
+const app=document.getElementById('app'),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let run,timer;
+const el=(t,text,c)=>{const e=document.createElement(t);if(text)e.textContent=text;if(c)e.className=c;app.append(e);return e};
+const btn=(text,fn,c)=>{const b=el('button',text,c);b.onclick=fn;return b};
+const hush=()=>window.speechSynthesis&&speechSynthesis.cancel();
+function home(){
+ clearInterval(timer);hush();app.textContent='';
+ el('h1','IELTS practice hall');
+ el('p',ALL.length+' questions in three levels. Pick a level, then a section.','mute');
+ const L=SETS[save.level]?save.level:'Advanced',set=SETS[L],nav=el('div','','levels');
+ [['Intermediate','Band 5–6'],['Advanced','Band 6.5–7'],['Expert','Band 7.5+']].forEach(([n,band])=>{const b=document.createElement('button');b.textContent=n+', '+band.toLowerCase();b.setAttribute('aria-pressed',n==L);b.onclick=()=>{save.level=n;keep();home()};nav.append(b)});
+ const row=(name,note,list)=>{const b=btn('',()=>list.length&&start(list,name),'row');b.innerHTML='<span></span><small></small>';b.firstChild.textContent=name;b.lastChild.textContent=note};
+ for(const k in set){const d=set[k].filter(q=>q.id in save.done),r=d.filter(q=>save.done[q.id]).length;row(k,d.length?r+' of '+d.length+' correct':set[k].length+' questions',set[k])}
+ row('Timed mixed test','20 questions, 20 minutes',ALL.filter(q=>q.L==L));
+ row('Redo my mistakes',save.miss.length+' waiting',ALL.filter(q=>save.miss.includes(q.id)));
+ el('h2','Writing and speaking');
+ el('p','Write or say your answer, then ask a tutor to assess it.');
+ el('p','Writing Task 2 (40 minutes, 250 words or more): Some argue that cities should ban private cars from their centres. To what extent do you agree or disagree?','pass');
+ el('p','Speaking Part 2 (1 minute to prepare, 2 to talk): Describe a skill that was hard to learn. Say what it was, why it was hard, how you learned it, and how you feel about it now.','pass');
+ btn('Clear my progress',e=>{if(e.target.textContent=='Tap again to clear'){save={done:{},miss:[],level:save.level};keep();home()}else e.target.textContent='Tap again to clear'});
+}
+function start(list,name){
+ const test=name=='Timed mixed test';
+ let qs=name in S?list.slice():mix(list);if(test)qs=qs.slice(0,20);
+ run={qs,i:0,score:0,name,end:test?Date.now()+12e5:0};
+ clearInterval(timer);if(test)timer=setInterval(tick,1000);show();
+}
+function tick(){const s=Math.max(0,Math.round((run.end-Date.now())/1000)),c=document.getElementById('clock');if(c)c.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s)finish()}
+function show(){
+ hush();app.textContent='';const q=run.qs[run.i];
+ const bar=el('div','','bar');bar.innerHTML='<button>Back to sections</button><span></span>';
+ bar.firstChild.onclick=home;bar.lastChild.textContent=(run.i+1)+' of '+run.qs.length;
+ if(run.end){const c=el('p','','mute');c.id='clock';tick()}
+ if(q.k=='Listening'){
+  if(window.speechSynthesis){btn('Play recording',()=>{hush();const u=new SpeechSynthesisUtterance(P[q.p]);u.lang='en-GB';u.rate=.95;speechSynthesis.speak(u)});
+   const d=el('details');d.innerHTML='<summary>No sound? Show the script</summary><p></p>';d.lastChild.textContent=P[q.p]}
+  else el('p',P[q.p],'pass');
+ }else if(q.p)el('p',P[q.p],'pass');
+ el('h2',q.q);
+ const order=q.fix?q.o.map((_,i)=>i):mix(q.o.map((_,i)=>i));
+ const bs=order.map((n,j)=>{const b=btn('',()=>{
+   const good=n==q.a;bs.forEach((x,m)=>{x.disabled=true;if(order[m]==q.a)x.classList.add('ok')});if(!good)b.classList.add('no');
+   save.done[q.id]=good?1:0;save.miss=save.miss.filter(i=>i!=q.id);if(good)run.score++;else save.miss.push(q.id);keep();
+   el('p',(good?'Correct. ':'Not quite. ')+q.why,'why');
+   btn(run.i+1<run.qs.length?'Next question':'See my score',()=>{++run.i<run.qs.length?show():finish()}).focus();
+  },'opt');const c=document.createElement('b');c.textContent='ABCD'[j];b.append(c,q.o[n]);return b});
+ window.scrollTo(0,0);
+}
+function finish(){
+ clearInterval(timer);hush();app.textContent='';
+ el('h1',run.score+' of '+run.qs.length+' correct');
+ el('p',run.name+'. This is a practice score, not an IELTS band.','mute');
+ btn('Back to sections',home);
+}
+home();
+</script></body></html>

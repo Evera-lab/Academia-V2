@@ -13,6 +13,7 @@ import { witchReady } from '../world/witchHunt.js';
 import { lowerReady } from '../world/lowerTown.js';
 import '../world/roaming.js';
 import { houseReady } from '../world/house.js';
+import { dormReady } from '../world/dorm.js';
 
 // Smoothly scales the house art down to its in-game size.
 function shrink(img) {
@@ -49,6 +50,8 @@ function paint(raw) {
   pics.sparkle = raw.sparkle;
   if (raw.house) pics.house = shrink(raw.house);
   for (const p of shared.houseProps) pics[p.key] = shrink(raw[p.key]);
+  if (raw.dorm) pics.dorm = shrink(raw.dorm);
+  for (const p of shared.dormProps) pics[p.key] = shrink(raw[p.key]);
   if (raw.lower) pics.lower = seasonArt(raw.lower, 0.9);
   for (const p of shared.lowerProps) pics[p.key] = seasonArt(raw[p.key], 0.9);
 }
@@ -62,7 +65,7 @@ function progress(total) {
   box.querySelector('b').textContent = p + '%';
 }
 
-Promise.all([witchReady, lowerReady, houseReady]).then(() => Promise.all(
+Promise.all([witchReady, lowerReady, houseReady, dormReady]).then(() => Promise.all(
   Object.entries(IMG).map(
     ([k, src]) =>
       new Promise((ok) => {

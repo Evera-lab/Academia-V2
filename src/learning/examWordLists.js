@@ -4,7 +4,7 @@ import { shuffle } from '../characters/affectionAndTalk.js';
 import { subjProg } from './learningStudio.js';
 import { GEN, BANK, parseQ, pick } from './difficultyLevels.js';
 import { SUBJ } from '../data/courseContent.js';
-import { save } from '../core/saveAndStart.js';
+import { keep } from '../core/saveAndStart.js';
 
 // ===== 20-question rounds + word lists =====
 export function pairs(lv, sec, list, ask) {
@@ -72,7 +72,7 @@ shared.learnPlay = function (s, k) {
     }
   }
   T.recent = [...T.recent, ...seen].slice(-120);
-  save();
+  keep();
   const q = shuffle(items).map((x, i) => ({ ...x, id: i }));
   shared.LQ = { s, li: k, tier: k, q, i: 0, first: 0, total: q.length, miss: new Set() };
   shared.learnAsk();
