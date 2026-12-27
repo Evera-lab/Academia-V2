@@ -12,7 +12,7 @@ try {
 } catch (e) {}
 
 const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
-const icon = (name) => el('img', { src: 'assets/images/icons/' + name + '.webp', alt: '' });
+const icon = (name) => el('img', { src: 'assets/ui/icons/' + name + '.webp', alt: '' });
 const WEATHER = { auto: 'partly', clear: 'sun', rain: 'rain', snow: 'snow', fog: 'fog' };
 const open = el('button', { id: 'skyb', title: 'Time and weather' });
 open.setAttribute('aria-label', open.title);

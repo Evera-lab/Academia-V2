@@ -46,7 +46,7 @@ const TALK = {
 };
 
 // The tree and presents are painted into the Christmas map. These are its extra outlines.
-const DIR = 'assets/images/xmas/';
+const DIR = 'assets/events/christmas/';
 const CUT = [[[1094, 152], [1122, 194], [1137, 242], [1172, 312], [1198, 384], [1210, 441], [1198, 493], [1142, 502], [1038, 502], [990, 485], [981, 441], [1004, 377], [1028, 312], [1063, 239], [1070, 194]], [[1340, 782], [1385, 774], [1430, 744], [1499, 749], [1502, 848], [1416, 900], [1336, 879]], [[1530, 729], [1556, 729], [1575, 775], [1575, 834], [1516, 834], [1516, 775]]];
 const BLOCK = [[[990, 441], [1038, 402], [1156, 402], [1208, 441], [1253, 453], [1253, 511], [1194, 550], [1004, 550], [945, 511], [945, 453]], [[912, 654], [952, 644], [1047, 762], [1047, 810], [912, 727]], [[1319, 654], [1277, 644], [1177, 762], [1177, 810], [1319, 727]], [[1336, 834], [1437, 793], [1502, 800], [1502, 852], [1416, 900], [1336, 879]], [[1518, 800], [1573, 800], [1573, 836], [1518, 836]]];
 const inside = (x, y, p) =>
@@ -170,7 +170,7 @@ const LABEL = { cocoa: 'Hot cocoa', gingerbread: 'Gingerbread', letter: 'Sealed 
 const OFFER = ['cocoa', 'gingerbread', 'letter', 'snowglobe', 'lantern', 'bell', 'scroll', 'cupcake'];
 const picture = (n, size) => {
   const i = new Image();
-  i.src = DIR + n + '.webp';
+  i.src = DIR + 'items/' + n + '.webp';
   i.alt = LABEL[n];
   i.style.cssText = `width:${size}px;height:${size}px;object-fit:contain;position:static;display:block;margin:auto`;
   return i;

@@ -29,7 +29,7 @@
 @media (prefers-reduced-motion: reduce) { #vn, #vn * { animation: none !important; } }
 
 /* Latar, gambar layar penuh, salju, tombol */
-#vn { padding: 6vh 18px; animation: none; background: url(../assets/images/xmas/memories/bg.webp) center/100% 100% #241449; }
+#vn { padding: 6vh 18px; animation: none; background: url(../assets/events/christmas/memories/bg.webp) center/100% 100% #241449; }
 #vn::before { display: none; }
 @media (orientation: portrait) { #vn { background-size: cover; } }
 #vn canvas.vn-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; image-rendering: auto; }

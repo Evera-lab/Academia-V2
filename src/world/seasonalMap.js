@@ -2,7 +2,7 @@ import { shared } from '../core/shared.js';
 import { IMG } from '../data/imageManifest.js';
 
 // The academy hall artwork is kept separate from the gameplay map data.
-IMG.map = 'assets/images/css-title-bg.webp';
+IMG.map = 'assets/maps/academy/css-title-bg.webp';
 
 // Season and weather. 'auto' follows the device date (Dec–Feb is winter).
 const pick = (k, list) => {

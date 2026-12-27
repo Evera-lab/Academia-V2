@@ -7,7 +7,7 @@ shared.goTown = goTown;
 shared.goHall = goHall;
 
 // Outdoor town: second map, its walkable areas, and the fade transition.
-IMG.town = 'assets/images/town.jpg';
+IMG.town = 'assets/maps/town/town.jpg';
 export const AREAS = {
   hall: { walk: WALK.slice(), solid: SOLID.slice() },
   town: {

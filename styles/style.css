@@ -588,7 +588,7 @@ button {
   inset: 0;
   background:
     linear-gradient(#15142866, #151428ee),
-    url(../assets/images/css-title-bg.webp) center/cover;
+    url(../assets/maps/academy/css-title-bg.webp) center/cover;
   animation: drift 30s ease-in-out infinite alternate;
 }
 #title img {
@@ -1960,7 +1960,7 @@ button {
   height: 24px;
   margin-right: 8px;
   vertical-align: -6px;
-  background: url(../assets/images/icons/sparkle.webp) center / contain no-repeat;
+  background: url(../assets/ui/icons/sparkle.webp) center / contain no-repeat;
 }
 /* Loading screen shown until the game's images are ready */
 #loader {

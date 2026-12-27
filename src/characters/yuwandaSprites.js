@@ -1,7 +1,9 @@
 import { IMG } from '../data/imageManifest.js';
 
 // Yuwanda sprite set: idle, violin, 4-frame walk (front, back, side), portrait and expressions.
-const img = (k) => 'assets/images/yuwanda_' + k + '.webp';
+const folder = (k) =>
+  k == 'portrait' ? 'portrait' : k.startsWith('x_') ? 'expressions' : k.startsWith('walk_') ? 'sprites' : 'animations';
+const img = (k) => 'assets/characters/yuwanda/' + folder(k) + '/yuwanda_' + k + '.webp';
 // The loader requires a "down0" image for every character.
 IMG.yuwanda_down0 = img('idle_0');
 IMG.yuwanda_portrait = img('portrait');

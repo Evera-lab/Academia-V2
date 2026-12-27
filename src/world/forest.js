@@ -7,7 +7,7 @@ shared.goForest = goForest;
 shared.leaveForest = leaveForest;
 
 // The Ancient Forest: reached through the north arch of the tunnel.
-IMG.forest = 'assets/images/forest.webp';
+IMG.forest = 'assets/maps/forest/forest.webp';
 AREAS.forest = { walk: [[0, 0, 1672, 941]], solid: [] };
 const FM = Uint8Array.from(
   atob(

@@ -1,5 +1,5 @@
 // Cerita event. Format baris: "Speaker: teks". N = narasi, W = wish, @fanart1/2 = cutscene, # = judul scene.
-export const ART = 'assets/images/xmas/memories/';
+export const ART = 'assets/events/christmas/memories/';
 const SCRIPT = `
 # A Little Christmas Gathering
 N: The snow falls gently over The Academia.
@@ -80,7 +80,11 @@ N: One little Christmas gathering.
 N: And a memory that none of you would want to forget.
 N: MERRY CHRISTMAS, FROM THE ACADEMIA.
 @fanart2`;
-const FACE = { 'New Student': 'portrait.webp', Sora: 'sora_portrait.png', Vermonte: 'vermonte_portrait.png' };
+const face = (speaker) => {
+  const slug = speaker.toLowerCase().replaceAll(' ', '-');
+  const file = speaker == 'New Student' ? 'portrait.webp' : slug + '_portrait.' + (['sora', 'vermonte'].includes(slug) ? 'png' : 'webp');
+  return 'assets/characters/' + slug + '/portrait/' + file;
+};
 let scene = 0, title = '';
 export const STORY = SCRIPT.trim().split('\n').flatMap((line, id) => {
   if (line[0] == '#') { scene++; title = line.slice(2); return []; }
@@ -88,5 +92,5 @@ export const STORY = SCRIPT.trim().split('\n').flatMap((line, id) => {
   const wish = line.startsWith('W '), [who, ...rest] = line.slice(wish ? 2 : 0).split(': ');
   const speaker = who == 'N' ? '' : who;
   return [{ scene, id, title, speaker, text: rest.join(': '), type: wish ? 'wish' : speaker ? 'dialogue' : 'narration',
-    portrait: speaker && 'assets/images/' + (FACE[speaker] || speaker.toLowerCase() + '_portrait.webp') }];
+    portrait: speaker && face(speaker) }];
 });

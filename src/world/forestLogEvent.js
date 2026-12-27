@@ -7,7 +7,7 @@ shared.logEvent = logEvent;
 shared.nextMap = nextMap;
 
 // Forest event: clear the fallen log to open a trail east.
-IMG.logPatch = 'assets/images/logPatch.webp';
+IMG.logPatch = 'assets/maps/forest/logPatch.webp';
 {
   const hit = {
       n: 'fallen log',

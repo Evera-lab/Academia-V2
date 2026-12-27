@@ -4,18 +4,18 @@ import { pics } from '../core/state.js';
 import { tinted } from '../render/sprites.js';
 
 // Vermonte: front walk, back walk and idle standing frames.
-IMG.vermonte_i0 = 'assets/images/vermonte_i0.png';
-IMG.vermonte_i1 = 'assets/images/vermonte_i1.png';
-IMG.vermonte_i2 = 'assets/images/vermonte_i2.png';
-IMG.vermonte_i3 = 'assets/images/vermonte_i3.png';
-IMG.vermonte_f0 = 'assets/images/vermonte_f0.png';
-IMG.vermonte_f1 = 'assets/images/vermonte_f1.png';
-IMG.vermonte_f2 = 'assets/images/vermonte_f2.png';
-IMG.vermonte_f3 = 'assets/images/vermonte_f3.png';
-IMG.vermonte_b0 = 'assets/images/vermonte_b0.png';
-IMG.vermonte_b1 = 'assets/images/vermonte_b1.png';
-IMG.vermonte_b2 = 'assets/images/vermonte_b2.png';
-IMG.vermonte_b3 = 'assets/images/vermonte_b3.png';
+IMG.vermonte_i0 = 'assets/characters/vermonte/animations/vermonte_i0.png';
+IMG.vermonte_i1 = 'assets/characters/vermonte/animations/vermonte_i1.png';
+IMG.vermonte_i2 = 'assets/characters/vermonte/animations/vermonte_i2.png';
+IMG.vermonte_i3 = 'assets/characters/vermonte/animations/vermonte_i3.png';
+IMG.vermonte_f0 = 'assets/characters/vermonte/sprites/vermonte_f0.png';
+IMG.vermonte_f1 = 'assets/characters/vermonte/sprites/vermonte_f1.png';
+IMG.vermonte_f2 = 'assets/characters/vermonte/sprites/vermonte_f2.png';
+IMG.vermonte_f3 = 'assets/characters/vermonte/sprites/vermonte_f3.png';
+IMG.vermonte_b0 = 'assets/characters/vermonte/sprites/vermonte_b0.png';
+IMG.vermonte_b1 = 'assets/characters/vermonte/sprites/vermonte_b1.png';
+IMG.vermonte_b2 = 'assets/characters/vermonte/sprites/vermonte_b2.png';
+IMG.vermonte_b3 = 'assets/characters/vermonte/sprites/vermonte_b3.png';
 const VH = 215;
 export function vermonteFrames(raw) {
   const P = pics.vermonte,

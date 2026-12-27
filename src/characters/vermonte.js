@@ -10,22 +10,22 @@ import { tinted } from '../render/sprites.js';
 shared.vermonteStep = vermonteStep;
 
 // Vermonte: criminologist who patrols the outdoor town.
-IMG.vermonte_down0 = 'assets/images/vermonte_down0.png';
-IMG.vermonte_up0 = 'assets/images/vermonte_up0.png';
-IMG.vermonte_side0 = 'assets/images/vermonte_side0.png';
-IMG.vermonte_side1 = 'assets/images/vermonte_side1.png';
-IMG.vermonte_side2 = 'assets/images/vermonte_side2.png';
-IMG.vermonte_side3 = 'assets/images/vermonte_side3.png';
-IMG.vermonte_side4 = 'assets/images/vermonte_side4.png';
-IMG.vermonte_side5 = 'assets/images/vermonte_side5.png';
-IMG.vermonte_side6 = 'assets/images/vermonte_side6.png';
-IMG.vermonte_side7 = 'assets/images/vermonte_side7.png';
-IMG.vermonte_read = 'assets/images/vermonte_read.png';
-IMG.vermonte_portrait = 'assets/images/vermonte_portrait.png';
-IMG.vermonte_x_calm = 'assets/images/vermonte_x_calm.png';
-IMG.vermonte_x_angry = 'assets/images/vermonte_x_angry.png';
-IMG.vermonte_x_shy = 'assets/images/vermonte_x_shy.png';
-IMG.vermonte_x_grumpy = 'assets/images/vermonte_x_grumpy.png';
+IMG.vermonte_down0 = 'assets/characters/vermonte/sprites/vermonte_down0.png';
+IMG.vermonte_up0 = 'assets/characters/vermonte/sprites/vermonte_up0.png';
+IMG.vermonte_side0 = 'assets/characters/vermonte/sprites/vermonte_side0.png';
+IMG.vermonte_side1 = 'assets/characters/vermonte/sprites/vermonte_side1.png';
+IMG.vermonte_side2 = 'assets/characters/vermonte/sprites/vermonte_side2.png';
+IMG.vermonte_side3 = 'assets/characters/vermonte/sprites/vermonte_side3.png';
+IMG.vermonte_side4 = 'assets/characters/vermonte/sprites/vermonte_side4.png';
+IMG.vermonte_side5 = 'assets/characters/vermonte/sprites/vermonte_side5.png';
+IMG.vermonte_side6 = 'assets/characters/vermonte/sprites/vermonte_side6.png';
+IMG.vermonte_side7 = 'assets/characters/vermonte/sprites/vermonte_side7.png';
+IMG.vermonte_read = 'assets/characters/vermonte/animations/vermonte_read.png';
+IMG.vermonte_portrait = 'assets/characters/vermonte/portrait/vermonte_portrait.png';
+IMG.vermonte_x_calm = 'assets/characters/vermonte/expressions/vermonte_x_calm.png';
+IMG.vermonte_x_angry = 'assets/characters/vermonte/expressions/vermonte_x_angry.png';
+IMG.vermonte_x_shy = 'assets/characters/vermonte/expressions/vermonte_x_shy.png';
+IMG.vermonte_x_grumpy = 'assets/characters/vermonte/expressions/vermonte_x_grumpy.png';
 NPC.vermonte = {
   name: 'Vermonte',
   role: 'Criminology',

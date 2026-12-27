@@ -7,7 +7,7 @@ shared.goTunnel = goTunnel;
 shared.leaveTunnel = leaveTunnel;
 
 // The forest tunnel: an interior reached from the arched passage at the top of the outdoor town.
-IMG.tunnel = 'assets/images/tunnel.jpg';
+IMG.tunnel = 'assets/maps/tunnel/tunnel.jpg';
 AREAS.tunnel = {
   walk: [
     [291, 60, 219, 232],

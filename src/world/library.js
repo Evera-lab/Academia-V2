@@ -7,7 +7,7 @@ shared.goLibrary = goLibrary;
 shared.leaveLibrary = leaveLibrary;
 
 // The Library: an interior reached from the north-west house in town.
-IMG.library = 'assets/images/library.jpg';
+IMG.library = 'assets/maps/library/library.jpg';
 AREAS.library = {
   walk: [
     [773, 614, 128, 268],

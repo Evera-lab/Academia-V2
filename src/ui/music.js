@@ -2,7 +2,7 @@ import { shared } from '../core/shared.js';
 import { eventOn } from '../world/christmas.js';
 
 // Musik khusus event Natal: hanya di Lower Town saat event, dan selama cerita Christmas Memories.
-const DEFAULT = 'assets/audio/settings.mp3';
+const DEFAULT = 'assets/audio/music/settings.mp3';
 const song = new Audio(DEFAULT);
 song.loop = true;
 song.preload = 'none';

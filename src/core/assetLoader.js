@@ -26,7 +26,7 @@ function shrink(img) {
   return c;
 }
 
-IMG.sparkle = 'assets/images/icons/sparkle.webp';
+IMG.sparkle = 'assets/ui/icons/sparkle.webp';
 
 function paint(raw) {
   pics.map = buildMap(raw.map);
