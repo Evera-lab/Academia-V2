@@ -14,12 +14,13 @@ import { lowerReady } from '../world/lowerTown.js';
 import '../world/roaming.js';
 import { houseReady } from '../world/house.js';
 import { dormReady } from '../world/dorm.js';
+import { cottageReady } from '../world/cottage.js';
 
 // Smoothly scales the house art down to its in-game size.
-function shrink(img) {
+function shrink(img, scale = shared.HOUSE_SCALE) {
   const c = document.createElement('canvas');
-  c.width = Math.round(img.width * shared.HOUSE_SCALE);
-  c.height = Math.round(img.height * shared.HOUSE_SCALE);
+  c.width = Math.round(img.width * scale);
+  c.height = Math.round(img.height * scale);
   const x = c.getContext('2d');
   x.imageSmoothingQuality = 'high';
   x.drawImage(img, 0, 0, c.width, c.height);
@@ -50,8 +51,10 @@ function paint(raw) {
   pics.sparkle = raw.sparkle;
   if (raw.house) pics.house = shrink(raw.house);
   for (const p of shared.houseProps) pics[p.key] = shrink(raw[p.key]);
-  if (raw.dorm) pics.dorm = shrink(raw.dorm);
-  for (const p of shared.dormProps) pics[p.key] = shrink(raw[p.key]);
+  if (raw.dorm) pics.dorm = shrink(raw.dorm, shared.DORM_SCALE);
+  for (const p of shared.dormProps) pics[p.key] = shrink(raw[p.key], shared.DORM_SCALE);
+  if (raw.cottage) pics.cottage = shrink(raw.cottage);
+  for (const p of shared.cottageProps) pics[p.key] = shrink(raw[p.key]);
   if (raw.lower) pics.lower = seasonArt(raw.lower, 0.9);
   for (const p of shared.lowerProps) pics[p.key] = seasonArt(raw[p.key], 0.9);
 }
@@ -65,7 +68,7 @@ function progress(total) {
   box.querySelector('b').textContent = p + '%';
 }
 
-Promise.all([witchReady, lowerReady, houseReady, dormReady]).then(() => Promise.all(
+Promise.all([witchReady, lowerReady, houseReady, dormReady, cottageReady]).then(() => Promise.all(
   Object.entries(IMG).map(
     ([k, src]) =>
       new Promise((ok) => {
