@@ -1,3 +1,4 @@
+import { vermonteFace } from '../characters/vermonteFaces.js';
 import { shared } from '../core/shared.js';
 
 shared.show = show;
@@ -12,6 +13,7 @@ function show(title, text, btns, face) {
   const b = shared.$('box');
   b.innerHTML = '';
   b.className = '';
+  if (face?.who == 'vermonte') face = vermonteFace(title, text);
   if (face) {
     const i = new Image();
     i.src = face.toDataURL();

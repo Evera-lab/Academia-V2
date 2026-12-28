@@ -17,15 +17,17 @@ IMG.vermonte_side1 = 'assets/characters/vermonte/sprites/vermonte_side1.png';
 IMG.vermonte_side2 = 'assets/characters/vermonte/sprites/vermonte_side2.png';
 IMG.vermonte_side3 = 'assets/characters/vermonte/sprites/vermonte_side3.png';
 IMG.vermonte_side4 = 'assets/characters/vermonte/sprites/vermonte_side4.png';
-IMG.vermonte_side5 = 'assets/characters/vermonte/sprites/vermonte_side5.png';
-IMG.vermonte_side6 = 'assets/characters/vermonte/sprites/vermonte_side6.png';
-IMG.vermonte_side7 = 'assets/characters/vermonte/sprites/vermonte_side7.png';
 IMG.vermonte_read = 'assets/characters/vermonte/animations/vermonte_read.png';
 IMG.vermonte_portrait = 'assets/characters/vermonte/portrait/vermonte_portrait.png';
 IMG.vermonte_x_calm = 'assets/characters/vermonte/expressions/vermonte_x_calm.png';
+IMG.vermonte_x_aloof = 'assets/characters/vermonte/expressions/vermonte_x_aloof.png';
+IMG.vermonte_x_smile = 'assets/characters/vermonte/expressions/vermonte_x_smile.png';
 IMG.vermonte_x_angry = 'assets/characters/vermonte/expressions/vermonte_x_angry.png';
-IMG.vermonte_x_shy = 'assets/characters/vermonte/expressions/vermonte_x_shy.png';
+IMG.vermonte_x_laugh = 'assets/characters/vermonte/expressions/vermonte_x_laugh.png';
 IMG.vermonte_x_grumpy = 'assets/characters/vermonte/expressions/vermonte_x_grumpy.png';
+IMG.vermonte_x_tired = 'assets/characters/vermonte/expressions/vermonte_x_tired.png';
+IMG.vermonte_x_serious = 'assets/characters/vermonte/expressions/vermonte_x_serious.png';
+IMG.vermonte_x_think = 'assets/characters/vermonte/expressions/vermonte_x_think.png';
 NPC.vermonte = {
   name: 'Vermonte',
   role: 'Criminology',
@@ -182,7 +184,7 @@ export function buildVermonte(raw) {
       c.sc = (k == 'read' ? 84 : k == 'up0' ? 97 : 99) / c.height;
       return c;
     };
-  P.sides = 8;
+  P.sides = 5;
   for (const k of [
     'down0',
     'up0',
@@ -192,19 +194,19 @@ export function buildVermonte(raw) {
     'side2',
     'side3',
     'side4',
-    'side5',
-    'side6',
-    'side7',
   ])
     P[k] = T(k);
   P.down1 = P.down2 = P.down0;
   P.portrait = tinted(raw.vermonte_portrait);
   P.portrait.cls = 'calm';
+  P.portrait.who = 'vermonte';
   P.exp = {};
-  for (const k of ['calm', 'angry', 'shy', 'grumpy']) {
+  const style = { angry: 'angry', grumpy: 'grumpy', smile: 'shy' };
+  for (const k of ['calm', 'aloof', 'smile', 'angry', 'laugh', 'grumpy', 'tired', 'serious', 'think']) {
     const c = tinted(raw['vermonte_x_' + k]);
     c.ex = false;
-    c.cls = k;
+    c.cls = style[k] || 'calm';
+    c.who = 'vermonte';
     P.exp[k] = c;
   }
 }

@@ -54,3 +54,24 @@ addTopic('vermonte', 'new_footprints', 'Muddy footprints', 0,
     ['Ask who passed by.', 3, 'Useful, though memory needs checking.'],
     ['Guess who did it.', -4, 'A guess is not a finding.'],
   ]);
+
+addTopic('vermonte', "new_alibi", "The cat alibi", -100,
+  "A student swears a cat ate the only copy of his essay. The cat is not available for comment. Your view?", [
+    ["Ask to see the cat’s statement.", 5, "Ha! A cat that refuses to testify. Highly suspicious."],
+    ["Check for a draft somewhere else.", 4, "You kept a straight face and still found the flaw. Well done."],
+    ["Just believe him.", -3, "And if the cat eats your judgement as well?"],
+  ]);
+
+addTopic('vermonte', "new_tamper", "Altered notes", -100,
+  "Someone rewrote a page of my case notes. In my own handwriting, badly. What now?", [
+    ["Compare the ink and keep the page.", 5, "Exactly. The forgery is now evidence. …Thank you."],
+    ["Tear it out and forget it.", -5, "Destroy it? That page was the only trace we had!"],
+    ["Ask who had access.", 3, "A sound question. The list is shorter than they think."],
+  ]);
+
+addTopic('vermonte', "new_latenight", "Lamp still on", -100,
+  "I have read this same line four times. Do not tell me to stop.", [
+    ["Then let me read it to you.", 5, "…Very well. Slowly. I might miss something."],
+    ["Rest. The case will keep.", 2, "Evidence keeps. My patience with loose ends does not. …Ten minutes."],
+    ["You are just being stubborn.", -3, "Persistent. There is a difference."],
+  ]);

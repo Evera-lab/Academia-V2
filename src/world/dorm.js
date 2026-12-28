@@ -8,10 +8,9 @@ shared.leaveDorm = leaveDorm;
 
 // Dorm interior, read from its Tiled file. The entrance is the arched door in Lower Town.
 const DIR = 'assets/maps/dorm/';
-// Enlarged 1.4x from the usual 1672px width, so beds and wardrobes match the cottage and the characters.
-const SCALE = (1672 / 2560) * 1.4;
-shared.DORM_SCALE = SCALE;
-const ENTRY = [722, 1120];
+// Drawn at the same 1672px width as the other maps, so furniture matches the characters.
+const SCALE = 1672 / 2560;
+const ENTRY = [516, 800];
 const CS = 4;
 AREAS.dorm = { walk: [], solid: [] };
 shared.DORM_ENTRY = ENTRY;
@@ -69,7 +68,7 @@ export const dormReady = load().catch((e) => console.error('Dorm map failed to l
 
 THINGS.push(
   { n: 'the Dorm', x: 1581, y: 348, r: 55, area: 'lower', action: 'goDorm', verb: 'Enter ' },
-  { n: 'the Dorm', x: 722, y: 1179, r: 48, area: 'dorm', action: 'leaveDorm', verb: 'Leave ' },
+  { n: 'the Dorm', x: 516, y: 842, r: 34, area: 'dorm', action: 'leaveDorm', verb: 'Leave ' },
 );
 function goDorm() {
   travel('dorm', ...ENTRY);

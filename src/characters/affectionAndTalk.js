@@ -205,7 +205,7 @@ function answerChoice(id, c, ch) {
   const n = NPC[id],
     m = mood(id, ch.d);
   if (id == 'sora') shared.sx(ch.d < 0 ? 'angry' : ch.d >= 5 ? 'shy' : 'calm');
-  if (id == 'vermonte') shared.vface(ch.d < 0 ? 'angry' : ch.d >= 6 ? 'shy' : 'calm');
+  if (id == 'vermonte') shared.vface(ch.d < 0 ? 'angry' : ch.d >= 6 ? 'smile' : 'calm');
   if (id == 'yuwanda') shared.yface(ch.face || yuwandaReplyFace(id, ch.d));
   shared.show(
     n.name,
