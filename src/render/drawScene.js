@@ -63,6 +63,8 @@ export function draw() {
     g.drawImage(pics.lower, 0, 0);
   } else if (shared.S.area == 'dorm') {
     g.drawImage(pics.dorm, 0, 0);
+  } else if (shared.S.area == 'cottage') {
+    g.drawImage(pics.cottage, 0, 0);
   } else if (shared.S.area == 'house') {
     g.drawImage(pics.house, 0, 0);
   } else if (shared.S.area == 'forest') {
@@ -123,7 +125,7 @@ export function draw() {
         g.restore();
       },
     ]);
-  const cutouts = { witch: shared.witchProps, lower: shared.lowerProps, house: shared.houseProps, dorm: shared.dormProps }[shared.S.area];
+  const cutouts = { witch: shared.witchProps, lower: shared.lowerProps, house: shared.houseProps, dorm: shared.dormProps, cottage: shared.cottageProps }[shared.S.area];
   if (cutouts)
     for (const p of cutouts) {
       const im = pics[p.key];

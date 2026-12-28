@@ -93,6 +93,8 @@ export function walkable(x, y) {
         ? shared.wm(x, y)
         : shared.S.area == 'dorm'
     ? shared.dm(x, y)
+    : shared.S.area == 'cottage'
+    ? shared.cm(x, y)
     : shared.S.area == 'house'
     ? shared.hm(x, y)
     : shared.S.area == 'lower'
