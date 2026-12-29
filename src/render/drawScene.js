@@ -61,6 +61,8 @@ export function draw() {
     g.drawImage(pics.tunnel, -176, 0, 1152, 768);
   } else if (shared.S.area == 'lower') {
     g.drawImage(pics.lower, 0, 0);
+  } else if (shared.rooms[shared.S.area]) {
+    g.drawImage(pics[shared.S.area], 0, 0);
   } else if (shared.S.area == 'dorm') {
     g.drawImage(pics.dorm, 0, 0);
   } else if (shared.S.area == 'cottage') {
@@ -125,12 +127,12 @@ export function draw() {
         g.restore();
       },
     ]);
-  const cutouts = { witch: shared.witchProps, lower: shared.lowerProps, house: shared.houseProps, dorm: shared.dormProps, cottage: shared.cottageProps }[shared.S.area];
+  const cutouts = { witch: shared.witchProps, lower: shared.lowerProps, house: shared.houseProps, dorm: shared.dormProps, cottage: shared.cottageProps }[shared.S.area] || shared.rooms[shared.S.area]?.props;
   if (cutouts)
     for (const p of cutouts) {
       const im = pics[p.key];
       // Sorted by the lower edge of the cutout: heroes above it walk behind.
-      list.push([p.y + im.height, () => g.drawImage(im, p.x, p.y)]);
+      list.push([p.sortY ?? p.y + im.height, () => g.drawImage(im, p.x, p.y)]);
     }
   for (const id in folk())
     list.push([
