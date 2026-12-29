@@ -89,7 +89,9 @@ export const townPath = (x, y) =>
 export function walkable(x, y) {
   return (
     (townPath(x, y) ||
-      ((shared.S.area == 'witch'
+      ((shared.rooms[shared.S.area]
+        ? shared.im(x, y)
+        : shared.S.area == 'witch'
         ? shared.wm(x, y)
         : shared.S.area == 'dorm'
     ? shared.dm(x, y)

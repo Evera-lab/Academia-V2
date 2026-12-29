@@ -50,8 +50,8 @@ export const folk = () =>
   );
 export function setArea(a) {
   shared.S.area = a;
-  shared.MW = a == 'tunnel' ? 806 : a == 'witch' ? 2560 : a == 'lower' ? 2160 : a == 'dorm' ? 2341 : 1672;
-  shared.MH = a == 'tunnel' ? 768 : a == 'witch' || a == 'lower' ? 1440 : a == 'dorm' ? 1317 : 941;
+  shared.MW = a == 'tunnel' ? 806 : a == 'witch' ? 2560 : a == 'lower' ? 2160 : shared.rooms[a] ? shared.rooms[a].w : a == 'dorm' ? 2341 : 1672;
+  shared.MH = a == 'tunnel' ? 768 : a == 'witch' || a == 'lower' ? 1440 : shared.rooms[a] ? shared.rooms[a].h : a == 'dorm' ? 1317 : 941;
   shared.GW = Math.ceil(shared.MW / 10);
   shared.GH = Math.ceil(shared.MH / 10);
   WALK.splice(0, WALK.length, ...AREAS[a].walk);
@@ -84,6 +84,8 @@ export function travel(a, x, y, dir) {
         tunnel: 'The Forest Tunnel',
         forest: 'The Ancient Forest',
         witch: 'Witch Hunt',
+        witchHouse: "The Witch's House",
+        bar: 'Lower Town Bar',
       }[a] || 'The Academy';
     setTimeout(() => {
       f.classList.remove('on');

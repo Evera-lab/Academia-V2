@@ -132,7 +132,7 @@ export function draw() {
     for (const p of cutouts) {
       const im = pics[p.key];
       // Sorted by the lower edge of the cutout: heroes above it walk behind.
-      list.push([p.sortY ?? p.y + im.height, () => g.drawImage(im, p.x, p.y)]);
+      list.push([p.y + im.height, () => g.drawImage(im, p.x, p.y)]);
     }
   for (const id in folk())
     list.push([

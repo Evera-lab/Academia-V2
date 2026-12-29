@@ -54,10 +54,7 @@ async function load(id, { dir }) {
     if (prop(l, 'ysort')) {
       const key = id + 'Prop' + n++;
       IMG[key] = dir + l.image;
-      // Optional `sortY` (Tiled pixels): the line a hero's feet must pass to be drawn in front.
-      // Without it the cutout's bottom edge is used.
-      const sortY = (l.properties || []).find((p) => p.name === 'sortY')?.value;
-      rooms[id].props.push({ key, x: (l.offsetx || 0) * SCALE, y: (l.offsety || 0) * SCALE, sortY: sortY && sortY * SCALE });
+      rooms[id].props.push({ key, x: (l.offsetx || 0) * SCALE, y: (l.offsety || 0) * SCALE });
     } else IMG[id] = dir + l.image;
   }
   x.fillRect(0, DOOR_LINE, map.width * map.tilewidth, map.height * map.tileheight);

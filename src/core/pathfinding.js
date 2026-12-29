@@ -8,7 +8,9 @@ shared.GW = Math.ceil(shared.MW / CS);
 shared.GH = Math.ceil(shared.MH / CS);
 const wk = (x, y) =>
   townPath(x, y) ||
-  ((shared.S.area == 'witch'
+  ((shared.rooms[shared.S.area]
+    ? shared.im(x, y)
+    : shared.S.area == 'witch'
     ? shared.wm(x, y)
     : shared.S.area == 'dorm'
     ? shared.dm(x, y)

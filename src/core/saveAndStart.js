@@ -45,7 +45,7 @@ export function begin(d) {
   reset();
   if (!walkable(shared.S.x, shared.S.y)) {
     [shared.S.x, shared.S.y] =
-      shared.S.area == 'witch' ? shared.WITCH_ENTRY : shared.S.area == 'forest' ? [821, 899] : shared.S.area == 'lower' ? shared.LOWER_ENTRY : shared.S.area == 'house' ? shared.HOUSE_ENTRY : shared.S.area == 'dorm' ? shared.DORM_ENTRY : shared.S.area == 'cottage' ? shared.COTTAGE_ENTRY : START;
+      shared.rooms[shared.S.area] ? shared.rooms[shared.S.area].entry : shared.S.area == 'witch' ? shared.WITCH_ENTRY : shared.S.area == 'forest' ? [821, 899] : shared.S.area == 'lower' ? shared.LOWER_ENTRY : shared.S.area == 'house' ? shared.HOUSE_ENTRY : shared.S.area == 'dorm' ? shared.DORM_ENTRY : shared.S.area == 'cottage' ? shared.COTTAGE_ENTRY : START;
   }
   shared.resume();
 }

@@ -51,6 +51,7 @@ import './ui/sky.js';
 import './learning/difficultyLevels.js';
 import './learning/questionGenerators.js';
 import './world/lowerTown.js';
+import './world/interiors.js';
 import './core/assetLoader.js';
 import './learning/extraQuestionMakers.js';
 import './learning/examPractice.js';
