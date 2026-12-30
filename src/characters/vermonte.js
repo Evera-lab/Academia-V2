@@ -181,7 +181,7 @@ export function buildVermonte(raw) {
   const P = pics.vermonte,
     T = (k) => {
       const c = tinted(raw['vermonte_' + k]);
-      c.sc = (k == 'read' ? 84 : k == 'up0' ? 97 : 99) / c.height;
+      c.sc = (k == 'read' ? 94 : k == 'up0' ? 109 : 111) / c.height;
       return c;
     };
   P.sides = 5;

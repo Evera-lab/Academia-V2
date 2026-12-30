@@ -86,6 +86,8 @@ export function travel(a, x, y, dir) {
         witch: 'Witch Hunt',
         witchHouse: "The Witch's House",
         bar: 'Lower Town Bar',
+        courtyard: 'Academy Hall',
+        rote: 'Rote Island',
       }[a] || 'The Academy';
     setTimeout(() => {
       f.classList.remove('on');

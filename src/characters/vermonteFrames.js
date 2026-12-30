@@ -21,7 +21,7 @@ export function vermonteFrames(raw) {
   const P = pics.vermonte,
     T = (k) => {
       const c = tinted(raw['vermonte_' + k]);
-      c.sc = 99 / VH;
+      c.sc = 111 / VH; // as tall as Arthur and Felix
       return c;
     },
     R = (k) => [0, 1, 2, 3].map((n) => T(k + n));

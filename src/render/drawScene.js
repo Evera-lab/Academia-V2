@@ -158,7 +158,7 @@ export function draw() {
   seasonAir(g, shared.last, cx, cy, vw, vh);
   const h = shared.S.min / 60,
     night = Math.max(0, Math.min(1, Math.max(h - 17, 7 - h) / 3)),
-    dark = night * (shared.inTown() || shared.S.area == 'lower' ? 0.55 : 1);
+    dark = night * (shared.inTown() || shared.S.area == 'lower' || shared.rooms[shared.S.area]?.outdoor ? 0.55 : 1);
   g.globalCompositeOperation = 'multiply';
   g.fillStyle = `rgb(${255 - 140 * dark},${255 - 132 * dark},${255 - 64 * dark})`;
   g.fillRect(cx, cy, vw, vh);
