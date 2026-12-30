@@ -337,7 +337,7 @@ function bag(tab, sel) {
   shared.$('modal').classList.remove('talk');
   const b = shared.$('box');
   b.innerHTML = '';
-  b.className = 'bag';
+  b.className = 'bag sheetbag';
   const all = Object.keys(bagOf()).filter((k) => ITEMS[k] && bagOf()[k] > 0),
     list = all.filter((k) => shared.BAGTAB == 'all' || ITEMS[k].t == shared.BAGTAB);
   if (shared.BAGSEL && !list.includes(shared.BAGSEL)) shared.BAGSEL = null;
@@ -407,6 +407,9 @@ function bag(tab, sel) {
   const c = shared.el('button', '', 'Close');
   c.onclick = shared.resume;
   b.append(c);
+  const inv = shared.el('div', 'hbag');
+  inv.append(...b.childNodes);
+  b.append(shared.heroCard(), inv);
   shared.$('modal').hidden = false;
   b.scrollTop = 0;
 }
@@ -521,4 +524,8 @@ THINGS.push(
     when: () => !shared.S.found.pebble,
   },
 );
-shared.$('bb').onclick = () => shared.run && bag();
+shared.$('bb').onclick = () => {
+  if (!shared.run) return;
+  shared.WHO = null;
+  bag();
+};

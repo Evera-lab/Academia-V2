@@ -97,6 +97,7 @@ function journal() {
         el('div', 'sub', 100 - (shared.S.xp % 100) + ' XP to next level'),
       );
       top.append(r);
+      b.classList.add('journal');
       b.append(top, el('p', 'desc', TEXT.heroDesc[hid]));
       sec(b, 'Quest: ' + TEXT.questName, el('div', '', '→ ' + GOAL[shared.S.step]));
       sec(b, 'Quest: Stones of the Academy', shared.sqList());
@@ -145,6 +146,7 @@ function roster() {
   panel(
     'Characters',
     (b) => {
+      b.classList.add('journal');
       b.append(el('p', 'sub', 'Tap a character to open their profile.'));
       for (const id in NPC) {
         const n = NPC[id],
@@ -185,6 +187,7 @@ function profile(id, back) {
         el('div', 'sub', 'Affection ' + signed(a) + ' (−100 to +100)'),
       );
       top.append(r);
+      b.classList.add('journal');
       b.append(top, el('p', 'desc', n.desc), el('p', 'quote', n.motto));
       sec(b, 'Personality', tags(n.traits));
       sec(b, 'Likes', tags(n.likes));
@@ -204,3 +207,59 @@ function profile(id, back) {
 
 shared.$('cb').onclick = () => shared.run && roster();
 shared.$('jpb').onclick = () => shared.run && shared.japaneseHub();
+
+// Character column beside the Bag: portrait, stats, and a roster to switch who is shown.
+shared.heroCard = () => {
+  const hid = shared.S.hero || 'me',
+    ids = [hid, ...Object.keys(NPC).filter((x) => x !== hid)],
+    id = ids.includes(shared.WHO) ? shared.WHO : hid,
+    me = id === hid,
+    wrap = el('div', 'hero'),
+    list = el('div', 'roster'),
+    info = el('div', 'sheet'),
+    stats = el('dl', 'stats');
+  ids.forEach((k) => {
+    const b = el('button', k === id ? 'on' : '');
+    b.append(face(k, 'av'));
+    b.title = b.ariaLabel = k === hid ? TEXT.heroNames[hid] : NPC[k].name;
+    b.onclick = () => {
+      shared.WHO = k;
+      shared.bag();
+    };
+    list.append(b);
+  });
+  const xp = shared.S.xp,
+    a = me ? 0 : shared.S.friend[id],
+    q = me ? null : quizStats(id),
+    rows = me
+      ? [
+          ['Total XP', xp],
+          ['Day', shared.S.day],
+          ['Quizzes', Object.keys(NPC).reduce((n, k) => n + quizStats(k).done, 0)],
+          ['Japanese', jpMastered()],
+          ['Objects read', Object.keys(shared.S.read || {}).length],
+          ['Items', Object.values(shared.S.bag || {}).filter((n) => n > 0).length],
+        ]
+      : [
+          ['Bond level', bondLv(a)],
+          ['Affection', signed(a)],
+          ['Relationship', stage(a)],
+          ['Mastery', q.pct + '%'],
+          ['Quizzes', q.done + '/' + q.total],
+          ['Teaches', shared.learnLabel(id)],
+        ];
+  rows.forEach(([k, v]) => {
+    const d = el('div');
+    d.append(el('dt', '', k), el('dd', '', String(v)));
+    stats.append(d);
+  });
+  info.append(
+    el('h3', '', me ? TEXT.heroNames[hid] : NPC[id].name),
+    el('div', 'sub', me ? 'Level ' + (1 + ((xp / 100) | 0)) + ' · ' + (xp % 100) + '/100 XP' : NPC[id].role),
+    meter(me ? xp % 100 : q.pct, 'xp'),
+    face(id, 'art'),
+    stats,
+  );
+  wrap.append(list, info);
+  return wrap;
+};
