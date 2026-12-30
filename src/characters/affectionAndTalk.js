@@ -80,6 +80,12 @@ const yuwandaReplyFace = (id, d) =>
           ? 'happy'
           : null;
 
+// Evelyn's expression when the player walks up, and after an answer.
+const evelynGreetingFace = (a) =>
+  a <= -25 ? 'grumpy' : a <= -10 ? 'aloof' : a >= 80 ? 'love' : a >= 55 ? 'smile' : null;
+const evelynReplyFace = (d) =>
+  d <= -8 ? 'cry' : d <= -5 ? 'angry' : d <= -3 ? 'grumpy' : d < 0 ? 'sad' : d >= 8 ? 'love' : d >= 4 ? 'smile' : null;
+
 const greeting = (id) => {
   const n = NPC[id],
     a = shared.S.friend[id];
@@ -143,6 +149,7 @@ function interact(id) {
         shared.S.friend[id] <= -10 ? 'grumpy' : shared.S.friend[id] >= 20 ? 'calm' : null,
       );
     if (id == 'yuwanda') shared.yface(yuwandaGreetingFace(shared.S.friend[id]));
+    if (id == 'evelyn') shared.eface(evelynGreetingFace(shared.S.friend[id]));
     // Her performance has its own conversation, unless she is upset with the player.
     if (id == 'yuwanda' && shared.people.yuwanda?.play && shared.S.friend.yuwanda > -10)
       return shared.violinTalk();
@@ -190,6 +197,7 @@ function topic(id, c) {
   shared.S.convo[id] = shared.S.convo[id] || {};
   shared.S.convo[id][c.id] = c.repair ? shared.S.day : 1;
   if (id == 'yuwanda') shared.yface(c.start.face);
+  if (id == 'evelyn') shared.eface({ secret: 'teary', apology: 'sad', door: 'smile' }[c.id]);
   node(id, c, c.start);
 }
 function node(id, c, nd) {
@@ -205,8 +213,9 @@ function answerChoice(id, c, ch) {
   const n = NPC[id],
     m = mood(id, ch.d);
   if (id == 'sora') shared.sx(ch.d < 0 ? 'angry' : ch.d >= 5 ? 'shy' : 'calm');
-  if (id == 'vermonte') shared.vface(ch.d < 0 ? 'angry' : ch.d >= 6 ? 'shy' : 'calm');
+  if (id == 'vermonte') shared.vface(ch.d < 0 ? 'angry' : ch.d >= 6 ? 'smile' : 'calm');
   if (id == 'yuwanda') shared.yface(ch.face || yuwandaReplyFace(id, ch.d));
+  if (id == 'evelyn') shared.eface(evelynReplyFace(ch.d));
   shared.show(
     n.name,
     ch.r + (m ? '\n\n' + m : ''),

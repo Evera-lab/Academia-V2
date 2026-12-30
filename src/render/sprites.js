@@ -28,6 +28,11 @@ export function actor(a, set, name) {
     im = (dy < 0 ? set.upW : set.dnW)[n % (dy < 0 ? set.upW : set.dnW).length];
   if (set === pics.aressaga && !mv && set.idle)
     im = set.idle[Math.floor(shared.last / 480) % set.idle.length];
+  // Evelyn stands still and blinks every few seconds.
+  if (set === pics.evelyn && !mv) {
+    const t = performance.now() % 4200;
+    im = set.idle[t < 3760 ? 0 : 1 + Math.min(3, ((t - 3760) / 110) | 0)];
+  }
   if (set === pics.yuwanda && !mv) {
     const t = performance.now();
     // Violin: bow back and forth. Idle: two poses with a short blink.
@@ -49,7 +54,7 @@ export function actor(a, set, name) {
   g.ellipse(a.x, a.y - 1, 15, 5, 0, 0, 7);
   g.fill();
   g.save();
-  g.translate(a.x, a.y - Math.abs(Math.sin((a.t * Math.PI) / 2)) * 3);
+  g.translate(a.x, a.y - (set.smooth ? 0 : Math.abs(Math.sin((a.t * Math.PI) / 2)) * 3));
   if (dx < 0) g.scale(-1, 1);
   {
     const w = im.width * sc,

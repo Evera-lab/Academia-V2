@@ -441,6 +441,7 @@ function giveGift(id, k) {
   const m = mood(id, loved ? 6 : 2);
   shared.S.xp += loved ? 6 : 2;
   if (id == 'yuwanda') shared.yface(loved ? 'loving' : 'happy');
+  if (id == 'evelyn') shared.eface(loved ? 'love' : 'surprised');
   shared.show(
     n.name,
     (loved

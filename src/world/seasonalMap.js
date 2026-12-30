@@ -63,7 +63,7 @@ export function seasonArt(img, k) {
 export function seasonAir(g, t, cx, cy, w, h) {
   const SEASON = season(),
     W = sky.weather;
-  const out = shared.S.area == 'forest' || shared.S.area == 'lower' || shared.S.area == 'witch' || shared.inTown();
+  const out = shared.S.area == 'forest' || shared.S.area == 'lower' || shared.S.area == 'witch' || shared.inTown() || !!shared.rooms[shared.S.area]?.season;
   if (SEASON == 'winter' && !out) {
     const v = g.createRadialGradient(
       cx + w / 2,

@@ -85,6 +85,11 @@ const face = (speaker) => {
   const file = speaker == 'New Student' ? 'portrait.webp' : slug + '_portrait.' + (['sora', 'vermonte'].includes(slug) ? 'png' : 'webp');
   return 'assets/characters/' + slug + '/portrait/' + file;
 };
+const VFACE = { 'An impressive': 'aloof', 'Something is missing': 'think', 'For once': 'smile', 'I hope we have more time': 'smile', 'Then I suppose': 'smile' };
+const vermonte = (text) => {
+  const key = Object.keys(VFACE).find((k) => text.startsWith(k));
+  return key && 'assets/characters/vermonte/expressions/vermonte_x_' + VFACE[key] + '.png';
+};
 let scene = 0, title = '';
 export const STORY = SCRIPT.trim().split('\n').flatMap((line, id) => {
   if (line[0] == '#') { scene++; title = line.slice(2); return []; }
@@ -92,5 +97,5 @@ export const STORY = SCRIPT.trim().split('\n').flatMap((line, id) => {
   const wish = line.startsWith('W '), [who, ...rest] = line.slice(wish ? 2 : 0).split(': ');
   const speaker = who == 'N' ? '' : who;
   return [{ scene, id, title, speaker, text: rest.join(': '), type: wish ? 'wish' : speaker ? 'dialogue' : 'narration',
-    portrait: speaker && face(speaker) }];
+    portrait: speaker && (vermonte(rest.join(': ')) && speaker == 'Vermonte' ? vermonte(rest.join(': ')) : face(speaker)) }];
 });

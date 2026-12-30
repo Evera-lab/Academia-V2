@@ -61,8 +61,12 @@ export function draw() {
     g.drawImage(pics.tunnel, -176, 0, 1152, 768);
   } else if (shared.S.area == 'lower') {
     g.drawImage(pics.lower, 0, 0);
+  } else if (shared.rooms[shared.S.area]) {
+    g.drawImage(pics[shared.S.area], 0, 0);
   } else if (shared.S.area == 'dorm') {
     g.drawImage(pics.dorm, 0, 0);
+  } else if (shared.S.area == 'cottage') {
+    g.drawImage(pics.cottage, 0, 0);
   } else if (shared.S.area == 'house') {
     g.drawImage(pics.house, 0, 0);
   } else if (shared.S.area == 'forest') {
@@ -123,12 +127,12 @@ export function draw() {
         g.restore();
       },
     ]);
-  const cutouts = { witch: shared.witchProps, lower: shared.lowerProps, house: shared.houseProps, dorm: shared.dormProps }[shared.S.area];
+  const cutouts = { witch: shared.witchProps, lower: shared.lowerProps, house: shared.houseProps, dorm: shared.dormProps, cottage: shared.cottageProps }[shared.S.area] || shared.rooms[shared.S.area]?.props;
   if (cutouts)
     for (const p of cutouts) {
       const im = pics[p.key];
       // Sorted by the lower edge of the cutout: heroes above it walk behind.
-      list.push([p.y + im.height, () => g.drawImage(im, p.x, p.y)]);
+      list.push([p.sortY ?? p.y + im.height, () => g.drawImage(im, p.x, p.y)]);
     }
   for (const id in folk())
     list.push([
@@ -154,7 +158,7 @@ export function draw() {
   seasonAir(g, shared.last, cx, cy, vw, vh);
   const h = shared.S.min / 60,
     night = Math.max(0, Math.min(1, Math.max(h - 17, 7 - h) / 3)),
-    dark = night * (shared.inTown() || shared.S.area == 'lower' ? 0.55 : 1);
+    dark = night * (shared.inTown() || shared.S.area == 'lower' || shared.rooms[shared.S.area]?.outdoor ? 0.55 : 1);
   g.globalCompositeOperation = 'multiply';
   g.fillStyle = `rgb(${255 - 140 * dark},${255 - 132 * dark},${255 - 64 * dark})`;
   g.fillRect(cx, cy, vw, vh);
