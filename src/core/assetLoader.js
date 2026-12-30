@@ -4,6 +4,7 @@ import { pics, reset } from './state.js';
 import { buildMap, seasonArt } from '../world/seasonalMap.js';
 import { NPC } from '../data/characters.js';
 import { tinted } from '../render/sprites.js';
+import { buildEvelyn } from '../characters/evelyn.js';
 import { buildSora } from '../characters/sora.js';
 import { buildYuwanda } from '../characters/yuwanda.js';
 import { buildVermonte } from '../characters/vermonte.js';
@@ -115,6 +116,7 @@ Promise.all([witchReady, lowerReady, houseReady, dormReady, cottageReady, interi
     A.upW = [0, 1, 2, 3].map((i) => tinted(raw['aressaga_walk_back_' + i]));
     A.idle = [0, 1, 2, 3].map((i) => tinted(raw['aressaga_idle_' + i]));
   }
+  buildEvelyn(raw);
   buildSora(raw);
   buildYuwanda(raw);
   buildVermonte(raw);

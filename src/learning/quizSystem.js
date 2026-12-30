@@ -21,6 +21,7 @@ export function ask(id, item, o, tries = 0) {
   const n = NPC[id];
   if (id == 'sora') shared.sx(tries ? 'angry' : 'calm');
   if (id == 'yuwanda') shared.yface(tries ? 'disappointed' : null);
+  if (id == 'evelyn') shared.eface(tries > 1 ? 'grumpy' : tries ? 'sad' : null);
   o.order = o.order || shuffle(item.o.map((t, i) => [t, i]));
   shared.show(
     o.head,
@@ -30,6 +31,7 @@ export function ask(id, item, o, tries = 0) {
       () => {
         if (i == item.a) {
           if (id == 'yuwanda') shared.yface('happy');
+          if (id == 'evelyn') shared.eface('smile');
           return o.right(tries);
         }
         if (!tries) mood(id, -1);

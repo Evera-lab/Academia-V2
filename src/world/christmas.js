@@ -185,6 +185,7 @@ shared.interact = (id) => {
   if (id == 'sora') shared.sx('shy');
   if (id == 'vermonte') shared.vface('calm');
   if (id == 'yuwanda') shared.yface('happy');
+  if (id == 'evelyn') shared.eface('smile');
   // Same bottom bubble as a normal conversation.
   const say = (text, btns) => {
     shared.$('modal').classList.add('talk');
