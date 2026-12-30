@@ -29,6 +29,9 @@ export function buildEvelyn(raw) {
   P.dnW = WALK.map((i) => T('walk_front_' + i));
   P.upW = WALK.map((i) => T('walk_back_' + i));
   P.idle = [P.down0, ...[1, 2, 3, 4].map((i) => T('idle_' + i))];
+  // Draw her as tall as Arthur and Felix (528px art at the default 0.21 scale).
+  for (const c of [P.down0, P.down1, P.down2, P.up0, ...WALK.map((i) => P['side' + i]), ...P.dnW, ...P.upW, ...P.idle])
+    c.sc = (528 * 0.21) / 453;
   P.smooth = true; // the walk frames already move, so no extra bounce
   P.portrait.cls = 'calm';
   P.exp = {};
