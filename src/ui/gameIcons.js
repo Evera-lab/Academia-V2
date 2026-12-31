@@ -1,25 +1,19 @@
-// Hand-drawn gold-and-navy icons shared by the menu, title screen, journal and map.
-const O = '#14162e',
-  G = '#f2c15a',
-  L = '#ffe6a3',
-  P = '#f7ecd0',
-  R = '#d9534f',
-  B = '#6d8fe8',
-  N = '#6b3f24';
+// One line-icon set (single stroke weight) for the menu, title screen, journal and map.
 const draw = {
-  japanese: `<path d="M5 12q19 6 38 0l-2 7q-17 4-34 0z" fill="${R}"/><path d="M11 24h26v5H11z" fill="${R}"/><path d="M13 18h5v25h-5zM30 18h5v25h-5z" fill="${R}"/><path d="M22 18h4v8h-4z" fill="${G}"/>`,
-  people: `<circle cx="33" cy="17" r="7" fill="${B}"/><path d="M24 39c0-19 20-19 20 0z" fill="${B}"/><circle cx="18" cy="19" r="9" fill="${P}"/><path d="M4 43c0-22 28-22 28 0z" fill="${G}"/>`,
-  learn: `<path d="M24 14C17 8 9 9 4 11v28c7-3 14-2 20 3 6-5 13-6 20-3V11c-5-2-13-3-20 3z" fill="${P}"/><path d="M24 14v28" fill="none"/><path d="M9 19h9M9 25h9M30 19h9M30 25h9" fill="none" stroke="${N}" stroke-width="2"/>`,
-  bag: `<path d="M16 17v-4c0-10 16-10 16 0v4" fill="none" stroke="${G}" stroke-width="4"/><path d="M8 18h32l3 24H5z" fill="#a8663a"/><path d="M8 18h32l-2 11H10z" fill="${N}"/><path d="M20 25h8v9h-8z" fill="${G}"/>`,
-  journal: `<path d="M10 5h29v38H10q-4 0-4-4V9q0-4 4-4z" fill="#4a52a0"/><path d="M13 5v38" fill="none"/><path d="M26 13l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="${G}"/><path d="M32 40v7l3-3 3 3v-7" fill="${R}"/>`,
-  pause: `<circle cx="24" cy="24" r="19" fill="${B}"/><path d="M16 15h6v18h-6zM27 15h6v18h-6z" fill="${P}"/>`,
-  settings: `<path d="M20 4h8l1 6 4 2 5-4 6 6-4 5 2 4 5 1v8l-6 1-2 4 4 5-6 5-5-4-4 2-1 6h-8l-1-6-4-2-5 4-6-6 4-5-2-4-5-1v-8l6-1 2-4-4-5 6-5 5 4 4-2z" fill="${G}" transform="translate(2.400 2.400) scale(.9)"/><circle cx="24" cy="24" r="7" fill="${O}"/>`,
-  map: `<path d="M4 11l13-5 14 5 13-5v31l-13 5-14-5-13 5z" fill="${P}"/><path d="M17 6v31M31 11v31" fill="none" stroke="${N}" stroke-width="2"/><path d="M9 31q8-12 14-4t12-7" fill="none" stroke="${N}" stroke-width="2" stroke-dasharray="3 3"/><path d="M35 9c-9 0-8 9 0 19 8-10 9-19 0-19z" fill="${R}"/><circle cx="35" cy="17" r="3" fill="${P}"/>`,
-  guide: `<circle cx="24" cy="24" r="19" fill="${P}"/><path d="M18 19c0-9 13-8 12-1 0 5-6 4-6 11" fill="none" stroke="${N}" stroke-width="5"/><circle cx="24" cy="36" r="3" fill="${N}" stroke="none"/>`,
-  memories: `<path d="M6 9h36v30H6z" fill="${P}"/><path d="M10 13h28v22H10z" fill="${B}"/><path d="M10 35l10-13 7 8 4-4 7 9z" fill="#4e9a63"/><circle cx="31" cy="19" r="3" fill="${L}"/>`,
-  full: `<path d="M6 18V6h12M30 6h12v12M42 30v12H30M18 42H6V30" fill="none" stroke="${L}" stroke-width="5"/>`,
-  switch: `<path d="M8 17h27l-7-8M40 31H13l7 8" fill="none" stroke="${G}" stroke-width="5"/>`,
-  crest: `<path d="M24 3l17 6v15c0 11-8 18-17 21C15 42 7 35 7 24V9z" fill="#2c3268" stroke="${G}" stroke-width="3"/><path d="M24 21c-3-3-8-3-11-2v13c4-1 8 0 11 2 3-2 7-3 11-2V19c-3-1-8-1-11 2z" fill="${P}"/><path d="M24 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${L}" stroke="none"/>`,
+  japanese: 'M3 5q9 3 18 0M5 10h14M7 6v15M17 6v15M12 6v4',
+  people: 'M9 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7M2.5 20c.5-7 12.500-7 13 0M16 5a3.500 3.500 0 010 6.5M18 14.5c2 .8 3.3 2.700 3.500 5.500',
+  learn: 'M12 6C9 3.500 5 4 3 5v14c3-1.500 6-1 9 1 3-2 6-2.500 9-1V5c-2-1-6-1.5-9 1zM12 6v14',
+  bag: 'M5 9h14l1 12H4zM9 9V7a3 3 0 016 0v2M9 13h6',
+  journal: 'M6 3h13v18H6a2 2 0 01-2-2V5a2 2 0 012-2zM4 19a2 2 0 012-2h13M9 3v8l2.5-2 2.5 2V3',
+  pause: 'M8 5v14M16 5v14',
+  settings: 'M12 9a3 3 0 100 6 3 3 0 000-6M12 5a7 7 0 100 14 7 7 0 000-14M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',
+  map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
+  guide: 'M12 3a9 9 0 100 18 9 9 0 000-18M9.5 9.5c0-3.500 5.500-3.300 5 0-.3 1.700-2.500 1.700-2.500 4M12 17v.5',
+  memories: 'M3 5h18v14H3zM3 17l6-7 5 6 3-3 4 4',
+  full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+  switch: 'M4 8h14l-3-3M20 16H6l3 3',
+  crest: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.500 9h7M8.500 12h7M8.500 15h7',
+  quest: 'M6 21V4h12l-3 4 3 4H6',
 };
 export const icon = (name) =>
-  `<svg class="gi" viewBox="0 0 48 48" aria-hidden="true" stroke="${O}" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round">${draw[name]}</svg>`;
+  `<svg class="gi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${draw[name]}"/></svg>`;

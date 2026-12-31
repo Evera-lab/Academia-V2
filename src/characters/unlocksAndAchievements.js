@@ -74,7 +74,8 @@ function saveSilent() {
     localStorage.setItem('academia', JSON.stringify(shared.S));
   } catch (e) {}
 }
-function achievements() {
+shared.achievementList = () => achievements(true);
+function achievements(listOnly) {
   const friendVals = Object.values(shared.S.friend || {}),
     best = friendVals.length ? Math.max(...friendVals) : 0;
   const totalChats = Object.keys(shared.S.talked || {}).length;
@@ -157,6 +158,7 @@ function achievements() {
       () => (shared.S.step || 0) >= 4,
     ],
   ];
+  if (listOnly === true) return defs.map((a) => [a[2], !!a[4]()]);
   const got = defs.filter((a) => a[4]()).length;
   panel(
     'Achievements',

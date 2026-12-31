@@ -1,4 +1,5 @@
 import { vermonteFace } from '../characters/vermonteFaces.js';
+import { NPC } from '../data/characters.js';
 import { shared } from '../core/shared.js';
 
 shared.show = show;
@@ -34,7 +35,25 @@ function show(title, text, btns, face) {
     e.onclick = f;
     b.append(e);
   }
+  decorateTalk(b, title);
   shared.$('modal').hidden = false;
+}
+
+// Conversation layout: name tag, large character art and an affection gauge.
+function decorateTalk(box, title) {
+  const id = shared.talkId,
+    n = NPC[id];
+  if (!shared.$('modal').classList.contains('talk') || !box.querySelector(':scope > img')) return;
+  box.className = 'vn';
+  if (!n || !title.startsWith(n.name)) return;
+  const tag = document.createElement('small');
+  tag.textContent = title.slice(n.name.length).replace(/^, /, '');
+  box.querySelector('h2').replaceChildren(n.name, tag);
+  const a = shared.S.friend[id] || 0,
+    row = document.createElement('div');
+  row.className = 'affection';
+  row.innerHTML = `<span>Affection</span><meter min="-100" max="100" value="${a}" aria-label="Affection"></meter><b>${a > 0 ? '+' : ''}${a}</b>`;
+  box.append(row);
 }
 function resume() {
   shared.$('modal').hidden = true;

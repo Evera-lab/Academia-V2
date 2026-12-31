@@ -57,6 +57,19 @@ export function lhead(r, s, title, back, backLabel) {
   r.append(h);
 }
 export const lstars = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
+// Result stars that stamp in one by one, on the parchment page.
+export function bigStars(r, stars) {
+  r.classList.add('pq');
+  const big = shared.el('div', 'big');
+  big.setAttribute('role', 'img');
+  big.setAttribute('aria-label', stars + ' of 3 stars');
+  [...lstars(stars)].forEach((star, k) => {
+    const e = shared.el('span', '', star);
+    e.style.animationDelay = k * 0.18 + 's';
+    big.append(e);
+  });
+  return big;
+}
 function openSubject(s) {
   const D = SUBJ[s];
   shared.LCUR = s;
@@ -235,7 +248,9 @@ function learnAsk(fb) {
   );
   const m = shared.el('div', 'lm'),
     dots = shared.el('div', 'ldots');
-  q.forEach((_, k) => dots.append(shared.el('i', k < i || (k == i && fb) ? 'on' : '')));
+  r.classList.add('pq');
+  const log = shared.LQ.log || [];
+  q.forEach((_, k) => dots.append(shared.el('i', k in log ? (log[k] ? 'ok' : 'no') : k == i ? 'now' : '')));
   m.append(dots);
   const qe = shared.el('div', 'lq');
   if (item.qh) qe.innerHTML = item.qh;
@@ -388,6 +403,7 @@ function numKey(k) {
   shared.$('lnum').textContent = v || '?';
 }
 function learnJudge(item, ok, pick, extra) {
+  (shared.LQ.log ||= [])[shared.LQ.i] = ok;
   const first = !item.retry;
   if (ok && first) shared.LQ.first++;
   if (!ok && first) {
@@ -424,7 +440,7 @@ function learnEnd() {
   const m = shared.el('div', 'lm'),
     c = shared.el('div', 'lres');
   c.append(
-    shared.el('div', 'big', lstars(stars)),
+    bigStars(r, stars),
     shared.el('h2', '', D.done[stars - 1]),
     shared.el(
       'p',
