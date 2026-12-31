@@ -122,8 +122,8 @@ button{background:var(--navy);border:1px solid var(--brass);border-radius:3px;bo
 /* Day and quest panel: tap to minimize */
 #game #info{position:relative;pointer-events:auto;cursor:pointer;white-space:pre-line;padding-right:34px}
 #game #info::after{content:'▴';position:absolute;top:8px;right:11px}
-#game #info.min{height:calc(1.5em + 10px);overflow:hidden;padding-bottom:0}
-#game #info.min::after{content:'▾'}
+#game #info.min{width:48px;height:48px;padding:0;overflow:hidden;font-size:0;border:2px solid var(--brass);border-radius:12px;background:var(--quest-icon) center/cover}
+#game #info.min::after{content:none}
 /* Zoom and weather use the same line icons as the menu */
 #zoom button,#zoom #sky button{color:#f2d38a}
 #zoom #sky button[aria-pressed='true']{color:inherit}

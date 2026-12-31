@@ -1,6 +1,7 @@
 import { shared } from '../core/shared.js';
+import { iconData } from './gameIcons.js';
 
-// Tap the day and quest panel to shrink it to the day and time only.
+// Tap the day and quest panel to shrink it to a quest icon.
 const KEY = 'academia-quest-min',
   box = shared.$('info');
 let min = false;
@@ -10,6 +11,7 @@ try {
 const show = () => {
   box.classList.toggle('min', min);
   box.setAttribute('aria-expanded', !min);
+  box.setAttribute('aria-label', min ? 'Show day and quests' : 'Minimize day and quests');
   box.title = min ? 'Show quests' : 'Minimize';
 };
 const flip = () => {
@@ -19,6 +21,7 @@ const flip = () => {
   } catch (e) {}
   show();
 };
+box.style.setProperty('--quest-icon', 'url("' + iconData('quest') + '")');
 box.setAttribute('role', 'button');
 box.tabIndex = 0;
 box.onclick = () => {
