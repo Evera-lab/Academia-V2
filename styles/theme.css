@@ -116,3 +116,5 @@ button{background:var(--navy);border:1px solid var(--brass);border-radius:3px;bo
 #learn .pq .lfoot button{background:var(--navy);color:var(--ivory);border:1px solid var(--brass);border-radius:3px}
 #learn .lr.pq{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;width:auto;height:auto;max-width:none;margin:0;border:0;border-radius:0}
 #learn .lr.pq>.lh,#learn .lr.pq>.lm{box-sizing:border-box}
+#pad.joystick.free{pointer-events:none;opacity:.45}
+#box .switch{min-height:0;height:30px;flex:none;border-radius:20px}

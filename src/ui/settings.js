@@ -88,6 +88,7 @@ const SECTIONS = {
     mark();
     return [
       row('Movement', seg, 'Tap to walk always works.'),
+      toggle('Free joystick', () => shared.stickFree(), (v) => shared.setStickFree(v), 'With Joystick selected: drag anywhere on the map and it appears under your finger.'),
       el('p', 'keys', 'Keys: F talk or read · J journal · M map · B bag · C people · L study hall · K Japanese · Esc pause'),
     ];
   },
