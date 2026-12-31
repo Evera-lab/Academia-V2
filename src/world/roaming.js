@@ -1,7 +1,9 @@
 import { shared } from '../core/shared.js';
 import { NPC } from '../data/characters.js';
+import { plan } from '../npc/travel.js';
+import { NPCS } from '../data/npcs.js';
 import { PLACE } from './mapLayout.js';
-import { place, spots } from '../core/state.js';
+import { spots } from '../core/state.js';
 
 // Where each character spends the day. Schedules are [hour, place].
 // Academics stay on campus, in town, or doing fieldwork; nobody is sent to Witch Hunt.
@@ -17,15 +19,13 @@ const SPOTS = {
 };
 for (const k in SPOTS) PLACE[k] = SPOTS[k][3];
 
-NPC.arthur.sch = [[6, 'library'], [12, 'hall'], [17, 'libraryDesk']];
-NPC.evelyn.sch = [[6, 'hall'], [12, 'libraryDesk'], [17, 'townSquare']];
-NPC.felix.sch = [[6, 'forestPlants'], [12, 'hall'], [17, 'townEast']];
-NPC.sora.sch = [[6, 'tunnelRocks'], [12, 'forestRocks'], [17, 'terrace']];
-// Aressaga, the architect, walks the streets studying the buildings.
-const aressaga = () => (shared.S.min >= 14 * 60 || shared.S.min < 360 ? 'lowerStreet' : 'townEast');
-
+for (const [id, n] of Object.entries(NPCS)) if (n.schedule && NPC[id]) NPC[id].sch = n.schedule;
 export const ROAMERS = ['arthur', 'evelyn', 'felix', 'sora', 'aressaga'];
-const due = (id) => (id == 'aressaga' ? aressaga() : place(id));
+// The schedule entry in force now: [hour, place, activity?]. Hours may be fractions (7.5 = 07:30).
+const entry = (id) => {
+  const s = NPCS[id].schedule;
+  return s.reduce((now, e) => (shared.S.min / 60 >= e[0] ? e : now), s.at(-1));
+};
 function spot(id, key) {
   if (SPOTS[key]) {
     const [area, x, y] = SPOTS[key];
@@ -35,19 +35,27 @@ function spot(id, key) {
   const [x, y] = spots(key, id).at(-1);
   return { area: 'hall', x, y };
 }
-shared.roamSpawn = (id) => ({ ...spot(id, due(id)), at: due(id), route: [], dir: [0, 0], t: 0 });
+shared.roamSpawn = (id) => {
+  const [, key, activity] = entry(id),
+    { area, x, y } = spot(id, key);
+  return { area, x, y, home: { x, y }, at: key, activity, route: [], dir: [0, 0], t: 0 };
+};
 
-// Move to the next place only while the player cannot see it happen.
+// When a new entry starts, walkers set off on foot through the doorways. Characters without
+// walk art are moved only while the player cannot see it happen.
 shared.roamStep = () => {
   const here = shared.S.area || 'hall',
     seen = (p) => p.area == here && Math.hypot(p.x - shared.S.x, p.y - shared.S.y) < 600;
   for (const id of ROAMERS) {
     const p = shared.people[id];
     if (!p) continue;
-    const key = due(id);
-    if (key == p.at) continue;
-    const to = spot(id, key);
-    if (!seen(p) && !seen(to)) Object.assign(p, to, { at: key });
+    const [, key, activity] = entry(id);
+    if (key == p.at && activity == p.activity) continue;
+    const to = spot(id, key),
+      next = { home: { x: to.x, y: to.y }, at: key, activity, route: [] };
+    if (NPCS[id].canWalk !== false)
+      Object.assign(p, next, { legs: plan(p.area || 'hall', to.area), fails: 0, wait: 0 });
+    else if (!seen(p) && !seen(to)) Object.assign(p, to, next);
   }
 };
 // Short location name for the goal line.

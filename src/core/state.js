@@ -1,5 +1,6 @@
 import { shared } from './shared.js';
 import { START, PATH, HERO_SPOTS } from '../world/mapLayout.js';
+import { NPCS } from '../data/npcs.js';
 import { NPC, PLAYABLE_HEROES } from '../data/characters.js';
 
 // Game engine: state, dialogue/menus, movement, drawing and input.
@@ -61,7 +62,5 @@ export function reset() {
       shared.people.me = { x, y, at: null, route: [], dir: [0, 0], t: 0 };
     } else shared.people[id] = shared.roamSpawn(id);
   }
-  if (hero != 'vermonte') shared.people.vermonte = { x: 600, y: 450, dir: [0, 0], t: 0 };
-  shared.VI = 1;
-  shared.VW = 0;
+  if (hero != 'vermonte') shared.people.vermonte = { ...NPCS.vermonte.spawn, i: 1, dir: [0, 0], t: 0 };
 }

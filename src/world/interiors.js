@@ -82,8 +82,8 @@ for (const [id, room] of Object.entries(ROOMS)) {
   shared['leave_' + id] = () => travel(room.from, x, y + 8);
 }
 
-shared.im = (px, py) => {
-  const r = rooms[shared.S.area];
+shared.im = (px, py, area = shared.S.area) => {
+  const r = rooms[area];
   if (!r?.mask) return false;
   const i = Math.floor(px / CS),
     j = Math.floor(py / CS);

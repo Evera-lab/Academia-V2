@@ -71,3 +71,4 @@ import './ui/journalBook.js';
 import './ui/worldMap.js';
 import './ui/settings.js';
 import './ui/titleScreen.js';
+import './npc/testMode.js';

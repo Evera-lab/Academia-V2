@@ -1,7 +1,8 @@
 import { shared } from './shared.js';
 import { update } from './update.js';
 import { draw, characterName } from '../render/drawScene.js';
-import { near, thing, read } from '../world/collisionAndObjects.js';
+import { near, beginTalk } from '../npc/interaction.js';
+import { thing, read } from '../world/collisionAndObjects.js';
 import { GOAL, STEPS } from '../data/story.js';
 import { cv } from './state.js';
 import { folk } from '../world/townAndTravel.js';
@@ -46,7 +47,10 @@ const act = () => {
   if (!shared.run) return;
   const n = near(),
     o = thing();
-  if (n) shared.interact(n);
+  if (n) {
+    beginTalk(n);
+    shared.interact(n);
+  }
   else if (o) o.action ? shared[o.action]() : read(o);
 };
 onkeydown = (e) => {

@@ -1,4 +1,7 @@
 import { shared } from './shared.js';
+import { stepBehavior } from '../npc/behavior.js';
+import { stepNpcs } from '../npc/movement.js';
+import { beginTalk, stepInteraction } from '../npc/interaction.js';
 import { route } from './pathfinding.js';
 import { read } from '../world/collisionAndObjects.js';
 import { walkable } from '../world/collisionAndObjects.js';
@@ -68,11 +71,16 @@ export function update(dt) {
       shared.goal = null;
       shared.path = [];
       shared.me.dir = [0, 0];
-      if (n) shared.interact(n);
+      if (n) {
+        beginTalk(n);
+        shared.interact(n);
+      }
       else if (o) o.action ? shared[o.action]() : read(o);
     }
   }
-  shared.vermonteStep(dt);
+  stepInteraction(dt);
+  stepNpcs(dt);
   shared.yuwandaStep(dt);
   shared.roamStep();
+  stepBehavior();
 }

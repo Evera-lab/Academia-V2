@@ -17,12 +17,7 @@ NPC.yuwanda = {
   likes: ['Warm light', 'Fine fabrics', 'Tidy shelves'],
   dislikes: ['Clutter', 'Harsh lighting', 'Matching everything'],
   motto: '“A room should feel like a deep breath.”',
-  sch: [
-    [6, 'lounge'],
-    [12, 'tree'],
-    [16, 'terrace'],
-    [18, 'garden'],
-  ],
+  sch: [], // set from data/npcs.js
   talk: [
     'Hello. Forgive me, I was measuring the light in this corner.',
     'A good room listens before it speaks. I like that you do too.',

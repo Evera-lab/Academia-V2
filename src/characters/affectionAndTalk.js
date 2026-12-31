@@ -2,6 +2,7 @@ import { shared } from '../core/shared.js';
 import { STAGES, STEPS } from '../data/story.js';
 import { NPC } from '../data/characters.js';
 import { CONVO } from '../data/conversations.js';
+import { NPCS } from '../data/npcs.js';
 import { TEXT } from '../data/uiText.js';
 import { characterName } from '../render/drawScene.js';
 
@@ -97,7 +98,7 @@ function topics(id) {
   const a = shared.S.friend[id],
     low = a <= -10,
     done = shared.S.convo[id] || {};
-  return CONVO[id].filter(
+  return (CONVO[NPCS[id]?.dialogue || id] || []).filter(
     (c) => !!c.repair == low && a >= c.min && (c.repair ? done[c.id] != shared.S.day : !done[c.id]),
   );
 }
