@@ -111,9 +111,9 @@ export function talk(id) {
   }
   let line = greeting(id),
     b = [];
-  const q = STEPS[shared.S.step] == id;
+  const q = STEPS[shared.S.step] == id && shared.ch1Ready();
   if (q && shared.S.step == 0) {
-    line += '\n\n' + TEXT.questIntro;
+    line = 'You’re the new one! You have the look. Like someone counting doors.\n\n' + TEXT.questIntro;
     b.push([
       'I’d love to help',
       () => {
@@ -131,6 +131,8 @@ export function talk(id) {
         b.push(['Give a gift', () => shared.giftMenu(id)]);
     }
   }
+  const cb = shared.ch1Btn(id);
+  if (cb) b.unshift(cb);
   const sb = shared.sqBtn(id);
   if (sb) b.unshift(sb);
   b.push(['Profile', () => shared.profile(id, () => talk(id))], ['Goodbye', shared.resume]);

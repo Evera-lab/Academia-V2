@@ -31,7 +31,7 @@ export function frame(now) {
     ':' +
     String((shared.S.min % 60) | 0).padStart(2, '0') +
     '\n' +
-    GOAL[shared.S.step] +
+    (shared.ch1Goal() || GOAL[shared.S.step]) +
     atPlace(STEPS[shared.S.step]) +
     shared.sqGoal() +
     atPlace(['sora', '', 'sora', 'arthur', 'felix', 'sora'][shared.S.sq.s]);
@@ -51,7 +51,7 @@ const act = () => {
     beginTalk(n);
     shared.interact(n);
   }
-  else if (o) o.action ? shared[o.action]() : read(o);
+  else if (o) o.action ? shared[o.action]() : shared.ch1Read(o) || read(o);
 };
 onkeydown = (e) => {
   if (!shared.$('learn').hidden || /INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) return;

@@ -75,7 +75,7 @@ export function update(dt) {
         beginTalk(n);
         shared.interact(n);
       }
-      else if (o) o.action ? shared[o.action]() : read(o);
+      else if (o) o.action ? shared[o.action]() : shared.ch1Read(o) || read(o);
     }
   }
   stepInteraction(dt);

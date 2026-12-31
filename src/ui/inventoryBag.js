@@ -23,6 +23,11 @@ export const ITEMS = {
     t: 'quest',
     d: 'Awarded for finishing “A Welcome to the Academia”. It hums faintly when you walk past the old globe.',
   },
+  borrow_card: {
+    n: 'Borrowing Card',
+    t: 'quest',
+    d: 'Old dates, and one written today, all in the same hand.',
+  },
   granite: {
     n: 'Granite chip',
     t: 'sample',
@@ -110,7 +115,7 @@ export const ITEMS = {
   },
 };
 // 'crest' is already the menu shield, so the bag item has its own name.
-export const iconUrl = (id) => iconData(id == 'crest' ? 'i_crest' : id);
+export const iconUrl = (id) => iconData(id == 'crest' ? 'i_crest' : id == 'borrow_card' ? 'scroll' : id);
 const bagOf = () => shared.S.bag || (shared.S.bag = {});
 export const bagCount = (id) => bagOf()[id] || 0;
 const bagFull = (id) =>

@@ -50,7 +50,7 @@ function questAsk(id) {
       if (shared.S.step > 0 && STEPS[shared.S.step] == id) advance(id);
       shared.show(
         'Correct!',
-        item.hint + (shared.S.step == 4 ? '\n\n' + TEXT.questDone : ''),
+        item.hint + (shared.ch1After() ? '\n\n' + shared.ch1After() : '') + (shared.S.step == 4 ? '\n\n' + TEXT.questDone : ''),
         [['Continue', shared.resume]],
         shared.pf(id),
       );

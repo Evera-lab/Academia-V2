@@ -44,7 +44,9 @@ function view(name, file) {
 }
 export function memories(back = shared.resume) {
   panel('Memories', (b) => {
-    if (!done) return b.append(shared.el('p', 'sub', 'Nothing here yet. Visit the Christmas tree in Lower Town. After the event, replay it from Pause → Archive Event.'));
+    if (shared.S.ch1?.s >= 7)
+      b.append(shared.el('strong', '', 'One More Book'), shared.el('p', 'sub', 'A borrowing card dated today, and a hum beside the old globe.'));
+    if (!done) return shared.S.ch1?.s >= 7 || b.append(shared.el('p', 'sub', 'Nothing here yet. Visit the Christmas tree in Lower Town. After the event, replay it from Pause → Archive Event.'));
     b.append(
       shared.el('strong', '', 'A Wish Beneath the Stars'),
       shared.el('p', 'sub', 'Eight people, eight wishes, one Christmas night. Your title: Starlit Wisher.'),

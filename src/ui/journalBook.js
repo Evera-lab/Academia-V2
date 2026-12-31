@@ -136,6 +136,7 @@ function questPage(right) {
   right.append(
     head('Quests', 'Day ' + shared.S.day),
     quest(TEXT.questName, step >= last, (step / last) * 100, list),
+    quest('Chapter 01: A New Beginning', shared.S.ch1?.s >= 7, null, shared.ch1List()),
     quest('Stones of the Academy', false, null, shared.sqList()),
     quest('Daily task', daily, null, el('div', 'qs', 'Study geology with Sora (+20 XP)')),
   );
