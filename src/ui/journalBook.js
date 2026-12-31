@@ -10,9 +10,10 @@ import { quizStats } from '../learning/quizSystem.js';
 import { jpRank, jpMastered } from '../learning/japaneseStudy.js';
 import { stage, signed, bondLv } from '../characters/affectionAndTalk.js';
 import { face } from './characterPanels.js';
-import { book } from './bookShell.js';
+import { book, iconEl } from './bookShell.js';
+import { icon } from './gameIcons.js';
 
-shared.journal = (tab) => journal(tab);
+shared.journal = () => journal();
 shared.roster = () => people();
 // back: where to return to, used when the profile is opened from a conversation.
 shared.profile = (id, back) => journal('profile', id, back);
@@ -24,6 +25,26 @@ const clock = () =>
   String((shared.S.min / 60) | 0).padStart(2, '0') + ':' + String((shared.S.min % 60) | 0).padStart(2, '0');
 const cast = () => [hero(), ...Object.keys(NPC).filter((id) => id != hero())];
 
+const PAGES = [
+  ['profile', 'Profile', 'people'],
+  ['quests', 'Quests', 'map'],
+  ['records', 'Records', 'learn'],
+];
+
+// Plaque with a coloured medal, its rank and a progress line.
+function medal(title, rank, note, pct, tone) {
+  const m = el('div', 'medal ' + tone);
+  m.innerHTML =
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><path class="rib" d="M19 34l-7 25 11-5 6 8 5-22zM45 34l7 25-11-5-6 8-5-22z"/>' +
+    '<circle class="rim" cx="32" cy="27" r="23"/><circle class="core" cx="32" cy="27" r="17"/>' +
+    '<path class="star" d="M32 15l3.500 8 8.500 1-6.500 5.500 2 8.500-7.500-4.500-7.500 4.500 2-8.500L20 24l8.500-1z"/></svg>';
+  const bar = el('div', 'bar');
+  const fill = el('i', 'xp');
+  fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  bar.append(fill);
+  m.append(el('strong', '', rank), el('span', 'what', title), bar, el('small', '', note));
+  return m;
+}
 const block = (title, ...nodes) => {
   const s = el('section', 'bsec');
   s.append(el('h4', '', title), ...nodes);
@@ -38,59 +59,51 @@ const rows = (list) => {
   }
   return d;
 };
-const ledger = (title, list) => block(title, rows(list));
-const hearts = (a) => {
-  const h = el('span', 'hearts');
-  for (const x of [0, 20, 40, 60, 80]) h.append(el('i', a > x ? 'on' : ''));
-  return h;
-};
-const gauge = (pct) => {
-  const b = el('div', 'bar'),
-    i = el('i');
-  i.style.width = Math.max(0, Math.min(100, pct)) + '%';
-  b.append(i);
-  return b;
-};
-const head = (title, note) => {
-  const d = el('div', 'jhead');
-  d.append(el('h3', '', title), el('span', '', note));
+const pills = (list) => {
+  const d = el('div', 'tags');
+  list.forEach((t) => d.append(el('span', 'pill', t)));
   return d;
 };
-function seal(label, value, ...nodes) {
-  const d = el('div', 'xprow'),
-    s = el('div', 'seal'),
-    t = el('div');
-  s.append(el('small', '', label), el('b', '', String(value)));
-  t.append(...nodes);
-  d.append(s, t);
-  return d;
+
+function idCard(id) {
+  const me = id == hero(),
+    c = el('div', 'idcard'),
+    t = el('div', 'idtext'),
+    xp = shared.S.xp,
+    a = me ? 0 : shared.S.friend[id] || 0;
+  const badge = el('div', 'lvl');
+  badge.append(el('small', '', me ? 'LV' : 'BOND'), el('b', '', me ? 1 + ((xp / 100) | 0) : bondLv(a)));
+  const bar = el('div', 'bar');
+  const fill = el('i', 'xp');
+  fill.style.width = (me ? xp % 100 : quizStats(id).pct) + '%';
+  bar.append(fill);
+  t.append(
+    el('h3', '', nameOf(id)),
+    el('div', 'sub', me ? (xp % 100) + ' / 100 XP to next level' : NPC[id].role + ' · ' + stage(a)),
+    bar,
+    pills(me ? ['Day ' + shared.S.day, clock(), '✦ ' + (shared.S.coins ?? 0) + ' coins'] : NPC[id].traits),
+  );
+  c.append(face(id, 'idpic'), badge, t);
+  return c;
 }
 
 function profilePage(right, id) {
-  if (id == hero()) {
-    const xp = shared.S.xp,
-      lv = 1 + ((xp / 100) | 0),
-      jp = jpRank().r,
+  const me = id == hero(),
+    medals = el('div', 'medals');
+  if (me) {
+    const done = Object.keys(NPC).reduce((n, k) => n + quizStats(k).done, 0),
+      total = Object.keys(NPC).reduce((n, k) => n + quizStats(k).total, 0),
       best = Math.max(0, ...Object.values(shared.S.friend || {})),
-      bonds = Object.keys(NPC)
-        .filter((k) => k != id)
-        .map((k) => {
-          const a = shared.S.friend[k] || 0,
-            b = el('button', 'bond');
-          b.append(el('strong', '', nameOf(k)), hearts(a), el('em', '', stage(a) + ' ' + signed(a)));
-          b.onclick = () => journal('profile', k);
-          return b;
-        });
+      jp = jpRank().r;
+    medals.append(
+      medal('Scholar', total ? Math.floor((done / total) * 100) + '%' : '0%', done + ' of ' + total + ' mastered', total ? (done / total) * 100 : 0, 'blue'),
+      medal('Japanese', jp[1], jp[2] + ' · ' + jpMastered() + ' items', Math.min(100, jpMastered()), 'red'),
+      medal('Friendship', stage(best), 'Best affection ' + signed(best), best, 'green'),
+    );
     right.append(
-      head(nameOf(id), 'Student record'),
-      seal('LEVEL', lv, gauge(xp % 100), el('span', '', (xp % 100) + ' / 100 XP to level ' + (lv + 1))),
+      idCard(id),
+      block('Current rank', medals),
       el('p', 'desc', TEXT.heroDesc[id] || NPC[id]?.desc || ''),
-      ledger('Current rank', [
-        ['Japanese', jp[1] + ' · ' + jp[2]],
-        ['Friendship', stage(best)],
-        ['Coins', shared.S.coins ?? 0],
-      ]),
-      block('Friendships', ...bonds),
     );
     return;
   }
@@ -99,61 +112,48 @@ function profilePage(right, id) {
     st = quizStats(id),
     talks = (CONVO[id] || []).filter((c) => !c.repair),
     seen = talks.filter((c) => (shared.S.convo[id] || {})[c.id]).length;
+  medals.append(
+    medal('Bond', 'Lv. ' + bondLv(a), 'Affection ' + signed(a), a, 'green'),
+    medal('Mastery', st.pct + '%', st.done + ' of ' + st.total + ' questions', st.pct, 'blue'),
+    medal('Stories', seen + '/' + talks.length, 'Topics shared', talks.length ? (seen / talks.length) * 100 : 0, 'red'),
+  );
   right.append(
-    head(n.name, stage(a)),
-    seal('BOND', bondLv(a), hearts(a), el('span', '', 'Affection ' + signed(a))),
+    idCard(id),
+    block('Your bond', medals),
     el('p', 'desc', n.desc),
     el('p', 'quote', n.motto),
-    ledger('About', [
-      ['Teaches', shared.learnLabel(id)],
-      ['Where', PLACE[place(id)] || '—'],
-      ['Traits', n.traits.join(', ')],
-      ['Likes', n.likes.join(', ')],
-      ['Dislikes', n.dislikes.join(', ')],
-      ['Mastery', st.done + ' of ' + st.total],
-      ['Stories shared', seen + ' of ' + talks.length],
-    ]),
+    block('Likes', pills(n.likes)),
+    block('Dislikes', pills(n.dislikes)),
+    block('Right now', rows([['Teaches', shared.learnLabel(id)], ['Where', PLACE[place(id)] || '—']])),
   );
 }
 
-function quest(title, done, pct, body) {
-  const d = el('details', 'quest'),
-    s = el('summary');
-  d.open = !done;
-  s.append(el('h4', '', title), el('span', 'stamp ' + (done ? 'done' : 'active'), done ? 'COMPLETE' : 'ACTIVE'));
-  d.append(s);
-  if (pct != null) d.append(gauge(pct));
-  d.append(body);
-  return d;
-}
-
 function questPage(right) {
-  const step = shared.S.step,
-    last = GOAL.length - 1,
-    list = el('ol', 'steps');
-  GOAL.slice(0, last).forEach((g, i) => list.append(el('li', i < step ? 'ok' : i == step ? 'now' : '', g)));
-  const daily = shared.S.sq.daily == shared.S.day;
+  const q = (title, body) => {
+    const d = el('div', 'quest');
+    d.append(iconEl('map'), block(title, body));
+    return d;
+  };
   right.append(
-    head('Quests', 'Day ' + shared.S.day),
-    quest(TEXT.questName, step >= last, (step / last) * 100, list),
-    quest('Stones of the Academy', false, null, shared.sqList()),
-    quest('Daily task', daily, null, el('div', 'qs', 'Study geology with Sora (+20 XP)')),
+    q(TEXT.questName, el('div', 'qs', (shared.S.step >= GOAL.length - 1 ? '☑ ' : '➜ ') + GOAL[shared.S.step])),
+    q('Stones of the Academy', shared.sqList()),
+    q('Daily task', el('div', 'qs', (shared.S.sq.daily == shared.S.day ? '☑' : '☐') + ' Study geology with Sora (+20 XP)')),
   );
 }
 
 function recordPage(right) {
-  const marks = el('div', 'marks');
-  for (const [name, got] of shared.achievementList()) marks.append(el('span', got ? 'mark got' : 'mark', (got ? '★ ' : '☆ ') + name));
   right.append(
-    head('Records', 'Day ' + shared.S.day + ' · ' + clock()),
-    rows([
-      ['Total XP', shared.S.xp],
-      ['Quizzes mastered', Object.keys(NPC).reduce((n, k) => n + quizStats(k).done, 0)],
-      ['Japanese mastered', jpMastered()],
-      ['Objects read', Object.keys(shared.S.read || {}).length + ' of ' + THINGS.filter((t) => t.pages).length],
-    ]),
-    ledger('Mastery', Object.keys(NPC).map((k) => [shared.learnLabel(k), quizStats(k).pct + '%'])),
-    block('Achievements', marks),
+    block(
+      'Academy records',
+      rows([
+        ['Total XP', shared.S.xp],
+        ['Day', shared.S.day + ' · ' + clock()],
+        ['Quizzes mastered', Object.keys(NPC).reduce((n, k) => n + quizStats(k).done, 0)],
+        ['Japanese mastered', jpMastered()],
+        ['Objects read', Object.keys(shared.S.read || {}).length + ' of ' + THINGS.filter((t) => t.pages).length],
+        ['Coins', shared.S.coins ?? 0],
+      ]),
+    ),
     block('In your bag', el('p', 'desc', shared.inv())),
   );
 }
@@ -161,28 +161,30 @@ function recordPage(right) {
 function journal(tab = 'profile', who, back) {
   const ids = cast(),
     id = ids.includes(who) ? who : hero(),
-    page = book(tab, 'journal');
+    page = book(id == hero() ? 'journal' : 'people', 'journal');
 
-  const left = el('div', 'lpage ' + tab),
-    frame = el('figure', 'portrait'),
-    strip = el('div', 'castrow');
-  frame.append(face(id, 'art'));
-  for (const other of ids) {
-    const b = el('button', other == id ? 'on' : '');
-    b.append(face(other, 'art'));
-    b.title = nameOf(other);
-    b.setAttribute('aria-label', nameOf(other));
-    b.setAttribute('aria-pressed', other == id);
-    b.onclick = () => journal('profile', other, back);
-    strip.append(b);
+  const rail = el('div', 'rail');
+  for (const [key, label, art] of PAGES) {
+    const b = el('button', key == tab ? 'on' : '');
+    b.append(iconEl(art), el('span', '', label));
+    b.onclick = () => journal(key, key == 'profile' ? id : undefined, back);
+    rail.append(b);
   }
+
+  const left = el('div', 'lpage'),
+    frame = el('figure', 'portrait'),
+    swap = el('button', 'swap');
+  frame.append(el('figcaption', '', nameOf(id)), face(id, 'art'));
+  swap.innerHTML = icon('switch') + '<span>Switch character</span>';
+  swap.setAttribute('aria-label', 'Switch character');
+  swap.onclick = () => journal('profile', ids[(ids.indexOf(id) + 1) % ids.length]);
   const actions = el('div', 'jactions');
   for (const [label, go] of [['Study Hall', () => shared.studyHall()], ['日本語', () => shared.japaneseHub()]]) {
     const b = el('button', '', label);
     b.onclick = go;
     actions.append(b);
   }
-  left.append(frame, el('h2', '', nameOf(id)), el('p', 'sub', NPC[id]?.role || 'Your story'), strip, actions);
+  left.append(frame, swap, actions);
   if (back) {
     const b = el('button', 'backtalk', '← Back to conversation');
     b.onclick = back;
@@ -193,8 +195,8 @@ function journal(tab = 'profile', who, back) {
   if (tab == 'quests') questPage(right);
   else if (tab == 'records') recordPage(right);
   else profilePage(right, id);
-  page.append(left, right);
-  shared.$('box').querySelector('.btabs .on').focus({ preventScroll: true });
+  page.append(rail, left, right);
+  page.querySelector('.rail .on').focus({ preventScroll: true });
 }
 
 function people() {

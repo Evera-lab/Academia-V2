@@ -15,7 +15,6 @@ function menu() {
   shared.$('title').hidden = false;
   const d = load();
   shared.$('t-cont').disabled = !d;
-  shared.$('t-cont').dataset.sub = d ? 'Day ' + d.day : 'No saved game';
 }
 shared.$('t-new').onclick = () => {
   shared.$('title').hidden = true;
