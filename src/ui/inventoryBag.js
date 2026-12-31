@@ -1,3 +1,4 @@
+import { iconData } from './gameIcons.js';
 import { shared } from '../core/shared.js';
 import { NPC } from '../data/characters.js';
 import { talk, mood } from '../characters/affectionAndTalk.js';
@@ -15,8 +16,7 @@ shared.getBiscuits = getBiscuits;
 shared.getPebble = getPebble;
 
 // ===== Bag: stores quest items, samples, study badges and gifts =====
-const BAG_SLOTS = 24,
-  O_ = '#1b1a33';
+const BAG_SLOTS = 24;
 export const ITEMS = {
   crest: {
     n: 'Academy Crest',
@@ -109,155 +109,8 @@ export const ITEMS = {
     d: 'Mastery charm from Aressaga. You finished every Architecture lesson.',
   },
 };
-const ICONS = {
-  crest: (R) => {
-    R(3, 2, 10, 9, O_);
-    R(4, 3, 8, 7, '#c9a35c');
-    R(5, 11, 6, 2, O_);
-    R(6, 11, 4, 1, '#c9a35c');
-    R(7, 4, 2, 6, '#26397a');
-    R(5, 6, 6, 2, '#26397a');
-  },
-  granite: (R) => {
-    R(3, 6, 10, 7, O_);
-    R(4, 5, 8, 7, '#8b8794');
-    R(5, 6, 3, 2, '#b5b1bd');
-    R(9, 9, 2, 2, '#5d5967');
-    R(6, 10, 2, 1, '#5d5967');
-  },
-  quartz: (R) => {
-    R(5, 3, 6, 11, O_);
-    R(6, 2, 4, 2, O_);
-    R(6, 3, 4, 10, '#dff4ff');
-    R(7, 4, 1, 8, '#fff');
-    R(9, 6, 1, 7, '#a9d4ea');
-  },
-  limestone: (R) => {
-    R(3, 5, 10, 8, O_);
-    R(4, 6, 8, 6, '#d9ceb0');
-    R(6, 7, 4, 1, '#9b8e6a');
-    R(5, 8, 1, 3, '#9b8e6a');
-    R(6, 11, 4, 1, '#9b8e6a');
-    R(9, 8, 1, 3, '#9b8e6a');
-    R(7, 9, 2, 1, '#9b8e6a');
-  },
-  geode: (R) => {
-    R(3, 4, 10, 9, O_);
-    R(4, 5, 8, 7, '#6a4b8a');
-    R(5, 6, 6, 5, '#b98be0');
-    R(6, 7, 4, 3, '#efd8ff');
-    R(7, 8, 2, 1, '#fff');
-  },
-  ink: (R) => {
-    R(5, 7, 6, 7, O_);
-    R(6, 8, 4, 5, '#2a3d8f');
-    R(7, 4, 2, 3, O_);
-    R(7, 5, 2, 1, '#c9a35c');
-    R(7, 2, 2, 2, '#e8e0d0');
-    R(7, 10, 1, 1, '#bcd0ff');
-  },
-  flower: (R) => {
-    R(7, 8, 2, 6, '#3d8f4a');
-    R(7, 3, 2, 2, '#d8b0ff');
-    R(7, 7, 2, 2, '#d8b0ff');
-    R(5, 5, 2, 2, '#d8b0ff');
-    R(9, 5, 2, 2, '#d8b0ff');
-    R(7, 5, 2, 2, '#ffe08a');
-    R(9, 11, 3, 2, '#3d8f4a');
-  },
-  swatch: (R) => {
-    R(2, 4, 12, 9, O_);
-    R(3, 5, 2, 7, '#1f5d86');
-    R(5, 5, 2, 7, '#e8c77b');
-    R(7, 5, 2, 7, '#c9604a');
-    R(9, 5, 2, 7, '#6fa07a');
-    R(11, 5, 2, 7, '#e9e0d0');
-  },
-  biscuits: (R) => {
-    R(3, 6, 10, 6, O_);
-    R(4, 7, 8, 4, '#d9a35c');
-    R(5, 8, 1, 1, '#7a4a1a');
-    R(8, 9, 1, 1, '#7a4a1a');
-    R(10, 8, 1, 1, '#7a4a1a');
-  },
-  pebble: (R) => {
-    R(3, 6, 10, 8, '#2c8d7c55');
-    R(4, 7, 8, 6, O_);
-    R(5, 6, 6, 6, '#5ee0c2');
-    R(6, 7, 2, 2, '#c8fff0');
-  },
-  b_math: (R) => {
-    R(2, 3, 12, 10, O_);
-    R(3, 4, 10, 8, '#7a4a1a');
-    R(3, 6, 10, 1, '#e8c77b');
-    R(3, 9, 10, 1, '#e8c77b');
-    R(5, 5, 2, 2, '#e0596b');
-    R(9, 5, 2, 2, '#e0596b');
-    R(7, 8, 2, 2, '#7fb4ff');
-    R(4, 10, 2, 2, '#7fb4ff');
-  },
-  b_english: (R) => {
-    for (let i = 0; i < 9; i++) {
-      R(4 + i, 11 - i, 3, 2, O_);
-      R(4 + i, 11 - i, 2, 1, '#f4ead5');
-    }
-    R(3, 12, 2, 2, '#c9a35c');
-    R(10, 3, 3, 3, O_);
-    R(11, 4, 1, 1, '#f4ead5');
-  },
-  b_japan: (R) => {
-    R(3, 7, 10, 5, O_);
-    R(4, 8, 8, 3, '#fff7ea');
-    R(6, 3, 2, 5, O_);
-    R(6, 4, 1, 3, '#fff7ea');
-    R(11, 6, 3, 2, O_);
-    R(11, 7, 2, 1, '#e0594b');
-    R(7, 9, 3, 1, '#e0594b');
-  },
-  b_science: (R) => {
-    R(5, 2, 6, 2, O_);
-    R(6, 4, 4, 3, O_);
-    R(4, 7, 8, 7, O_);
-    R(5, 8, 6, 5, '#6fcf7c');
-    R(6, 4, 4, 3, '#cfe8ff');
-    R(7, 10, 2, 2, '#c8ffd0');
-  },
-  b_geology: (R) => {
-    R(7, 5, 2, 9, '#7a4a1a');
-    R(3, 3, 10, 3, O_);
-    R(4, 4, 8, 1, '#a0a0b0');
-  },
-  b_design: (R) => {
-    R(2, 3, 12, 10, O_);
-    R(3, 4, 10, 8, '#efe4d0');
-    R(4, 5, 3, 3, '#1f5d86');
-    R(8, 5, 3, 3, '#c9604a');
-    R(4, 9, 3, 2, '#6fa07a');
-    R(8, 9, 3, 2, '#e8c77b');
-  },
-  b_arch: (R) => {
-    R(7, 2, 2, 3, '#c9a35c');
-    for (let i = 0; i < 8; i++) {
-      R(7 - (i >> 1), 4 + i, 2, 2, '#c9a35c');
-      R(7 + (i >> 1), 4 + i, 2, 2, '#c9a35c');
-    }
-    R(7, 7, 2, 2, O_);
-  },
-};
-const _ic = {};
-export function iconUrl(id) {
-  if (_ic[id]) return _ic[id];
-  const c = document.createElement('canvas');
-  c.width = c.height = 16;
-  const x = c.getContext('2d');
-  try {
-    ICONS[id]((a, b, w, h, col) => {
-      x.fillStyle = col;
-      x.fillRect(a, b, w, h);
-    });
-  } catch (e) {}
-  return (_ic[id] = c.toDataURL());
-}
+// 'crest' is already the menu shield, so the bag item has its own name.
+export const iconUrl = (id) => iconData(id == 'crest' ? 'i_crest' : id);
 const bagOf = () => shared.S.bag || (shared.S.bag = {});
 export const bagCount = (id) => bagOf()[id] || 0;
 const bagFull = (id) =>

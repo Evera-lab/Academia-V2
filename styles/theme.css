@@ -118,3 +118,26 @@ button{background:var(--navy);border:1px solid var(--brass);border-radius:3px;bo
 #learn .lr.pq>.lh,#learn .lr.pq>.lm{box-sizing:border-box}
 #pad.joystick.free{pointer-events:none;opacity:.45}
 #box .switch{min-height:0;height:30px;flex:none;border-radius:20px}
+
+/* Day and quest panel: tap to minimize */
+#game #info{position:relative;pointer-events:auto;cursor:pointer;white-space:pre-line;padding-right:34px}
+#game #info::after{content:'▴';position:absolute;top:8px;right:11px}
+#game #info.min{height:calc(1.5em + 10px);overflow:hidden;padding-bottom:0}
+#game #info.min::after{content:'▾'}
+/* Zoom and weather use the same line icons as the menu */
+#zoom button,#zoom #sky button{color:#f2d38a}
+#zoom #sky button[aria-pressed='true']{color:inherit}
+.sky-icon{display:inline-flex;vertical-align:middle}
+#skyb .gi{width:28px;height:28px}
+#sky .gi{width:20px;height:20px;margin-right:4px}
+/* Talking: put the HUD away so it does not show through */
+body:has(#modal.talk:not([hidden])) #hud{visibility:hidden}
+/* Phone held sideways: compact box on the left, whole portrait beside it */
+@media (orientation:landscape) and (max-height:520px){
+  #modal.talk{justify-content:flex-start;padding:8px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px))}
+  #modal.talk #box.vn.vn{width:64%;max-height:72%;padding:10px 14px;gap:6px}
+  #modal.talk #box.vn h2{font-size:18px;padding-bottom:3px}
+  #modal.talk #box.vn p{font-size:15px;line-height:1.4}
+  #modal.talk #box.vn>button{min-height:36px;padding:6px 11px;font-size:13px}
+  #modal.talk #box.vn.vn>img{right:0;bottom:0;height:94%;max-width:34%;object-fit:contain;object-position:bottom}
+}

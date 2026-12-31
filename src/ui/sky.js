@@ -1,5 +1,6 @@
 import { shared } from '../core/shared.js';
 import { sky } from '../world/seasonalMap.js';
+import { icon } from './gameIcons.js';
 
 // Panel for changing the game clock, the season and the weather.
 const save = (k, v) => {
@@ -12,12 +13,12 @@ try {
 } catch (e) {}
 
 const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
-const icon = (name) => el('img', { src: 'assets/ui/icons/' + name + '.webp', alt: '' });
+const glyph = (name) => el('span', { className: 'sky-icon', innerHTML: icon(name) });
 const WEATHER = { auto: 'partly', clear: 'sun', rain: 'rain', snow: 'snow', fog: 'fog' };
 const open = el('button', { id: 'skyb', title: 'Time and weather' });
 open.setAttribute('aria-label', open.title);
 // The button shows the icon of the chosen weather.
-const face = icon(WEATHER[sky.weather]);
+const face = glyph(WEATHER[sky.weather]);
 open.append(face);
 const panel = el('div', { id: 'sky', hidden: true });
 
@@ -43,7 +44,7 @@ const row = (items, isOn, choose, icons) => {
   const div = el('div', { className: 'row' });
   const buttons = items.map(([label, value]) => {
     const b = el('button', { textContent: label });
-    if (icons?.[value]) b.prepend(icon(icons[value]));
+    if (icons?.[value]) b.prepend(glyph(icons[value]));
     b.onclick = () => {
       choose(value);
       mark();
@@ -81,7 +82,7 @@ const weathers = row(
   (v) => sky.weather == v,
   (v) => {
     sky.weather = v;
-    face.src = icon(WEATHER[v]).src;
+    face.innerHTML = icon(WEATHER[v]);
     save('weather', v);
   },
   WEATHER,
