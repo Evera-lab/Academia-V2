@@ -73,3 +73,4 @@ import './ui/worldMap.js';
 import './ui/settings.js';
 import './ui/titleScreen.js';
 import './quests/chapter01.js';
+import './events/newYear.js';

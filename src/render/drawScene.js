@@ -164,6 +164,7 @@ export function draw() {
   g.fillRect(cx, cy, vw, vh);
   g.globalCompositeOperation = 'source-over';
   if ((shared.inTown() || shared.S.area == 'lower') && night) townLamps(g, night, shared.last);
+  shared.nyDraw?.(g, cx, cy, vw, vh);
 }
 export function characterName(id) {
   return id == 'me' ? 'New student' : id == 'aressaga' ? 'Aressaga' : NPC[id].name;
