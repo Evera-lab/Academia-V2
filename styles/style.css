@@ -572,59 +572,10 @@ button {
   margin: 6px auto;
   padding: 4px 16px;
 }
-/* Title screen */
+/* Title screen: layout and buttons live in game.css */
 #title {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3vh;
-  overflow: hidden;
-}
-#title .bg {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(#15142866, #151428ee),
-    url(../assets/maps/academy/css-title-bg.webp) center/cover;
-  animation: drift 30s ease-in-out infinite alternate;
-}
-#title img {
-  position: relative;
-  width: min(640px, 92%, 100vh);
-}
-#title nav {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: min(260px, 70%);
-}
-#title button {
-  background: #232445e6;
-  letter-spacing: 0.06em;
-}
-#title button:hover:enabled,
-#title button:focus-visible {
-  background: #c9a35c;
-  color: #1b1430;
-  outline: 2px solid #fff0bd;
-}
-#title button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-@keyframes drift {
-  to {
-    transform: scale(1.08);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #title .bg {
-    animation: none;
-  }
 }
 /* Bottom dialogue panel */
 #modal.talk {

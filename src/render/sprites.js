@@ -1,5 +1,7 @@
 import { shared } from '../core/shared.js';
 import { pics, g } from '../core/state.js';
+import { NPCS } from '../data/npcs.js';
+import { animate } from '../npc/animator.js';
 
 export function tinted(img, color) {
   const c = document.createElement('canvas');
@@ -17,34 +19,17 @@ export function tinted(img, color) {
   return c;
 }
 export function actor(a, set, name) {
-  const [dx, dy] = a.dir,
-    n = a.t | 0,
-    mv = dx || dy;
-  let f = 'down0';
-  if (dx) f = 'side' + (n % (set.sides || 4));
-  else if (dy < 0) f = 'up0';
-  let im = set[f];
-  if (!dx && dy && set.dnW && a.t)
-    im = (dy < 0 ? set.upW : set.dnW)[n % (dy < 0 ? set.upW : set.dnW).length];
-  if (set === pics.aressaga && !mv && set.idle)
-    im = set.idle[Math.floor(shared.last / 480) % set.idle.length];
-  // Evelyn stands still and blinks every few seconds.
-  if (set === pics.evelyn && !mv) {
-    const t = performance.now() % 4200;
-    im = set.idle[t < 3760 ? 0 : 1 + Math.min(3, ((t - 3760) / 110) | 0)];
-  }
-  if (set === pics.yuwanda && !mv) {
-    const t = performance.now();
-    // Violin: bow back and forth. Idle: two poses with a short blink.
-    im = a.play
-      ? set.violin[[0, 1, 2, 1, 0, 3][Math.floor(t / 420) % 6]]
-      : set.idle[t % 4800 < 2000 ? 0 : t % 4800 < 2180 ? 2 : t % 4800 < 3600 ? 1 : 3];
-  }
-  if (set === pics.sora && !mv && shared.SI.act) im = shared.soraImg();
-  if (set === pics.vermonte && shared.S.hero != 'vermonte' && !mv && shared.VW > 0 && shared.VN % 2)
-    im = set.read;
-  else if (set === pics.vermonte && !mv) im = shared.vermonteIdle(set);
-  const sc = im.sc || 0.21;
+  // Special poses that depend on game state.
+  let pose = null;
+  const id = Object.keys(pics).find((k) => pics[k] === set),
+    art = NPCS[id]?.poses?.[a.state]; // path into the sprite set, e.g. 'pose.book'
+  if (art) pose = art.split('.').reduce((o, k) => o?.[k], set);
+  if (set === pics.sora && shared.SI.act) pose = shared.soraImg();
+  const
+    v = animate(id, a, set, performance.now(), pose),
+    im = v.image,
+    sc = v.scale,
+    [ax, ay] = v.anchor;
   g.fillStyle = 'rgba(35,20,45,.22)';
   g.beginPath();
   g.ellipse(a.x, a.y - 1, 23, 8, 0, 0, 7);
@@ -55,14 +40,14 @@ export function actor(a, set, name) {
   g.fill();
   g.save();
   g.translate(a.x, a.y - (set.smooth ? 0 : Math.abs(Math.sin((a.t * Math.PI) / 2)) * 3));
-  if (dx < 0) g.scale(-1, 1);
+  if (v.flip) g.scale(-1, 1);
   {
     const w = im.width * sc,
       t = im.height * sc;
     g.imageSmoothingEnabled = true;
     g.imageSmoothingQuality = 'high';
-    if (!dx && dy && !set.dnW) stride(im, a.t, w, t);
-    else g.drawImage(im, -w / 2, -t, w, t);
+    if (v.stride) stride(im, a.t, w, t);
+    else g.drawImage(im, -w * ax, -t * ay, w, t);
     g.imageSmoothingEnabled = false;
   }
   g.restore();
@@ -73,7 +58,7 @@ export function actor(a, set, name) {
     g.strokeStyle = '#1b1a33';
     g.fillStyle = '#fff';
     g.font = '14px Georgia';
-    const ly = a.y - im.height * sc - 4;
+    const ly = a.y - im.height * sc * ay - 4;
     g.strokeText(name, a.x, ly);
     g.fillText(name, a.x, ly);
   }

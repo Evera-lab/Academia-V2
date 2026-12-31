@@ -1,41 +1,26 @@
 import { shared } from './shared.js';
-import { townPath, inside } from '../world/collisionAndObjects.js';
-import { WALK, SOLID } from '../world/mapLayout.js';
+import { staticWalkable } from '../world/collisionAndObjects.js';
+import { areaSize } from '../world/townAndTravel.js';
 
 // Click-to-move: A* over a 10px grid of the static walkable area, then line-of-sight smoothing.
 const CS = 10;
-shared.GW = Math.ceil(shared.MW / CS);
-shared.GH = Math.ceil(shared.MH / CS);
-const wk = (x, y) =>
-  townPath(x, y) ||
-  ((shared.rooms[shared.S.area]
-    ? shared.im(x, y)
-    : shared.S.area == 'witch'
-    ? shared.wm(x, y)
-    : shared.S.area == 'dorm'
-    ? shared.dm(x, y)
-    : shared.S.area == 'cottage'
-    ? shared.cm(x, y)
-    : shared.S.area == 'house'
-    ? shared.hm(x, y)
-    : shared.S.area == 'lower'
-    ? shared.lm(x, y)
-    : shared.S.area == 'forest'
-      ? shared.fm(x, y)
-      : WALK.some((r) => inside(r, x, y))) &&
-    !SOLID.some((r) => inside(r, x, y, 8)));
-export function route(tx, ty) {
-  const ok = (i, j) => wk(i * CS + CS / 2, j * CS + CS / 2),
+
+export function route(tx, ty, from0 = shared.S, area = shared.S.area || 'hall') {
+  const [W, H] = areaSize(area),
+    GW = Math.ceil(W / CS),
+    GH = Math.ceil(H / CS),
+    wk = (x, y) => staticWalkable(x, y, area),
+    ok = (i, j) => wk(i * CS + CS / 2, j * CS + CS / 2),
     cl = (v, m) => Math.min(m - 1, Math.max(0, (v / CS) | 0)),
-    key = (i, j) => j * shared.GW + i;
-  const si = cl(shared.S.x, shared.GW),
-    sj = cl(shared.S.y, shared.GH);
-  let ti = cl(tx, shared.GW),
-    tj = cl(ty, shared.GH);
+    key = (i, j) => j * GW + i;
+  const si = cl(from0.x, GW),
+    sj = cl(from0.y, GH);
+  let ti = cl(tx, GW),
+    tj = cl(ty, GH);
   if (!ok(ti, tj)) {
     let b = 1e9;
-    for (let j = 0; j < shared.GH; j++)
-      for (let i = 0; i < shared.GW; i++)
+    for (let j = 0; j < GH; j++)
+      for (let i = 0; i < GW; i++)
         if (ok(i, j)) {
           const d = Math.hypot(i * CS + 5 - tx, j * CS + 5 - ty);
           if (d < b) {
@@ -78,8 +63,8 @@ export function route(tx, ty) {
       if (
         ni < 0 ||
         nj < 0 ||
-        ni >= shared.GW ||
-        nj >= shared.GH ||
+        ni >= GW ||
+        nj >= GH ||
         done.has(nk) ||
         !ok(ni, nj) ||
         (a && b && !(ok(i + a, j) && ok(i, j + b)))
@@ -108,7 +93,7 @@ export function route(tx, ty) {
     return true;
   };
   const out = [];
-  let cur = [shared.S.x, shared.S.y],
+  let cur = [from0.x, from0.y],
     k = 0;
   while (k < p.length) {
     let m = k;

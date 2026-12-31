@@ -1,3 +1,4 @@
+import { NPCS } from '../data/npcs.js';
 import { shared } from '../core/shared.js';
 import { PATH, HUB, PLACE } from '../world/mapLayout.js';
 import { place, spots } from '../core/state.js';
@@ -9,7 +10,7 @@ shared.yuwandaDue = () => place('yuwanda');
 // Midday event: Yuwanda walks from the Academy to the Ancient Tree and plays the violin there.
 // The hours are set in NPC.yuwanda.sch (yuwanda.js): the schedule entry named 'tree'.
 PLACE.tree = 'Ancient Forest, under the Ancient Tree';
-const SPEED = 90;
+const SPEED = NPCS.yuwanda.speed;
 
 // The way from the hall to the tree, map by map. A change of map is a doorway.
 const TRIP = [

@@ -7,8 +7,6 @@ import { QUIZ } from '../data/quizzes.js';
 import { pics } from '../core/state.js';
 import { tinted } from '../render/sprites.js';
 
-shared.vermonteStep = vermonteStep;
-
 // Vermonte: criminologist who patrols the outdoor town.
 IMG.vermonte_down0 = 'assets/characters/vermonte/sprites/vermonte_down0.png';
 IMG.vermonte_up0 = 'assets/characters/vermonte/sprites/vermonte_up0.png';
@@ -132,47 +130,6 @@ QUIZ.vermonte = {
     },
   ],
 };
-const VP = [
-  [600, 450],
-  [800, 480],
-  [830, 600],
-  [800, 480],
-];
-shared.VI = 0;
-shared.VW = 0;
-shared.VN = 0;
-function vermonteStep(dt) {
-  const p = shared.people.vermonte;
-  if (!p) return;
-  p.dir = [0, 0];
-  if (!shared.inTown() || Math.hypot(p.x - shared.S.x, p.y - shared.S.y) < 80) {
-    p.t = 0;
-    return;
-  }
-  if (shared.VW > 0) {
-    shared.VW -= dt;
-    p.t = 0;
-    return;
-  }
-  const w = VP[shared.VI],
-    ex = w[0] - p.x,
-    ey = w[1] - p.y,
-    d = Math.hypot(ex, ey),
-    s = 60 * dt;
-  if (d <= s) {
-    p.x = w[0];
-    p.y = w[1];
-    shared.VI = (shared.VI + 1) % VP.length;
-    shared.VW = 6;
-    shared.VN++;
-    p.t = 0;
-  } else {
-    p.x += (ex / d) * s;
-    p.y += (ey / d) * s;
-    p.dir = Math.abs(ex) * 2 > Math.abs(ey) ? [Math.sign(ex), 0] : [0, Math.sign(ey)];
-    p.t += dt * 8;
-  }
-}
 const vface = (k) => {
   pics.vermonte.cur = k ? pics.vermonte.exp[k] : null;
 };
@@ -181,7 +138,7 @@ export function buildVermonte(raw) {
   const P = pics.vermonte,
     T = (k) => {
       const c = tinted(raw['vermonte_' + k]);
-      c.sc = (k == 'read' ? 94 : k == 'up0' ? 109 : 111) / c.height;
+      c.sc = (k == 'read' ? 88 : k == 'up0' ? 102 : 104) / c.height;
       return c;
     };
   P.sides = 5;

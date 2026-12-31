@@ -6,6 +6,7 @@ import {
   learnExit,
   lsDone,
   lstars,
+  bigStars,
   learnSlides,
 } from './learningStudio.js';
 import { SUBJ } from '../data/courseContent.js';
@@ -381,7 +382,7 @@ shared.learnEnd = function () {
   const m = shared.el('div', 'lm'),
     c = shared.el('div', 'lres');
   c.append(
-    shared.el('div', 'big', lstars(stars)),
+    bigStars(r, stars),
     shared.el('h2', '', D.done[stars - 1]),
     shared.el(
       'p',

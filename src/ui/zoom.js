@@ -16,6 +16,7 @@ const set = (z) => {
   } catch (e) {}
 };
 set(saved);
+shared.setZoom = set;
 
 // Magnifier icons drawn in the gold-and-navy style of the icon sheet.
 const lens = (mark) =>

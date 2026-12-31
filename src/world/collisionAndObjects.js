@@ -1,6 +1,5 @@
 import { shared } from '../core/shared.js';
-import { WALK, SOLID } from './mapLayout.js';
-import { folk } from './townAndTravel.js';
+import { folk, AREAS } from './townAndTravel.js';
 import { NOTES } from '../data/story.js';
 
 export const inside = (r, x, y, m = 0) =>
@@ -78,33 +77,27 @@ const TOWNPATHS = [
     [1225, 132],
   ],
 ];
-export const townPath = (x, y) =>
-  shared.S.area == 'town' &&
+const onTownPath = (x, y) =>
   TOWNPATHS.some((q) =>
     q.reduce((c, [ax, ay], i, p) => {
       const [bx, by] = p[(i + 1) % p.length];
       return ay > y != by > y && x < ax + ((bx - ax) * (y - ay)) / (by - ay) ? !c : c;
     }, false),
   );
+// Walls and furniture only, for any area (not just the one the player is in).
+export function staticWalkable(x, y, area = shared.S.area || 'hall') {
+  if (area == 'town' && onTownPath(x, y)) return true;
+  const mask = { witch: shared.wm, dorm: shared.dm, cottage: shared.cm, house: shared.hm, lower: shared.lm, forest: shared.fm }[area],
+    ground = shared.rooms[area]
+      ? shared.im(x, y, area)
+      : mask
+        ? mask(x, y)
+        : AREAS[area].walk.some((r) => inside(r, x, y));
+  return ground && !AREAS[area].solid.some((r) => inside(r, x, y, 8));
+}
 export function walkable(x, y) {
   return (
-    (townPath(x, y) ||
-      ((shared.rooms[shared.S.area]
-        ? shared.im(x, y)
-        : shared.S.area == 'witch'
-        ? shared.wm(x, y)
-        : shared.S.area == 'dorm'
-    ? shared.dm(x, y)
-    : shared.S.area == 'cottage'
-    ? shared.cm(x, y)
-    : shared.S.area == 'house'
-    ? shared.hm(x, y)
-    : shared.S.area == 'lower'
-        ? shared.lm(x, y)
-        : shared.S.area == 'forest'
-          ? shared.fm(x, y)
-          : WALK.some((r) => inside(r, x, y))) &&
-        !SOLID.some((r) => inside(r, x, y, 8)))) &&
+    staticWalkable(x, y) &&
     !Object.values(folk()).some((p) => {
       const d = Math.hypot(p.x - x, p.y - y);
       return d < 28 && d < Math.hypot(p.x - shared.S.x, p.y - shared.S.y);
@@ -136,7 +129,3 @@ export function read(t, i = 0) {
     [...b, ['Close', shared.resume]],
   );
 }
-export const near = () =>
-  Object.keys(folk()).find(
-    (id) => Math.hypot(shared.people[id].x - shared.S.x, shared.people[id].y - shared.S.y) < 70,
-  );

@@ -5,6 +5,7 @@ const talkTo = shared.interact,
   backToGame = shared.resume;
 shared.interact = (id) => {
   shared.$('modal').classList.add('talk');
+  shared.talkId = id;
   talkTo(id);
 };
 shared.resume = () => {

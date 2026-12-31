@@ -48,10 +48,13 @@ export const folk = () =>
       ([id, p]) => (shared.S.area || 'hall') == (p.area || (id == 'vermonte' ? 'town' : 'hall')),
     ),
   );
+export const areaSize = (a) => [
+  a == 'tunnel' ? 806 : a == 'witch' ? 2560 : a == 'lower' ? 2160 : shared.rooms[a] ? shared.rooms[a].w : a == 'dorm' ? 2341 : 1672,
+  a == 'tunnel' ? 768 : a == 'witch' || a == 'lower' ? 1440 : shared.rooms[a] ? shared.rooms[a].h : a == 'dorm' ? 1317 : 941,
+];
 export function setArea(a) {
   shared.S.area = a;
-  shared.MW = a == 'tunnel' ? 806 : a == 'witch' ? 2560 : a == 'lower' ? 2160 : shared.rooms[a] ? shared.rooms[a].w : a == 'dorm' ? 2341 : 1672;
-  shared.MH = a == 'tunnel' ? 768 : a == 'witch' || a == 'lower' ? 1440 : shared.rooms[a] ? shared.rooms[a].h : a == 'dorm' ? 1317 : 941;
+  [shared.MW, shared.MH] = areaSize(a);
   shared.GW = Math.ceil(shared.MW / 10);
   shared.GH = Math.ceil(shared.MH / 10);
   WALK.splice(0, WALK.length, ...AREAS[a].walk);
