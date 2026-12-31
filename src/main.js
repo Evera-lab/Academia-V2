@@ -67,3 +67,7 @@ import './world/christmas.js';
 import './core/autosave.js';
 import './ui/music.js';
 import './ui/dragPanel.js';
+import './ui/journalBook.js';
+import './ui/worldMap.js';
+import './ui/settings.js';
+import './ui/titleScreen.js';

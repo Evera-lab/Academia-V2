@@ -78,10 +78,13 @@ song.onplay = song.onpause = () => {
   bubble.classList.toggle('on', !song.paused);
 };
 slider.value = volume;
-slider.oninput = () => {
-  song.volume = +slider.value;
-  try { localStorage.setItem('academia_volume', slider.value); } catch (e) {}
+// Also used by the Settings window: call with no value to read the volume.
+shared.volume = (v) => {
+  if (v === undefined) return song.volume;
+  song.volume = slider.value = v;
+  try { localStorage.setItem('academia_volume', v); } catch (e) {}
 };
+slider.oninput = () => shared.volume(+slider.value);
 
 // Muncul saat event dimulai (pop up terbuka sekali), hilang dan berhenti saat main biasa.
 let greeted = false, resume = false;

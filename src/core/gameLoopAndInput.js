@@ -97,5 +97,4 @@ cv.addEventListener('pointerdown', (e) => {
   }
 });
 shared.$('act').onclick = act;
-shared.$('jb').onclick = () => shared.run && shared.journal();
 shared.$('mb').onclick = () => shared.run && shared.pause();

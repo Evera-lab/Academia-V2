@@ -83,16 +83,21 @@ shared.padSync = () => {
   }
 };
 shared.controlsName = () => NAMES[mode];
+shared.controlModes = NAMES;
+shared.controlsMode = () => mode;
+shared.setControls = (id) => {
+  mode = id;
+  try {
+    localStorage.setItem(KEY, id);
+  } catch (e) {}
+  build();
+};
 shared.controlsMenu = () =>
   shared.show('Controls', 'Tap to walk always works. Choose an extra control:', [
     ...Object.entries(NAMES).map(([id, name]) => [
       (id == mode ? '✓ ' : '') + name,
       () => {
-        mode = id;
-        try {
-          localStorage.setItem(KEY, id);
-        } catch (e) {}
-        build();
+        shared.setControls(id);
         shared.controlsMenu();
       },
     ]),

@@ -15,7 +15,6 @@ function menu() {
   shared.$('title').hidden = false;
   const d = load();
   shared.$('t-cont').disabled = !d;
-  (d ? shared.$('t-cont') : shared.$('t-new')).focus();
 }
 shared.$('t-new').onclick = () => {
   shared.$('title').hidden = true;
@@ -32,6 +31,6 @@ shared.$('t-how').onclick = () =>
   shared.show(
     'How to Play',
     TEXT.controls +
-      '\nF: talk or read · J: journal · C: people · B: bag · L: study hall · K: Japanese · Esc: pause',
+      '\nF: talk or read · J: journal · M: map · C: people · B: bag · L: study hall · K: Japanese · Esc: pause',
     [['Back', () => (shared.$('modal').hidden = true)]],
   );
