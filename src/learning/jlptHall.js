@@ -143,6 +143,8 @@ function draw(lv, sec, n) {
   return out;
 }
 
+export { draw, level };
+
 function prog() {
   const P = (shared.S.jlpt = shared.S.jlpt || {});
   P.lv = P.lv || 'N5';
@@ -169,6 +171,7 @@ function record(x, ok) {
     if (keys.length > 200) delete P.miss[keys[0]];
   }
   shared.S.jp.total++;
+  shared.gm?.learn(x, ok);
   keep();
 }
 
@@ -187,6 +190,7 @@ const stopTimer = () => clearInterval(timer);
 const panel = (title, build, btns) => {
   stopTimer();
   shared.jpPanel(title, build, btns);
+  shared.$('box').classList.add('jlpt');
 };
 const close = () => {
   stopTimer();
@@ -196,6 +200,20 @@ const close = () => {
 const missed = (lv) => Object.values(prog().miss).filter((x) => x.lv == lv);
 const pct = (s) => (s && s[1] ? Math.round((100 * s[0]) / s[1]) + '%' : '–');
 
+// Seal character and short English name for each section card.
+const SEAL = { 読: 'book', 書: 'pencil', 語: 'books', 文: 'scroll', 並: 'chart', 解: 'book', 聴: 'bell', 試: 'calendar', 混: 'gift', 道: 'house' };
+const RANK = { N5: '入門', N4: '初級', N3: '中級', N2: '上級', N1: '達人' };
+
+function card(cls, seal, name, sub, go) {
+  const t = el('button', cls);
+  const mark = SEAL[seal]
+    ? Object.assign(el('img', 'jseal'), { src: globalThis.ICONS?.[SEAL[seal]] || 'assets/ui/tea/' + SEAL[seal] + '.png', alt: '' })
+    : el('span', 'jseal', seal);
+  t.append(mark, el('span', 'jname', name), el('span', 'jen', sub));
+  t.onclick = go;
+  return t;
+}
+
 function hall() {
   const P = prog(),
     lv = P.lv,
@@ -203,40 +221,45 @@ function hall() {
   panel(
     'JLPT Hall · ' + lv,
     (b) => {
+      // Level cards: the chosen one lights up. The count is sections tried out of all.
       const tabs = el('div', 'jlv');
       Object.keys(DATA).forEach((k) => {
-        const t = el('button', k == lv ? 'go' : '', k);
-        t.setAttribute('aria-pressed', k == lv);
-        t.onclick = () => {
+        const done = Object.keys(SECTIONS).filter((s) => P.stat[k + s]).length;
+        const t = card('jpath', k, RANK[k], done + '/' + Object.keys(SECTIONS).length, () => {
           P.lv = k;
           keep();
           hall();
-        };
+        });
+        t.setAttribute('aria-pressed', k == lv);
         tabs.append(t);
       });
       b.append(tabs);
+      b.append(card('jtile', '道', '学習の道', 'Daily challenge, games, streak', () => shared.gm.dash()));
       b.append(el('div', 'jstats', P.best[lv] != null ? 'Best mini mock: ' + P.best[lv] + '%' : 'No mini mock taken yet'));
-      const mock = el('button', 'go', '⏱ Mini mock test (timed, score at the end)');
-      mock.onclick = () => startMock(lv);
-      const mix = el('button', '', '🎲 Mixed practice · 20 questions');
-      mix.onclick = () => {
+
+      const main = el('div', 'jduo');
+      const mixed = () => {
         const n = { read: 3, write: 3, vocab: 4, grammar: 5, order: 2, reading: 1, listening: 2 };
-        practice(lv, shuffle(Object.keys(n).flatMap((s) => draw(lv, s, n[s]))), 'Mixed', () => mix.onclick());
+        practice(lv, shuffle(Object.keys(n).flatMap((s) => draw(lv, s, n[s]))), 'Mixed', mixed);
       };
-      b.append(mock, mix);
-      b.append(el('p', 'sub', 'Practise one section (your accuracy is shown)'));
-      const grid = el('div', 'opts grid');
+      main.append(
+        card('jtile', '試', '模擬試験', 'Mini mock, timed', () => startMock(lv)),
+        card('jtile', '混', '総合練習', 'Mixed, 20 questions', mixed),
+      );
+      b.append(main);
+
+      b.append(el('p', 'sub', 'Practise one section'));
+      const grid = el('div', 'jsecs');
       Object.entries(SECTIONS).forEach(([k, name]) => {
-        const t = el('button', '', name + ' · ' + pct(P.stat[lv + k]));
+        const [en, jp] = [name.slice(0, name.lastIndexOf(' ')), name.slice(name.lastIndexOf(' ') + 1)];
         const go = () => practice(lv, draw(lv, k, 10), name, go);
-        t.onclick = go;
-        grid.append(t);
+        grid.append(card('jtile round', { read: '読', write: '書', vocab: '語', grammar: '文', order: '並', reading: '解', listening: '聴' }[k], jp, en + ' · ' + pct(P.stat[lv + k]), go));
       });
       b.append(grid);
     },
     [
-      ...(wrong.length ? [['🔁 Review my mistakes (' + wrong.length + ')', () => review(lv)]] : []),
-      ['📖 Word and grammar list', () => list(lv)],
+      ...(wrong.length ? [['Review my mistakes (' + wrong.length + ')', () => review(lv)]] : []),
+      ['Word and grammar list', () => list(lv)],
       ['Back', shared.japaneseHub],
       ['Close', close],
     ],
@@ -322,6 +345,7 @@ function practice(lv, qs, title, again) {
   };
   const score = () => {
     shared.S.jp.sessions++;
+    shared.gm?.exercise(right, qs.length);
     keep();
     panel('Score', (m) => m.append(el('div', 'jq small', right + ' of ' + qs.length + ' correct')), [
       ['Next round', again, 'go'],
@@ -415,6 +439,7 @@ function startMock(lv) {
     const score = Math.round((100 * right) / total),
       P = prog();
     P.best[lv] = Math.max(P.best[lv] || 0, score);
+    shared.gm?.exercise(right, total);
     shared.S.jp.sessions++;
     keep();
     panel(
